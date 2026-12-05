@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux 与命令行 · 原点知识库</title>
+<meta name="description" content="服务器、靶机和多数安全工具都运行在 Linux 上。本页说明最常用的一部分：目录结构、用户与权限、进程、网络命令和 Shell 脚本。具体的命令行操作见基本功。">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-path="/basics/linux/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../../"><img src="../../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../../start/">新手指南</a>
+<a class="nav-link" href="../../start/environment/">环境配置</a>
+<a class="nav-link" href="../../start/skills/">基本功</a>
+<a class="nav-link" href="../../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../../basics/">知识地图</a>
+<a class="nav-link" href="../../basics/cs/">计算机基础</a>
+<a class="nav-link" href="../../basics/programming/">编程语言</a>
+<a class="nav-link active" href="../../basics/linux/" aria-current="page">Linux 与命令行</a>
+<a class="nav-link" href="../../basics/web/">Web 基础</a>
+<a class="nav-link" href="../../basics/crypto/">密码学基础</a>
+<a class="nav-link" href="../../basics/security/">安全基础概念</a>
+<a class="nav-link" href="../../basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../../directions/">方向总览</a>
+<details class="nav-sub"><summary>科研专题</summary>
+<a class="nav-link sub" href="../../research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="../../research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="../../research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="../../research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="../../research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub"><summary>就业方向</summary>
+<a class="nav-link sub" href="../../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="../../career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="../../career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="../../career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="../../career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="../../practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="../../practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="../../practice/contests/">赛事日历</a>
+<a class="nav-link" href="../../practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../../resources/">资源目录</a>
+<a class="nav-link" href="../../tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="../../reference/glossary/">术语表</a>
+<a class="nav-link" href="../../reference/faq/">常见问题</a>
+<a class="nav-link" href="../../reference/rules/">规则速查</a>
+<a class="nav-link" href="../../contribute/">贡献指南</a>
+<a class="nav-link" href="../../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../../">首页</a></li><li><a href="../../basics/">基础知识</a></li></ol></nav></ol></nav>
+<article class="content">
+<h1 id="linux-与命令行">Linux 与命令行</h1>
+<p>服务器、靶机和多数安全工具都运行在 Linux 上。本页说明最常用的一部分：目录结构、用户与权限、进程、网络命令和 Shell 脚本。具体的命令行操作见<a href="../../start/skills/">基本功</a>。</p>
+<h2 id="目录结构">目录结构</h2>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/home</code></td>
+<td>普通用户的家目录</td>
+</tr>
+<tr>
+<td><code>/root</code></td>
+<td>root 用户的家目录</td>
+</tr>
+<tr>
+<td><code>/etc</code></td>
+<td>系统与服务的配置文件，例如 <code>/etc/passwd</code>、<code>/etc/ssh/sshd_config</code></td>
+</tr>
+<tr>
+<td><code>/var/log</code></td>
+<td>系统与服务的日志</td>
+</tr>
+<tr>
+<td><code>/tmp</code></td>
+<td>临时文件，所有用户可写</td>
+</tr>
+<tr>
+<td><code>/usr/bin</code>、<code>/usr/local/bin</code></td>
+<td>可执行程序</td>
+</tr>
+<tr>
+<td><code>/proc</code></td>
+<td>反映进程与内核状态的虚拟文件系统</td>
+</tr>
+<tr>
+<td><code>/dev</code></td>
+<td>设备文件</td>
+</tr>
+</tbody>
+</table>
+<h2 id="用户与权限">用户与权限</h2>
+<p>每个文件属于一个用户和一个用户组。权限分三组：所有者、所属组、其他人，每组有读（r）、写（w）、执行（x）三种。</p>
+<pre><code class="language-bash">ls -l 文件名          # 第一列是权限，例如 -rwxr-xr--
+chmod +x 脚本.sh      # 给文件加上执行权限
+chmod 600 文件        # 只有所有者可读写，常用于私钥
+sudo 命令             # 以 root 身份执行
+</code></pre>
+<p>日常不要长期使用 root，需要时用 <code>sudo</code> 临时提权。分析系统的用户信息时，<code>/etc/passwd</code> 和 <code>/etc/shadow</code> 是常看的两个文件。</p>
+<h2 id="进程与服务">进程与服务</h2>
+<pre><code class="language-bash">ps aux                    # 查看所有进程
+top                       # 动态查看资源占用
+kill 进程号               # 结束进程
+systemctl status 服务名   # 查看服务状态
+journalctl -u 服务名      # 查看服务的日志
+</code></pre>
+<h2 id="网络命令">网络命令</h2>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ip addr</code></td>
+<td>查看网卡与 IP 地址</td>
+</tr>
+<tr>
+<td><code>ss -lntp</code></td>
+<td>查看正在监听的端口及对应的进程</td>
+</tr>
+<tr>
+<td><code>ping 主机</code></td>
+<td>测试连通性</td>
+</tr>
+<tr>
+<td><code>curl -v 地址</code></td>
+<td>发送 HTTP 请求并显示详细过程</td>
+</tr>
+<tr>
+<td><code>dig 域名</code></td>
+<td>查询 DNS 记录</td>
+</tr>
+<tr>
+<td><code>traceroute 主机</code></td>
+<td>查看数据包经过的路由</td>
+</tr>
+<tr>
+<td><code>ssh 用户@主机</code></td>
+<td>远程登录</td>
+</tr>
+<tr>
+<td><code>scp 文件 用户@主机:路径</code></td>
+<td>远程复制文件</td>
+</tr>
+</tbody>
+</table>
+<h2 id="环境变量与-path">环境变量与 PATH</h2>
+<pre><code class="language-bash">echo $PATH              # 命令的搜索路径
+export 变量名=值        # 设置环境变量，只对当前会话有效
+</code></pre>
+<p>想让设置在每次登录时生效，把它写进家目录下的 <code>~/.bashrc</code>。</p>
+<h2 id="软件包管理">软件包管理</h2>
+<p>Ubuntu 用 <code>apt</code> 管理软件包：</p>
+<pre><code class="language-bash">sudo apt update          # 刷新软件列表
+sudo apt install 包名    # 安装
+sudo apt remove 包名     # 卸载
+sudo apt upgrade         # 升级已安装的软件
+</code></pre>
+<p>Python 的包用 <code>pip</code> 管理，Node.js 的包用 <code>npm</code> 管理，三者相互独立。</p>
+<h2 id="shell-脚本">Shell 脚本</h2>
+<p>Shell 脚本把一组命令保存成文件重复执行，写法见<a href="../../basics/programming/">编程语言</a>。</p>
+<h2 id="安全相关的习惯">安全相关的习惯</h2>
+<ul>
+<li>及时更新系统。多数入侵利用的是已公开但未修补的漏洞。</li>
+<li>对外开放的 SSH 服务关闭口令登录，只允许密钥登录。</li>
+<li>不在日常使用的机器上运行来路不明的程序，需要分析时放到隔离的虚拟机里。</li>
+<li>记录自己改过哪些配置，出现问题时能够回滚。</li>
+</ul>
+<h2 id="练习与资料">练习与资料</h2>
+<ul>
+<li><a class="ext" href="https://overthewire.org/wargames/" target="_blank" rel="noopener noreferrer">OverTheWire</a> 的 Bandit：通过 SSH 闯关，练习命令行和基本的权限概念，适合第一周。</li>
+<li><a class="ext" href="https://linuxjourney.com/" target="_blank" rel="noopener noreferrer">Linux Journey</a>、<a class="ext" href="https://linux.vbird.org/" target="_blank" rel="noopener noreferrer">鸟哥的 Linux 私房菜</a>：系统的入门教程。</li>
+<li><a class="ext" href="https://missing.csail.mit.edu/" target="_blank" rel="noopener noreferrer">MIT Missing Semester</a>：命令行、Shell 脚本与常用工具。</li>
+<li><a class="ext" href="https://github.com/jlevy/the-art-of-command-line" target="_blank" rel="noopener noreferrer">The Art of Command Line</a>、<a class="ext" href="https://tldr.sh/" target="_blank" rel="noopener noreferrer">tldr pages</a>：速查。</li>
+</ul>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/content/basics/linux.md" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../../basics/programming/"><span>上一页</span><strong>编程语言</strong></a>
+<a class="pager-link next" href="../../basics/web/"><span>下一页</span><strong>Web 基础</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#目录结构">目录结构</a></li><li class="lvl2"><a href="#用户与权限">用户与权限</a></li><li class="lvl2"><a href="#进程与服务">进程与服务</a></li><li class="lvl2"><a href="#网络命令">网络命令</a></li><li class="lvl2"><a href="#环境变量与-path">环境变量与 PATH</a></li><li class="lvl2"><a href="#软件包管理">软件包管理</a></li><li class="lvl2"><a href="#shell-脚本">Shell 脚本</a></li><li class="lvl2"><a href="#安全相关的习惯">安全相关的习惯</a></li><li class="lvl2"><a href="#练习与资料">练习与资料</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

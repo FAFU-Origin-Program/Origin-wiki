@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O1 LLM 辅助漏洞发现与自动修复 · 原点知识库</title>
+<meta name="description" content="让模型去找漏洞、写补丁，并量化它到底靠不靠谱。">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-path="/research/o1-llm-vuln/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../../"><img src="../../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../../start/">新手指南</a>
+<a class="nav-link" href="../../start/environment/">环境配置</a>
+<a class="nav-link" href="../../start/skills/">基本功</a>
+<a class="nav-link" href="../../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../../basics/">知识地图</a>
+<a class="nav-link" href="../../basics/cs/">计算机基础</a>
+<a class="nav-link" href="../../basics/programming/">编程语言</a>
+<a class="nav-link" href="../../basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="../../basics/web/">Web 基础</a>
+<a class="nav-link" href="../../basics/crypto/">密码学基础</a>
+<a class="nav-link" href="../../basics/security/">安全基础概念</a>
+<a class="nav-link" href="../../basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../../directions/">方向总览</a>
+<details class="nav-sub" open><summary>科研专题</summary>
+<a class="nav-link sub active" href="../../research/o1-llm-vuln/" aria-current="page">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="../../research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="../../research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="../../research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="../../research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub"><summary>就业方向</summary>
+<a class="nav-link sub" href="../../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="../../career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="../../career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="../../career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="../../career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="../../practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="../../practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="../../practice/contests/">赛事日历</a>
+<a class="nav-link" href="../../practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../../resources/">资源目录</a>
+<a class="nav-link" href="../../tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="../../reference/glossary/">术语表</a>
+<a class="nav-link" href="../../reference/faq/">常见问题</a>
+<a class="nav-link" href="../../reference/rules/">规则速查</a>
+<a class="nav-link" href="../../contribute/">贡献指南</a>
+<a class="nav-link" href="../../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../../">首页</a></li><li><a href="../../directions/">方向</a></li><li>科研专题</li></ol></nav></ol></nav>
+<article class="content">
+<h1>O1 LLM 辅助漏洞发现与自动修复</h1>
+<p class="lead">让模型去找漏洞、写补丁，并量化它到底靠不靠谱。</p>
+<div class="table-wrap"><table class="info">
+<thead><tr><th>类别</th><th>难度</th><th>算力需求</th></tr></thead><tbody>
+<tr><td>AI4Sec</td><td>★★★★☆ 较难</td><td>API（需算成本）</td></tr>
+</tbody></table></div>
+<h2 id="background">研究背景</h2><p>软件漏洞检测在过去二十年里形成了几条清晰的技术路线：人工审计（靠经验，慢但准）、静态分析（覆盖面广但误报高）、模糊测试（crash 真实但需要好输入）、符号执行（理论上完备，实践中路径爆炸）。它们的共同瓶颈是：语义理解能力有限——工具能告诉你「这里有一个可能的空指针解引用」，但很难告诉你「这段业务逻辑是否搞错了权限判断」。</p>
+<p>大语言模型的介入改变了这个前提。模型在训练中见过海量代码，因此具备一定程度的跨函数语义推理能力；它还能生成自然语言解释、生成补丁、用文字描述「这里为什么不安全」。这让「让模型去找漏洞」从想象变成了工程问题。</p>
+<p>2025 年是这条路线第一次被大规模实证的一年：DARPA 的 AI Cyber Challenge（AIxCC）历时两年，在 DEF CON 33 上给出决赛结果——Team Atlanta 夺冠（400 万美元），Trail of Bits 第二（300 万），Theori 第三（150 万）。决赛共 7 支队伍，官方表示参赛系统将全部开源，公告当天先行放出 4 支。在 63 个合成漏洞中，系统共发现 54 个（约 86%）。</p>
+<p>这是本专题最重要的现实：你不需要从零造轮子。你可以直接读顶级团队的设计文档和代码，然后在他们的基础上做一个小环节的改进。</p>
+<p>但同期也出现了一篇必须读的「泼冷水」论文：Ullah 等人在 IEEE S&amp;P 2024 发表的《LLMs Cannot Reliably Identify and Reason About Security Vulnerabilities (Yet?)》，用 228 个代码场景系统评测 8 个当时最强的模型，结论是：既漏报又误报，且对「已修复」的代码仍会判为漏洞。</p>
+<h2 id="tension">核心张力</h2><p>AI 已经能在受控比赛里发现并修复漏洞，但在开放的真实代码上，它的可靠性还远远不够。这个差距里，全是研究问题。</p>
+<h2 id="significance">为什么值得做</h2><div class="table-wrap"><table>
+<thead><tr><th>角度</th><th>说明</th></tr></thead><tbody>
+<tr><td>科研角度</td><td>这是「人机协作」在软件工程里最具体的落点：不是「AI 取代审计员」，而是「AI 应该被放在流程的哪个位置、以什么方式输出、由谁复核」。这类问题需要实证研究，而不是工程直觉。</td></tr>
+<tr><td>教学角度</td><td>极好的训练场：它同时要求你理解漏洞的成因（安全）、代码的结构（程序分析）、模型的能力边界（机器学习）、评测的方法学（实验设计）。一个专题串起四门课。</td></tr>
+<tr><td>就业角度</td><td>2025–2026 二线厂与初创都在投：安全服务公司想做「AI 辅助渗透」，产品公司想做「AI 代码审计」，甲方想做「AI 降误报」。而几乎没有岗位能找到「既懂 LLM 又懂漏洞」的应届生——这恰好是差异化。</td></tr>
+</tbody></table></div>
+<h2 id="challenges">核心挑战</h2><ul class="dl">
+<li><strong>误报率是致命的，却常被忽略</strong><p>学术论文常报「发现了多少漏洞」（召回），少报「报错了多少」（误报）。但在真实工作流里，误报是致命的：Google 那篇 CACM 论文给出了一个具体的量级——在代码评审场景，有效误报率需要控制在 10% 以内开发者才愿意继续用。而 LLM 工具目前的误报远高于这个数。任何声称「LLM 能检测漏洞」的工作，如果不报误报率，结论都不成立。</p></li>
+<li><strong>上下文窗口 vs 代码规模</strong><p>一个真实项目的漏洞，其成因常常跨越多个文件、多个仓库。模型的上下文有限，于是产生一个核心工程问题：给模型看什么？整个文件？只给函数？给调用链？给 diff？不同的上下文裁剪策略，发现率可能差几倍——而这个问题几乎没有系统性的实证研究。</p></li>
+<li><strong>补丁「过了测试但不是真修好」</strong><p>自动修复领域有二十年积累，最大的教训是补丁可能过拟合测试用例。LLM 生成的补丁在这个问题上更危险，因为它的补丁「看起来很合理」——人工复核时容易放行。</p></li>
+<li><strong>评测集本身的偏差</strong><p>主流数据集（CVEfixes、BigVul 等）来自历史 CVE，有系统性偏差：偏向某几类漏洞、某些语言、偏向「已经被修复得很干净」的样本。在这些数据上刷高分的模型，在真实代码上往往掉得很厉害。数据泄漏也是常见问题。</p></li>
+<li><strong>非英语代码与本地生态</strong><p>中文注释、中文变量名、拼音命名的代码，模型表现如何？国内常见框架里的漏洞模式，与论文里的样本有多大差异？这类问题几乎没人做过，而它天然是你的优势。</p></li>
+</ul>
+<h2 id="reading">阅读材料</h2>
+<h3 id="基础">基础</h3><ul>
+<li><strong>The Fuzzing Book</strong>（fuzzingbook.org，全本免费，20,000+ 行可运行代码）：读第 1–3 部分。理解「自动发现 bug」的全貌，LLM 只是众多输入生成器中的一种。</li>
+<li><strong>Lessons from Building Static Analysis Tools at Google</strong>（CACM 2018）：这是「为什么准确率高的工具没人用」的经典分析。LLM 工具会踩完全一样的坑。</li>
+<li><strong>CodeQL 官方教程</strong>：AI 辅助发现通常需要接静态分析做过滤或补充。</li>
+<li>前置补课：<strong>UCB CS161</strong>（textbook.cs161.org）第 1–3 章，补内存安全与漏洞分类的基础术语。</li>
+</ul>
+<h3 id="入门文献">入门文献</h3><div class="table-wrap"><table>
+<thead><tr><th>文献</th><th>链接</th><th>说明</th></tr></thead><tbody>
+<tr><td>Ullah et al., LLMs Cannot Reliably Identify and Reason About Security Vulnerabilities (Yet?), IEEE S&amp;P 2024</td><td><a href="https://arxiv.org/abs/2312.12575" target="_blank" rel="noopener noreferrer">arXiv 2312.12575</a></td><td>必读第一篇。228 个代码场景、8 个最强模型。它决定了你后面所有工作的目标——不是「让 LLM 找漏洞」，而是「让 LLM 在特定环节上可靠地辅助」。</td></tr>
+<tr><td>DARPA AIxCC 决赛队伍技术报告与开源 CRS</td><td>aicyberchallenge.com</td><td>这是目前最完整的「LLM + 静态分析 + 模糊测试」工程实践。读架构图、失败记录、评测方式，比读十篇论文实用。</td></tr>
+<tr><td>A Systematic Literature Review on Detecting Software Vulnerabilities with Large Language Models</td><td><a href="https://arxiv.org/abs/2507.22659" target="_blank" rel="noopener noreferrer">arXiv 2507.22659</a></td><td>覆盖 2020–2025 的 263 项研究。一次性拿到全景、数据集清单、以及这个领域的方法论缺陷。</td></tr>
+</tbody></table></div>
+<h3 id="进阶文献">进阶文献</h3><div class="table-wrap"><table>
+<thead><tr><th>文献</th><th>链接</th><th>说明</th></tr></thead><tbody>
+<tr><td>Monperrus, Automatic Software Repair: A Bibliography</td><td>ACM CSUR（自动程序修复参考文献）</td><td>APR 领域 20 年的索引。不读会重复发明，也会低估「过拟合测试」这个坑的严重性。</td></tr>
+<tr><td>任选一篇 LLM 生成补丁的正确性评估论文</td><td>需含「补丁通过测试但改变行为」的分析</td><td>这是最容易被忽略的评估维度。读到这类论文，你才知道「我的补丁真的修好了吗」该怎么测。</td></tr>
+<tr><td>一篇关于仓库级代码理解 / 上下文检索（RAG for code）的论文</td><td>—</td><td>上下文怎么给，是当前 LLM 安全工具最大的工程变量。</td></tr>
+<tr><td>CodeQL / Semgrep 的查询语言设计文档</td><td>非论文但必读</td><td>理解「把代码变成可查询的结构」，你才知道 LLM 的输出该如何与静态分析结果对齐。</td></tr>
+<tr><td>一篇漏洞检测数据集的批判性研究</td><td>关键词：dataset quality / label noise</td><td>读完你会发现，很多论文的高分来自数据泄漏和标签噪声，这直接影响你设计实验的方式。</td></tr>
+</tbody></table></div>
+<h3 id="工具与数据">工具与数据</h3><div class="table-wrap"><table>
+<thead><tr><th>名称</th><th>类型</th><th>说明</th><th>成本</th></tr></thead><tbody>
+<tr><td>AIxCC 各队开源 CRS</td><td>代码</td><td>直接读架构、跑最小用例</td><td>需 Docker</td></tr>
+<tr><td>CVEfixes</td><td>数据集</td><td>带修复提交的 CVE 样本（含 diff），适合「发现+修复」联合评测</td><td>约几 GB</td></tr>
+<tr><td>BigVul / PrimeVul</td><td>数据集</td><td>函数级漏洞标注；注意 PrimeVul 专门批评了 BigVul 的标签噪声</td><td>需下载</td></tr>
+<tr><td>SecLLMHolmes 的 228 场景</td><td>数据集</td><td>用于复现「LLM 判断可靠性」实验</td><td>小，易跑</td></tr>
+<tr><td>CodeQL 数据库</td><td>工具</td><td>把项目编译成可查询的结构，可与 LLM 输出交叉验证</td><td>中</td></tr>
+<tr><td>Semgrep</td><td>工具</td><td>规则易写，最适合做「LLM + SAST 过滤」的对照实验</td><td>低</td></tr>
+</tbody></table></div>
+<div class="admonition tip"><p class="admonition-title">提示</p><p>先用 SecLLMHolmes 的 228 个场景跑通全流程（成本低、结论清楚），再上 CVEfixes 做规模实验。注意 AIxCC 的 CRS 是多容器 + LLM API 的重型工程，别指望一天跑通——给自己一周。</p></div>
+<h2 id="plan">十周安排</h2><div class="table-wrap"><table>
+<thead><tr><th>阶段</th><th>周次</th><th>内容</th><th>产出</th></tr></thead><tbody>
+<tr><td>读</td><td>W17–W19</td><td>S&amp;P'24 那篇 + 综述 + AIxCC 架构文档；先读文档、跑通最小的一个用例</td><td>3 篇结构化笔记 + 一张「LLM 能做什么/不能做什么」清单 + 一次可复现的运行日志</td></tr>
+<tr><td>复现</td><td>W20–W24</td><td>在一个小型开源项目的公开 CVE 集合上，复现「发现率 / 误报率」两个数</td><td>复现报告：必须同时报发现率与误报率，含 3 个失败配置</td></tr>
+<tr><td>改进</td><td>W25–W26</td><td>改一个环节（上下文策略 / 静态分析过滤 / 提示结构），做 A/B 对照</td><td>对照表 + 「为什么有用或没用」的分析 + 算力/成本记录</td></tr>
+</tbody></table></div>
+<h2 id="repro">复现目标</h2>
+<h3 id="最低目标">最低目标</h3><ul>
+<li>用 AIxCC 某队的开源 CRS，或自己搭一条「读代码 → 问模型 → 输出候选 → 人工复核」的最小流水线</li>
+<li>在一个有已知 CVE 的小项目上跑出：发现 N 个、误报 M 个</li>
+<li>写清评测方式：用了哪批 CVE、版本如何对应、谁来判定真/假阳</li>
+</ul>
+<h3 id="加分项">加分项</h3><ul>
+<li>对比两种上下文策略（整文件 vs 只给函数）的发现率与误报率</li>
+<li>加一层静态分析过滤（如 Semgrep 规则），看误报率降多少、召回损失多少</li>
+</ul>
+<h2 id="gaps">可以做的切口</h2><div class="table-wrap"><table>
+<thead><tr><th>切口</th><th>难度</th><th>说明</th></tr></thead><tbody>
+<tr><td>上下文策略的 A/B 对照</td><td>低</td><td>纯实证，不需要发明方法，工业界真关心</td></tr>
+<tr><td>误报的自动分类（按 CWE / 按成因 / 按「是否已修复」）</td><td>中</td><td>直接对应 S&amp;P'24 论文指出的「对已修复代码误判」问题</td></tr>
+<tr><td>中文注释 / 拼音变量名代码上的表现差异</td><td>低</td><td>本地相关性极强，几乎无人做，数据可由你自建</td></tr>
+<tr><td>补丁的「行为改变」检测（跑差分测试）</td><td>中高</td><td>直击 APR 领域最大坑，做出来很有分量</td></tr>
+<tr><td>国产框架里的漏洞模式覆盖度</td><td>中</td><td>与就业直接相关（国内甲方真的关心）</td></tr>
+</tbody></table></div>
+<h2 id="pitfalls">常见坑</h2><ul>
+<li>别做「通用漏洞检测器」。那是必败的：数据、算力、评测都不支持。做「某类 CVE + 某个环节的改进」。</li>
+<li>必须报误报率，只报发现率的结论没有可信度。</li>
+<li>不用私有代码、不用未公开漏洞做实验。用公开 CVE 与公开数据集。</li>
+<li>API 成本要提前算：W20 前做一次 100 样本的成本试算，写进立项书的「算力预算」。一次全量跑下来可能花掉几十到几百元。</li>
+<li>数据泄漏：确认你的测试项目没有被模型训练过（至少做项目级切分，并在报告里说明这个局限）。</li>
+</ul>
+<h2 id="closing">结语</h2><p>这个专题最迷人的地方，是它把「AI 能不能替代人」这个抽象争论，压缩成了几个可以量化的具体问题。希望你在 10 周结束时，不只是「跑通了一个工具」，而是能回答一句：在我做的那个小环节上，LLM 确实比原来好/没好，证据是这三个数字。</p>
+<p class="muted">本页内容由主站的专题资料生成，原页面见<a href="https://fafu-origin-program.github.io/Origin-Program/research/o1-llm-vuln/" target="_blank" rel="noopener noreferrer">科研专题 O1</a>。</p><h2 id="related">相关资源</h2><ul class="related"><li><a class="ext" href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><span>针对机器学习系统的对抗战术与案例知识库</span></li><li><a class="ext" href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP Gen AI Security Project</a><span>OWASP 的生成式 AI 安全项目，含 LLM Top 10</span></li><li><a class="ext" href="https://owasp.org/projects/machine-learning-security-top-ten" target="_blank" rel="noopener noreferrer">OWASP ML Security Top 10</a><span>机器学习系统的十大安全风险</span></li><li><a class="ext" href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI RMF</a><span>美国 NIST 的 AI 风险管理框架</span></li><li><a class="ext" href="https://airc.nist.gov/" target="_blank" rel="noopener noreferrer">NIST AI 资源中心</a><span>NIST 的 AI 相关标准与工具索引</span></li><li><a class="ext" href="https://huggingface.co/docs/hub/security" target="_blank" rel="noopener noreferrer">Hugging Face 安全文档</a><span>模型仓库与模型文件的安全实践</span></li><li><a class="ext" href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener noreferrer">Garak</a><span>大语言模型的漏洞探测与红队扫描工具</span></li><li><a class="ext" href="https://www.promptfoo.dev/" target="_blank" rel="noopener noreferrer">promptfoo</a><span>提示词与大模型应用的测试评测框架</span></li></ul><p class="muted">以上摘自资源目录，完整分类见：<a href="../../resources/#cat=AI%20%E4%B8%8E%E5%AE%89%E5%85%A8">AI 与安全</a>、<a href="../../resources/#cat=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80">机器学习基础</a>、<a href="../../resources/#cat=%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87">科研与论文</a>、<a href="../../resources/#cat=%E5%BA%94%E7%94%A8%E5%AE%89%E5%85%A8%E4%B8%8E%E5%BC%80%E5%8F%91">应用安全与开发</a>。</p>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/data/research.json" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../../directions/"><span>上一页</span><strong>方向总览</strong></a>
+<a class="pager-link next" href="../../research/o2-fuzzing/"><span>下一页</span><strong>O2 智能模糊测试与测试用例生成</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#background">研究背景</a></li><li class="lvl2"><a href="#tension">核心张力</a></li><li class="lvl2"><a href="#significance">为什么值得做</a></li><li class="lvl2"><a href="#challenges">核心挑战</a></li><li class="lvl2"><a href="#reading">阅读材料</a></li><li class="lvl3"><a href="#基础">基础</a></li><li class="lvl3"><a href="#入门文献">入门文献</a></li><li class="lvl3"><a href="#进阶文献">进阶文献</a></li><li class="lvl3"><a href="#工具与数据">工具与数据</a></li><li class="lvl2"><a href="#plan">十周安排</a></li><li class="lvl2"><a href="#repro">复现目标</a></li><li class="lvl3"><a href="#最低目标">最低目标</a></li><li class="lvl3"><a href="#加分项">加分项</a></li><li class="lvl2"><a href="#gaps">可以做的切口</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#closing">结语</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

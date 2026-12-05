@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O3 二进制代码相似性与机器学习 · 原点知识库</title>
+<meta name="description" content="判断两段机器码是不是同一个东西，并量化换编译器后还剩多少能力。">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-path="/research/o3-bcsd/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../../"><img src="../../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../../start/">新手指南</a>
+<a class="nav-link" href="../../start/environment/">环境配置</a>
+<a class="nav-link" href="../../start/skills/">基本功</a>
+<a class="nav-link" href="../../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../../basics/">知识地图</a>
+<a class="nav-link" href="../../basics/cs/">计算机基础</a>
+<a class="nav-link" href="../../basics/programming/">编程语言</a>
+<a class="nav-link" href="../../basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="../../basics/web/">Web 基础</a>
+<a class="nav-link" href="../../basics/crypto/">密码学基础</a>
+<a class="nav-link" href="../../basics/security/">安全基础概念</a>
+<a class="nav-link" href="../../basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../../directions/">方向总览</a>
+<details class="nav-sub" open><summary>科研专题</summary>
+<a class="nav-link sub" href="../../research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="../../research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub active" href="../../research/o3-bcsd/" aria-current="page">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="../../research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="../../research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub"><summary>就业方向</summary>
+<a class="nav-link sub" href="../../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="../../career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="../../career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="../../career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="../../career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="../../practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="../../practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="../../practice/contests/">赛事日历</a>
+<a class="nav-link" href="../../practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../../resources/">资源目录</a>
+<a class="nav-link" href="../../tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="../../reference/glossary/">术语表</a>
+<a class="nav-link" href="../../reference/faq/">常见问题</a>
+<a class="nav-link" href="../../reference/rules/">规则速查</a>
+<a class="nav-link" href="../../contribute/">贡献指南</a>
+<a class="nav-link" href="../../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../../">首页</a></li><li><a href="../../directions/">方向</a></li><li>科研专题</li></ol></nav></ol></nav>
+<article class="content">
+<h1>O3 二进制代码相似性与机器学习</h1>
+<p class="lead">判断两段机器码是不是同一个东西，并量化换编译器后还剩多少能力。</p>
+<div class="table-wrap"><table class="info">
+<thead><tr><th>类别</th><th>难度</th><th>算力需求</th></tr></thead><tbody>
+<tr><td>AI4Sec</td><td>★★★☆☆ 需要基础</td><td>Colab / Kaggle</td></tr>
+</tbody></table></div>
+<h2 id="background">研究背景</h2><p>二进制代码相似性检测（BCSD）回答一个问题：两段机器码是不是「同一个东西」？这个看似简单的问题支撑着很多安全任务：漏洞搜索（某个 CVE 的补丁已发布，但大量 IoT 固件还带旧版本）、恶意代码家族归因、软件成分分析、补丁差分。</p>
+<p>为什么难：同一份源码，换个编译器（GCC / Clang / MSVC）、换个优化级别（-O0 / -O2 / -O3 / LTO）、换个架构（x86 / ARM / MIPS），生成的机器码差异极大——指令重排、内联展开、向量化、寄存器分配全都变了。传统的图匹配方法又慢又不准。</p>
+<p>机器学习的介入：从 Gemini（2017）开始，这条路线变成「把函数变成向量，再算距离」。随后 Asm2Vec 借鉴 NLP 的 word2vec 思想做汇编表示的鲁棒性（S&amp;P 2019），jTrans 把跳转信息编码进 Transformer（ISSTA 2022）。这个演进过程本身就是一个很好的「如何把领域知识注入模型结构」的教学案例。</p>
+<h2 id="tension">核心张力</h2><p>方法成熟但问题未解——最大的开放问题是跨编译配置的泛化到底有多差，而这个问题的严重程度至今没有被系统量化。</p>
+<h2 id="significance">为什么值得做</h2><div class="table-wrap"><table>
+<thead><tr><th>角度</th><th>说明</th></tr></thead><tbody>
+<tr><td>科研角度</td><td>正适合本科生：你不需要发明新架构，只需要在一个明确的开放问题上做出可信的测量。</td></tr>
+<tr><td>教学角度</td><td>同时训练两件事：二进制与程序分析的基础（CFG、函数边界、调用约定），以及机器学习实验的严谨性（数据切分、泄漏检查、指标选择）。</td></tr>
+<tr><td>就业角度</td><td>纯研究岗位门槛高，但 BCSD 的工程部分（数据管道、特征提取、模型训练）在二线厂的安全产品团队里直接有用——很多公司做固件扫描、组件识别、恶意样本聚类。</td></tr>
+</tbody></table></div>
+<h2 id="challenges">核心挑战</h2><ul class="dl">
+<li><strong>跨编译配置的泛化（最大的开放问题）</strong><p>同一函数在 -O0 和 -O3 下的向量表示相似度可能低于「两个不同函数在 -O0 下的相似度」。这意味着模型学到的可能是「编译器指纹」而不是「语义」。这个问题的严重程度至今没有被系统量化——而它恰好是本科生能做的：构造一个受控实验，量化优化级别变化导致的性能下降。</p></li>
+<li><strong>数据泄漏与「见过这个项目」</strong><p>BCSD 的数据集通常按「函数对」划分训练/测试，但同一个项目的不同函数会被分到两边——模型可能记住了项目特征。正确的做法是按项目划分，但很多论文没做干净。</p></li>
+<li><strong>函数边界识别本身就不准</strong><p>整个 BCSD 建立在「函数已经被正确切分」的假设上。但在 stripped 二进制里，函数边界需要靠启发式识别，这一步的错误会传导到后面所有环节。</p></li>
+<li><strong>跨架构迁移</strong><p>x86 上训练的模型，在 ARM 固件上表现如何？这个问题对 IoT 安全至关重要，但跨架构的标注数据稀缺。</p></li>
+<li><strong>算力（你们的现实）</strong><p>训练一个 Transformer 级模型需要 GPU 小时数。Colab/Kaggle 的免费额度够做「小规模、单任务、可复现」的实验，不够做「从头预训练」。所以选题要绕开「训练大模型」，转向「测量与分析」。</p></li>
+</ul>
+<h2 id="reading">阅读材料</h2>
+<h3 id="基础">基础</h3><ul>
+<li><strong>Practical Binary Analysis</strong>（Dennis Andriesse, 2018，全书 13 章）：读第 1–6 章建立 ELF 格式、反汇编与基本分析；插桩在第 9 章、符号执行在第 12–13 章，按需再读。这是唯一一本「从格式讲到插桩」的实操手册。注意：需购买或借阅。</li>
+<li><strong>OSTEP</strong>（免费）：读第 15–24 章（内存）、第 36–40 章（I/O 与文件）。理解二进制在内存里的布局，才理解为什么某些漏洞模式在不同优化级别下表现不同。</li>
+<li><strong>angr 官方文档与示例</strong>：符号执行是「理解二进制语义」的另一条路，与 ML 路线互补。</li>
+<li>前置补课：<strong>CSAPP (15-213)</strong> 第 3 章（机器级编程），配套视频免费（每学期约 27–28 讲）；<strong>pwn.college</strong> 建立程序/内存直觉。</li>
+</ul>
+<h3 id="入门文献">入门文献</h3><div class="table-wrap"><table>
+<thead><tr><th>文献</th><th>链接</th><th>说明</th></tr></thead><tbody>
+<tr><td>Shoshitaishvili et al., SoK: (State of) The Art of War: Offensive Techniques in Binary Analysis, IEEE S&amp;P 2016</td><td>PDF</td><td>必读第一篇。它把二进制分析的技术分成「静态/动态、符号/具体」，统一了术语。</td></tr>
+<tr><td>Szekeres et al., SoK: Eternal War in Memory, IEEE S&amp;P 2013</td><td>PDF</td><td>内存破坏与缓解措施的完整谱系。BCSD 的很多应用场景都建立在「这个函数有内存安全问题」的前提上。</td></tr>
+<tr><td>A Survey of Binary Code Similarity Detection Techniques, MDPI Electronics 2024, 13(9):1715</td><td>链接</td><td>当前最完整的 BCSD 综述，把方法分成「基于图/基于序列/基于图神经网络」几类。</td></tr>
+<tr><td>Understanding the AI-powered Binary Code Similarity Detection</td><td><a href="https://arxiv.org/abs/2410.07537" target="_blank" rel="noopener noreferrer">arXiv 2410.07537</a></td><td>这篇的贡献不是提新方法，而是系统评测了这个领域「到底被解决了多少」，并指出了评测方法的不一致。做实验前必读。</td></tr>
+</tbody></table></div>
+<h3 id="进阶文献">进阶文献</h3><div class="table-wrap"><table>
+<thead><tr><th>文献</th><th>链接</th><th>说明</th></tr></thead><tbody>
+<tr><td>Gemini, Neural Network-based Graph Embedding for Cross-Platform Binary Code Similarity Detection, CCS 2017</td><td><a href="https://arxiv.org/abs/1708.06525" target="_blank" rel="noopener noreferrer">arXiv 1708.06525</a></td><td>把 ACFG 用 structure2vec 编码成向量。这是「图嵌入 + BCSD」的开创工作。</td></tr>
+<tr><td>Asm2Vec, Boosting Static Representation Robustness for Binary Clone Search, IEEE S&amp;P 2019</td><td>DOI</td><td>它最直接地处理「鲁棒性」这个核心难题。它的实验设计（如何构造不同优化级别的对）值得直接借鉴。</td></tr>
+<tr><td>jTrans, Jump-Aware Transformer for Binary Code Similarity Detection, ISSTA 2022</td><td><a href="https://arxiv.org/abs/2205.12713" target="_blank" rel="noopener noreferrer">arXiv 2205.12713</a></td><td>把跳转目标信息编码进 Transformer。当前的主流 baseline。</td></tr>
+<tr><td>On the Role of Pre-trained Embeddings in Binary Code Analysis</td><td>ACM 2024</td><td>讨论了「预训练嵌入到底比任务特定训练好多少」，以及标注数据在二进制领域其实并不稀缺。这篇会改变你对「要不要预训练」的判断。</td></tr>
+<tr><td>一篇跨编译器/跨优化级别泛化的 BCSD 论文</td><td>从综述顺藤摸瓜</td><td>这是本专题最大的开放问题，也是你的切口。</td></tr>
+</tbody></table></div>
+<h3 id="工具与数据">工具与数据</h3><div class="table-wrap"><table>
+<thead><tr><th>名称</th><th>类型</th><th>说明</th><th>成本</th></tr></thead><tbody>
+<tr><td>自建数据集（Docker 交叉编译）</td><td>数据集</td><td>同源码 × 多编译配置的函数对，200 个函数 × 6 种配置就够用</td><td>低（这是最推荐的做法）</td></tr>
+<tr><td>angr</td><td>框架</td><td>提取 VEX IR、CFG、函数边界；BCSD 的常用前端</td><td>中</td></tr>
+<tr><td>Ghidra</td><td>工具</td><td>免费反汇编+反编译，可脚本化批量处理</td><td>中</td></tr>
+<tr><td>jTrans 官方代码与数据</td><td>代码+数据</td><td>直接可跑的 baseline，最适合复现</td><td>中</td></tr>
+<tr><td>Asm2Vec 实现</td><td>代码</td><td>理解「汇编表示学习」的原始实现</td><td>中</td></tr>
+<tr><td>Gemini 的复现实现</td><td>代码</td><td>图嵌入 baseline，代码量小</td><td>低</td></tr>
+<tr><td>Docker 交叉编译工具链</td><td>工具</td><td>自建「同源码 × 多编译配置」数据集的关键</td><td>中</td></tr>
+</tbody></table></div>
+<div class="admonition tip"><p class="admonition-title">提示</p><p>不要下载 BinaryCorp 全量（几十 GB）。自己用 Docker + 交叉编译造 200 个函数 × 6 种配置的小数据集，完全够做「编译选项敏感性」，而且这个数据集本身就是你的贡献。</p></div>
+<h2 id="plan">十周安排</h2><div class="table-wrap"><table>
+<thead><tr><th>阶段</th><th>周次</th><th>内容</th><th>产出</th></tr></thead><tbody>
+<tr><td>读</td><td>W17–W19</td><td>Art of War + Eternal War + BCSD 综述 + AI-powered 评测综述</td><td>3 篇笔记 + 一张「方法与评测口径」对照表</td></tr>
+<tr><td>复现</td><td>W20–W24</td><td>复现一个开源 baseline（Gemini 实现 / jTrans 简化版）在自建小数据集上的 Recall@1</td><td>复现报告 + 数据管道脚本</td></tr>
+<tr><td>改进</td><td>W25–W26</td><td>编译选项敏感性实验：同源码 -O0/-O1/-O2/-O3/LTO、不同编译器，性能掉多少</td><td>实验表 + 失效模式图</td></tr>
+</tbody></table></div>
+<h2 id="repro">复现目标</h2>
+<h3 id="最低目标">最低目标</h3><ul>
+<li>用公开数据集（BinaryCorp 子集，或自建「同源码多编译配置」小数据集）跑通一个 baseline</li>
+<li>产出 Recall@1 / MRR 两个数</li>
+<li>说清数据是怎么切的（按项目切还是按函数对切——这一条决定你的数字有没有意义）</li>
+</ul>
+<h3 id="加分项">加分项</h3><ul>
+<li>自己构造「同源码 × 6 种编译配置」的数据集（用 Docker + 交叉编译），量化跨配置性能下降</li>
+<li>对比「按项目切分」与「按函数对切分」两种评测方式的分数差异（这直接暴露数据泄漏的影响）</li>
+</ul>
+<h2 id="gaps">可以做的切口</h2><div class="table-wrap"><table>
+<thead><tr><th>切口</th><th>难度</th><th>说明</th></tr></thead><tbody>
+<tr><td>编译选项敏感性量化</td><td>低</td><td>纯实证，工业界真关心，几乎没人系统做过</td></tr>
+<tr><td>数据泄漏对分数的影响</td><td>低</td><td>同一模型，两种切分方式，分数差多少</td></tr>
+<tr><td>跨架构（x86→ARM）迁移损失</td><td>中</td><td>需要交叉编译环境（Docker 可解决）</td></tr>
+<tr><td>函数边界识别误差的传导</td><td>中高</td><td>上游误差分析，很少有人做</td></tr>
+<tr><td>小模型 vs 大模型在低算力下的性价比</td><td>中</td><td>对工业部署有直接价值</td></tr>
+</tbody></table></div>
+<h2 id="pitfalls">常见坑</h2><ul>
+<li>只分析你自己编译的程序、开源软件、或公开数据集。逆向他人商业软件并发布结果有法律风险，明确禁止。</li>
+<li>必须说明数据切分方式，否则你的高分会被人怀疑是泄漏。</li>
+<li>GPU 现实：Colab 免费版会随机回收实例，Kaggle 每周 30h 更可预期。checkpoint 一定存到 Google Drive / Kaggle Dataset。</li>
+<li>别陷进「工具使用教程」——那不是科研，要提出问题并量化。</li>
+<li>不要选「从头预训练一个二进制 Transformer」：那是 8 张 A100 的活。</li>
+</ul>
+<h2 id="closing">结语</h2><p>这个专题最有意思的地方，是它把一个「看起来是 AI 问题」的题目，还原成了一个测量问题：模型好不好，取决于你怎么测；而怎么测，取决于你懂不懂二进制。</p>
+<p class="muted">本页内容由主站的专题资料生成，原页面见<a href="https://fafu-origin-program.github.io/Origin-Program/research/o3-bcsd/" target="_blank" rel="noopener noreferrer">科研专题 O3</a>。</p><h2 id="related">相关资源</h2><ul class="related"><li><a class="ext" href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><span>针对机器学习系统的对抗战术与案例知识库</span></li><li><a class="ext" href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP Gen AI Security Project</a><span>OWASP 的生成式 AI 安全项目，含 LLM Top 10</span></li><li><a class="ext" href="https://owasp.org/projects/machine-learning-security-top-ten" target="_blank" rel="noopener noreferrer">OWASP ML Security Top 10</a><span>机器学习系统的十大安全风险</span></li><li><a class="ext" href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI RMF</a><span>美国 NIST 的 AI 风险管理框架</span></li><li><a class="ext" href="https://airc.nist.gov/" target="_blank" rel="noopener noreferrer">NIST AI 资源中心</a><span>NIST 的 AI 相关标准与工具索引</span></li><li><a class="ext" href="https://huggingface.co/docs/hub/security" target="_blank" rel="noopener noreferrer">Hugging Face 安全文档</a><span>模型仓库与模型文件的安全实践</span></li><li><a class="ext" href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener noreferrer">Garak</a><span>大语言模型的漏洞探测与红队扫描工具</span></li><li><a class="ext" href="https://www.promptfoo.dev/" target="_blank" rel="noopener noreferrer">promptfoo</a><span>提示词与大模型应用的测试评测框架</span></li></ul><p class="muted">以上摘自资源目录，完整分类见：<a href="../../resources/#cat=AI%20%E4%B8%8E%E5%AE%89%E5%85%A8">AI 与安全</a>、<a href="../../resources/#cat=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80">机器学习基础</a>、<a href="../../resources/#cat=%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87">科研与论文</a>、<a href="../../resources/#cat=%E4%BA%8C%E8%BF%9B%E5%88%B6%E4%B8%8E%E9%80%86%E5%90%91">二进制与逆向</a>。</p>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/data/research.json" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../../research/o2-fuzzing/"><span>上一页</span><strong>O2 智能模糊测试与测试用例生成</strong></a>
+<a class="pager-link next" href="../../research/o4-malware/"><span>下一页</span><strong>O4 恶意代码检测的机器学习化与对抗</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#background">研究背景</a></li><li class="lvl2"><a href="#tension">核心张力</a></li><li class="lvl2"><a href="#significance">为什么值得做</a></li><li class="lvl2"><a href="#challenges">核心挑战</a></li><li class="lvl2"><a href="#reading">阅读材料</a></li><li class="lvl3"><a href="#基础">基础</a></li><li class="lvl3"><a href="#入门文献">入门文献</a></li><li class="lvl3"><a href="#进阶文献">进阶文献</a></li><li class="lvl3"><a href="#工具与数据">工具与数据</a></li><li class="lvl2"><a href="#plan">十周安排</a></li><li class="lvl2"><a href="#repro">复现目标</a></li><li class="lvl3"><a href="#最低目标">最低目标</a></li><li class="lvl3"><a href="#加分项">加分项</a></li><li class="lvl2"><a href="#gaps">可以做的切口</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#closing">结语</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

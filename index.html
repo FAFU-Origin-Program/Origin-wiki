@@ -1,17 +1,204 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="原点计划网络安全知识与资源导航"><title>原点知识库 | Origin Wiki</title><link rel="icon" href="assets/favicon.ico"><link rel="stylesheet" href="style.css"></head>
-<body>
-  <header class="site-header"><a class="brand" href="./"><img src="assets/favicon.ico" alt=""><span>原点知识库 <small>Origin Wiki</small></span></a><nav aria-label="站点导航"><a href="#directions">方向指南</a><a href="#explore">资源目录</a><a href="https://fafu-origin-program.github.io/Origin-Program/">原点计划</a></nav></header>
-  <div class="layout">
-    <aside class="sidebar" aria-label="目录"><p class="sidebar-title">目录</p><a href="#overview">概览</a><a href="#directions">方向指南</a><a href="#explore">资源目录</a><a href="#contribute">参与维护</a><p class="sidebar-title resource-label">资源分类</p><div id="categories" class="categories"></div></aside>
-    <main>
-      <section id="overview" class="overview"><p class="breadcrumb">原点计划 / 知识库</p><h1>原点知识库</h1><p>这里整理了网络安全学习、实践和研究所需的方向指南、课程、论文、靶场、赛事与工具。</p><div class="start-note"><strong>从哪里开始</strong><p>先学习 Linux、网络与编程基础，再选择感兴趣的方向。完成实验后，记录过程、结果和参考资料。</p></div></section>
-      <section id="directions" class="section"><h2>方向指南</h2><p class="section-description">展开查看学习重点、参考资料和实践建议。内容整理自原点计划主站。</p><div id="direction-list" class="direction-list"></div></section>
-      <section id="explore" class="section"><h2>资源目录</h2><p class="section-description">按分类浏览，或搜索资源名称、介绍和类型。<span id="count"></span></p><div class="search-box"><label for="search">搜索资源</label><input id="search" type="search" placeholder="搜索课程、论文、工具……" autocomplete="off"></div><div class="mobile-categories"><label for="category-select">资源分类</label><select id="category-select"></select></div><div class="result-head"><h3 id="current">全部资源</h3><span id="result-count"></span></div><div id="cards" class="cards"></div><p id="empty" hidden>没有找到匹配的资源，试试其他关键词。</p></section>
-      <section id="contribute" class="section contribute"><h2>参与维护</h2><p>欢迎推荐资料和成员文章。提交时请附上标题、作者、链接、简介及适合的方向；维护方法见 <a href="https://github.com/FAFU-Origin-Program/Origin-wiki">仓库 README</a>。</p><p>外部链接不代表获得转载许可。引用、复制或改编前，请查看原作者声明及具体许可证；安全测试请在授权范围内进行。</p></section>
-      <footer>原点计划 · 网络安全学习社区</footer>
-    </main>
-  </div>
-  <script src="resources.js"></script><script src="extra-resources.js"></script><script src="members.js"></script><script src="directions.js"></script><script src="direction-view.js"></script><script src="app.js"></script>
-</body></html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原点知识库</title>
+<meta name="description" content="原点知识库收录原点计划的学习资料：入门指引、基础知识、方向指南、练习平台、工具与赛事信息。内容面向原点计划成员，也对外开放。">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-root="" data-path="/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href=""><img src="assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link active" href="" aria-current="page">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="start/">新手指南</a>
+<a class="nav-link" href="start/environment/">环境配置</a>
+<a class="nav-link" href="start/skills/">基本功</a>
+<a class="nav-link" href="start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="basics/">知识地图</a>
+<a class="nav-link" href="basics/cs/">计算机基础</a>
+<a class="nav-link" href="basics/programming/">编程语言</a>
+<a class="nav-link" href="basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="basics/web/">Web 基础</a>
+<a class="nav-link" href="basics/crypto/">密码学基础</a>
+<a class="nav-link" href="basics/security/">安全基础概念</a>
+<a class="nav-link" href="basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="directions/">方向总览</a>
+<details class="nav-sub"><summary>科研专题</summary>
+<a class="nav-link sub" href="research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub"><summary>就业方向</summary>
+<a class="nav-link sub" href="career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="practice/contests/">赛事日历</a>
+<a class="nav-link" href="practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="resources/">资源目录</a>
+<a class="nav-link" href="tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="reference/glossary/">术语表</a>
+<a class="nav-link" href="reference/faq/">常见问题</a>
+<a class="nav-link" href="reference/rules/">规则速查</a>
+<a class="nav-link" href="contribute/">贡献指南</a>
+<a class="nav-link" href="changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol></ol></nav>
+<article class="content">
+<h1 id="原点知识库">原点知识库</h1>
+<p>原点知识库收录原点计划的学习资料：入门指引、基础知识、方向指南、练习平台、工具与赛事信息。内容面向原点计划成员，也对外开放。</p>
+<h2 id="从这里开始">从这里开始</h2>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>刚加入，不知道先做什么</td>
+<td><a href="start/">新手指南</a></td>
+</tr>
+<tr>
+<td>把开发环境装起来</td>
+<td><a href="start/environment/">环境配置</a></td>
+</tr>
+<tr>
+<td>了解有哪些方向、各自学什么</td>
+<td><a href="directions/">方向总览</a></td>
+</tr>
+<tr>
+<td>找课程、靶场、工具</td>
+<td><a href="resources/">资源目录</a></td>
+</tr>
+<tr>
+<td>查一个词是什么意思</td>
+<td><a href="reference/glossary/">术语表</a></td>
+</tr>
+<tr>
+<td>有疑问</td>
+<td><a href="reference/faq/">常见问题</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="内容分区">内容分区</h2>
+<table>
+<thead>
+<tr>
+<th>分区</th>
+<th>页面</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>入门</td>
+<td>新手指南、环境配置、基本功、学习方法</td>
+<td>入门期怎么过，每周做什么</td>
+</tr>
+<tr>
+<td>基础知识</td>
+<td>知识地图、计算机基础、编程语言、Linux 与命令行、Web 基础、密码学基础、安全基础概念、法律法规与安全边界</td>
+<td>各方向共用的基础</td>
+</tr>
+<tr>
+<td>方向</td>
+<td>方向总览、7 个科研专题、6 个就业方向</td>
+<td>每个方向一页：学什么、读什么、做出什么</td>
+</tr>
+<tr>
+<td>实践</td>
+<td>靶场与练习平台、CTF 入门、赛事日历、作品与项目</td>
+<td>在哪里练、比什么、怎么攒作品</td>
+</tr>
+<tr>
+<td>资源</td>
+<td>资源目录、工具清单</td>
+<td>全部外部资源与工具的索引</td>
+</tr>
+<tr>
+<td>参考</td>
+<td>术语表、常见问题、规则速查、贡献指南、更新日志</td>
+<td>查阅与维护说明</td>
+</tr>
+</tbody>
+</table>
+<h2 id="关于原点计划">关于原点计划</h2>
+<p>原点计划是网络安全协会发起的计算机安全自学共同体，面向全校开放，不面试、不设基础门槛，以 30 周为一轮。成员每周六 20:00 前提交周志，每个阶段交出一个可以点开的链接。培养体系、规则和各方向的完整介绍在<a class="ext" href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>。</p>
+<h2 id="使用说明">使用说明</h2>
+<ul>
+<li>顶部的搜索框可以搜页面内容，也可以搜资源名称。快捷键是 <code>Ctrl + K</code>（Mac 为 <code>Cmd + K</code>）。</li>
+<li>方向页的内容由主站资料生成，页面底部附有主站原文链接。</li>
+<li>外部资源归原作者所有，收录不代表获得转载许可。发现失效链接或内容错误，按<a href="contribute/">贡献指南</a>提交修正。</li>
+<li>安全相关内容只在授权范围内实践，见<a href="basics/law/">法律法规与安全边界</a>。</li>
+</ul>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/content/index.md" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<span></span>
+<a class="pager-link next" href="start/"><span>下一页</span><strong>新手指南</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="contribute/">贡献指南</a><a href="changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#从这里开始">从这里开始</a></li><li class="lvl2"><a href="#内容分区">内容分区</a></li><li class="lvl2"><a href="#关于原点计划">关于原点计划</a></li><li class="lvl2"><a href="#使用说明">使用说明</a></li></ul></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/wiki.js"></script>
+</body>
+</html>

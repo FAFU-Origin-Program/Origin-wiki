@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O2 智能模糊测试与测试用例生成 · 原点知识库</title>
+<meta name="description" content="让模型生成能打进程序深处的输入，而不是从空种子开始乱变异。">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-path="/research/o2-fuzzing/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../../"><img src="../../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../../start/">新手指南</a>
+<a class="nav-link" href="../../start/environment/">环境配置</a>
+<a class="nav-link" href="../../start/skills/">基本功</a>
+<a class="nav-link" href="../../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../../basics/">知识地图</a>
+<a class="nav-link" href="../../basics/cs/">计算机基础</a>
+<a class="nav-link" href="../../basics/programming/">编程语言</a>
+<a class="nav-link" href="../../basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="../../basics/web/">Web 基础</a>
+<a class="nav-link" href="../../basics/crypto/">密码学基础</a>
+<a class="nav-link" href="../../basics/security/">安全基础概念</a>
+<a class="nav-link" href="../../basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../../directions/">方向总览</a>
+<details class="nav-sub" open><summary>科研专题</summary>
+<a class="nav-link sub" href="../../research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub active" href="../../research/o2-fuzzing/" aria-current="page">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="../../research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="../../research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="../../research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub"><summary>就业方向</summary>
+<a class="nav-link sub" href="../../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="../../career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="../../career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="../../career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="../../career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="../../practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="../../practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="../../practice/contests/">赛事日历</a>
+<a class="nav-link" href="../../practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../../resources/">资源目录</a>
+<a class="nav-link" href="../../tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="../../reference/glossary/">术语表</a>
+<a class="nav-link" href="../../reference/faq/">常见问题</a>
+<a class="nav-link" href="../../reference/rules/">规则速查</a>
+<a class="nav-link" href="../../contribute/">贡献指南</a>
+<a class="nav-link" href="../../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../../">首页</a></li><li><a href="../../directions/">方向</a></li><li>科研专题</li></ol></nav></ol></nav>
+<article class="content">
+<h1>O2 智能模糊测试与测试用例生成</h1>
+<p class="lead">让模型生成能打进程序深处的输入，而不是从空种子开始乱变异。</p>
+<div class="table-wrap"><table class="info">
+<thead><tr><th>类别</th><th>难度</th><th>算力需求</th></tr></thead><tbody>
+<tr><td>AI4Sec</td><td>★★★★☆ 较难</td><td>本地 CPU</td></tr>
+</tbody></table></div>
+<h2 id="background">研究背景</h2><p>模糊测试（fuzzing）是过去十年最成功的漏洞发现技术：它不需要理解程序语义，只需要不停地喂输入、看有没有崩。AFL 在 2013 年之后把「覆盖率引导」做成了工程标准，随后十年学术界沿着几个方向不断加码：能量调度、变异策略、语法与结构感知、定向模糊测试。</p>
+<p>到 2020 年前后，这个方向似乎已经「卷到头」了：AFL++ 把散落各处的改进打包成可用工具（WOOT'20），LibAFL 把模糊测试拆成可复用的模块（CCS'22），工程上已经足够成熟。</p>
+<p>LLM 的出现重新打开了这个领域。因为模糊测试最难的环节恰恰是「语义」：种子生成（能不能直接生成格式正确且能触发深层逻辑的输入）、语法推断（能不能从少量样本推断出输入文法）、harness 生成（能不能自动写出 fuzz target）、crash 分类与去重、定向到达。</p>
+<p>同时也有清醒的声音：《When Fuzzing Meets LLMs: Challenges and Opportunities》（arXiv 2404.16297）系统梳理了 LLM 用于模糊测试时的五个主要挑战（成本、稳定性、幻觉、评测口径、与传统方法的整合），并逐条在近期顶会论文里核实了这些问题的普遍性。这篇应该和「LLM 很棒」的论文一起读。</p>
+<h2 id="tension">核心张力</h2><p>LLM 能补上模糊测试最缺的语义环节，但它的成本比传统变异高四五个数量级——问题不是能不能用，而是在哪一环用、用多少次。</p>
+<h2 id="significance">为什么值得做</h2><div class="table-wrap"><table>
+<thead><tr><th>角度</th><th>说明</th></tr></thead><tbody>
+<tr><td>科研角度</td><td>这是少数有客观指标的安全方向：覆盖率、到达目标代码的时间、crash 数、去重后的 unique crash 数——都不依赖人的主观判断。这意味着本科生的实验结论可以和顶会论文直接比较。</td></tr>
+<tr><td>教学角度</td><td>要求你同时掌握：程序如何被插桩、覆盖率如何度量、进程如何被高效调度、以及「如何设计一个公平的对比实验」。这些都是硬功夫。</td></tr>
+<tr><td>就业角度</td><td>模糊测试是安全厂商（尤其做产品侧与漏洞研究的团队）的核心技能，而「LLM + fuzzing」是 2025 年各家的新投入点。</td></tr>
+</tbody></table></div>
+<h2 id="challenges">核心挑战</h2><ul class="dl">
+<li><strong>LLM 生成输入的「合法但无用」问题</strong><p>模型能生成语法合法的输入，但语义上有意义的比例很低。真正触发 bug 的往往是边界值、超长嵌套、编码异常。于是出现一个反直觉的现象：LLM 生成的种子有时比随机种子更差，因为它把搜索空间「引导」到了常见语法的中央区域，反而远离了边界。</p></li>
+<li><strong>成本与吞吐的矛盾</strong><p>模糊测试的本质是「每秒执行几万次」，而 LLM 生成一次可能要几百毫秒到几秒，成本高 4–5 个数量级。所以问题不是「能不能用 LLM」，而是在哪一环用、用多少次、什么时候切换到传统变异。</p></li>
+<li><strong>评测口径不统一</strong><p>不同论文用不同的目标程序、不同的时间预算、不同的基线配置，「提升 20% 覆盖率」可能只是基线调得不好。Magma、FuzzBench 这类基准的存在就是为了解决这个问题，但很多论文仍在自己挑的目标上跑。</p></li>
+<li><strong>crash 去重与根因归因</strong><p>同一个 bug 可能产生上千个 crash。去重靠栈回溯哈希，但栈回溯会受 ASLR、编译器优化、调用路径影响。更深的问题是：这个 crash 属于已知 CVE 还是新的？</p></li>
+<li><strong>算力与时间（你们特有）</strong><p>模糊测试是「时间换成果」的技术。一次有意义的对照实验至少需要 24 小时 × 若干配置。你们没有服务器，只能在本地跑——这需要更聪明的实验设计（缩短时间预算、减少目标数、用公开的 FuzzBench 数据做交叉验证）。</p></li>
+</ul>
+<h2 id="reading">阅读材料</h2>
+<h3 id="基础">基础</h3><ul>
+<li><strong>The Fuzzing Book</strong>（fuzzingbook.org，全本免费，MIT 代码许可）：这本书不分 Part，是约 37 章平铺。推荐先读第 1–14 章（输入生成、变异、覆盖率、搜索式测试），后面的语法与符号执行部分按需读。</li>
+<li><strong>AFL 技术白皮书</strong>（Zalewski）：20 页讲清了 AFL 的每一个设计取舍（fork server、覆盖率位图、能量调度）。读懂它，你才知道后来的改进都在改什么。</li>
+<li><strong>LibAFL 官方文档与 book</strong>：你要动手就从这开始——它把 fuzzer 拆成可组合的模块，改一个组件比改 AFL 容易十倍。</li>
+<li>前置补课：<strong>pwn.college</strong> 的 program 相关模块，建立「程序在内存里怎么跑」的直觉。</li>
+</ul>
+<h3 id="入门文献">入门文献</h3><div class="table-wrap"><table>
+<thead><tr><th>文献</th><th>链接</th><th>说明</th></tr></thead><tbody>
+<tr><td>Manès et al., The Art, Science, and Engineering of Fuzzing: A Survey, IEEE TSE 2019</td><td><a href="https://arxiv.org/abs/1812.00140" target="_blank" rel="noopener noreferrer">arXiv 1812.00140</a></td><td>必读第一篇。它把模糊测试拆成「预处理—调度—变异—执行—检查」五个阶段，统一了术语。读完你就有了一张地图。</td></tr>
+<tr><td>Zalewski, AFL 技术白皮书</td><td>lcamtuf.coredump.cx/afl</td><td>工程奠基。理解覆盖率引导的核心机制。</td></tr>
+<tr><td>Fioraldi et al., AFL++: Combining Incremental Steps of Fuzzing Research, WOOT 2020</td><td>USENIX</td><td>它把十年改进打包成一个可用工具，等于一份「这个领域做过什么」的清单。</td></tr>
+<tr><td>Böhme et al., Coverage-based Greybox Fuzzing as Markov Chain (AFLFast), CCS 2016</td><td>方法经典</td><td>把「能量调度」数学化。理解了它，你才知道「给哪个种子更多时间」是个可以优化的目标函数。</td></tr>
+</tbody></table></div>
+<h3 id="进阶文献">进阶文献</h3><div class="table-wrap"><table>
+<thead><tr><th>文献</th><th>链接</th><th>说明</th></tr></thead><tbody>
+<tr><td>Fioraldi et al., LibAFL: A Framework to Build Modular and Reusable Fuzzers, CCS 2022</td><td>PDF</td><td>这是你实际要动手的地方。它的模块化设计让「换一个调度器/变异器」变成几行代码。</td></tr>
+<tr><td>FuzzBench 的设计文档与排行榜</td><td>Google</td><td>理解「怎样才算公平的对比实验」。你的实验设计应该照它来。</td></tr>
+<tr><td>When Fuzzing Meets LLMs: Challenges and Opportunities</td><td><a href="https://arxiv.org/pdf/2404.16297" target="_blank" rel="noopener noreferrer">arXiv 2404.16297</a></td><td>必读。论文提出五个挑战：driver 生成质量、对代码的理解范围、生成输入的多样性、输入合法性、以及对检测机制的理解。它替你写好了「这个方向的问题清单」。</td></tr>
+<tr><td>Large Language Model guided Protocol Fuzzing, NDSS 2024</td><td>PDF</td><td>让 LLM 推断协议状态机，这是「LLM 补语义」最成功的案例之一。</td></tr>
+<tr><td>google/oss-fuzz-gen</td><td>GitHub（注：仓库已于 2026-11 归档，仍可读可用）</td><td>让 LLM 自动生成 fuzz target（harness）。这是最工程可落地的 LLM+fuzzing 应用，虽然已归档但代码与思路仍值得读。</td></tr>
+<tr><td>Large Language Models Based Fuzzing Techniques: A Survey</td><td><a href="https://arxiv.org/html/2402.00350v1" target="_blank" rel="noopener noreferrer">arXiv 2402.00350</a></td><td>作为补充，覆盖到 2024 年的方法统计。</td></tr>
+</tbody></table></div>
+<h3 id="工具与数据">工具与数据</h3><div class="table-wrap"><table>
+<thead><tr><th>名称</th><th>类型</th><th>说明</th><th>成本</th></tr></thead><tbody>
+<tr><td>FuzzBench</td><td>基准平台</td><td>公平对比不同 fuzzer；也提供公开历史结果，可在算力不足时引用</td><td>中（可只读结果）</td></tr>
+<tr><td>AFL++</td><td>工具</td><td>现成 fuzzer，支持自定义 mutator</td><td>低</td></tr>
+<tr><td>LibAFL</td><td>框架</td><td>模块化，改调度器/变异器只需几行</td><td>中</td></tr>
+<tr><td>oss-fuzz-gen</td><td>代码</td><td>LLM 自动生成 fuzz target</td><td>中</td></tr>
+<tr><td>Magma</td><td>基准</td><td>注入式漏洞基准，可测「发现了多少个已知 bug」</td><td>高（要编译多个目标）</td></tr>
+<tr><td>OSS-Fuzz 公开 bug 库</td><td>数据</td><td>真实的「fuzzing 发现了什么」统计</td><td>低（只读）</td></tr>
+<tr><td>Fuzz Introspector</td><td>工具</td><td>静态分析出「哪些代码还没被覆盖」，帮你选目标</td><td>中</td></tr>
+</tbody></table></div>
+<div class="admonition tip"><p class="admonition-title">提示</p><p>第一个实验用 cJSON 或 libpng（代码量小、编译快、有已知 CVE），跑 6 小时 × 2 配置就够写出一份像样的报告。不要碰浏览器。</p></div>
+<h2 id="plan">十周安排</h2><div class="table-wrap"><table>
+<thead><tr><th>阶段</th><th>周次</th><th>内容</th><th>产出</th></tr></thead><tbody>
+<tr><td>读</td><td>W17–W19</td><td>TSE 综述 + AFL 白皮书 + 精读 AFLFast；The Fuzzing Book 第 1–3 部分跑通 5 个示例</td><td>3 篇笔记 + 5 个可运行示例的日志</td></tr>
+<tr><td>复现</td><td>W20–W24</td><td>用 LibAFL 或 AFL++ 对一个开源小项目跑通，复现一篇论文的覆盖率曲线</td><td>复现报告（含 3 个失败配置）+ 覆盖率曲线</td></tr>
+<tr><td>改进</td><td>W25–W26</td><td>换种子调度 / 加字典 / 用 LLM 生成种子，与 baseline 对照</td><td>对比表 + 结论（哪怕「没提升」）</td></tr>
+</tbody></table></div>
+<h2 id="repro">复现目标</h2>
+<h3 id="最低目标">最低目标</h3><ul>
+<li>对一个你自己编译的小目标（cJSON、libpng、libxml2 的某个小版本）跑通 AFL++ 或 LibAFL，产出覆盖率随时间变化的曲线 + unique crash 列表</li>
+<li>复现 AFLFast 的「能量调度」效果：同一目标，开/关 fast schedule，曲线差异</li>
+</ul>
+<h3 id="加分项">加分项</h3><ul>
+<li>用 LLM 生成 10 个种子，与传统字典种子对比，测「到达同一覆盖率所需时间」</li>
+<li>记录 LLM 生成的种子中「格式合法但未提升覆盖率」的比例（这个数字本身就是结论）</li>
+</ul>
+<h2 id="gaps">可以做的切口</h2><div class="table-wrap"><table>
+<thead><tr><th>切口</th><th>难度</th><th>说明</th></tr></thead><tbody>
+<tr><td>LLM 种子 vs 真实样本种子的到达时间对比</td><td>低</td><td>纯实证，指标硬，最容易出结果</td></tr>
+<tr><td>三种调度器在同一目标上的曲线对比</td><td>低</td><td>不需要发明算法，只需严谨实验</td></tr>
+<tr><td>LLM 生成种子的「浪费率」统计</td><td>低</td><td>「合法但无用」比例，几乎没人量化过</td></tr>
+<tr><td>crash 去重与 LLM 辅助分类</td><td>中</td><td>直击工业痛点</td></tr>
+<tr><td>针对 Protocol / 文件格式的 LLM grammar 生成</td><td>中高</td><td>与 NDSS'24 那条线对接</td></tr>
+</tbody></table></div>
+<h2 id="pitfalls">常见坑</h2><ul>
+<li>别一开始选大目标（浏览器、内核）：crash 太多且难归因，你的 10 周会全花在分诊上。</li>
+<li>必须去重：不报 unique crash 数，只报 crash 数，结论无意义。</li>
+<li>只 fuzz 你自己编译的目标。</li>
+<li>时间预算要写清：跑了 24h 还是 6h？不同时间预算的曲线不能直接比。</li>
+<li>LLM 成本：如果每条种子都调模型，一天可能烧掉几十元。先算「每 1000 条种子成本」再决定规模。</li>
+</ul>
+<h2 id="closing">结语</h2><p>模糊测试的美妙之处在于：它不会给你主观的安慰。覆盖率涨没涨、crash 有没有新的，一跑就知道。希望你在这 10 周里学到的，不只是「怎么用 AFL++」，而是怎么设计一个自己都挑不出毛病的对比实验。</p>
+<p class="muted">本页内容由主站的专题资料生成，原页面见<a href="https://fafu-origin-program.github.io/Origin-Program/research/o2-fuzzing/" target="_blank" rel="noopener noreferrer">科研专题 O2</a>。</p><h2 id="related">相关资源</h2><ul class="related"><li><a class="ext" href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><span>针对机器学习系统的对抗战术与案例知识库</span></li><li><a class="ext" href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP Gen AI Security Project</a><span>OWASP 的生成式 AI 安全项目，含 LLM Top 10</span></li><li><a class="ext" href="https://owasp.org/projects/machine-learning-security-top-ten" target="_blank" rel="noopener noreferrer">OWASP ML Security Top 10</a><span>机器学习系统的十大安全风险</span></li><li><a class="ext" href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI RMF</a><span>美国 NIST 的 AI 风险管理框架</span></li><li><a class="ext" href="https://airc.nist.gov/" target="_blank" rel="noopener noreferrer">NIST AI 资源中心</a><span>NIST 的 AI 相关标准与工具索引</span></li><li><a class="ext" href="https://huggingface.co/docs/hub/security" target="_blank" rel="noopener noreferrer">Hugging Face 安全文档</a><span>模型仓库与模型文件的安全实践</span></li><li><a class="ext" href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener noreferrer">Garak</a><span>大语言模型的漏洞探测与红队扫描工具</span></li><li><a class="ext" href="https://www.promptfoo.dev/" target="_blank" rel="noopener noreferrer">promptfoo</a><span>提示词与大模型应用的测试评测框架</span></li></ul><p class="muted">以上摘自资源目录，完整分类见：<a href="../../resources/#cat=AI%20%E4%B8%8E%E5%AE%89%E5%85%A8">AI 与安全</a>、<a href="../../resources/#cat=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80">机器学习基础</a>、<a href="../../resources/#cat=%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87">科研与论文</a>、<a href="../../resources/#cat=%E5%BA%94%E7%94%A8%E5%AE%89%E5%85%A8%E4%B8%8E%E5%BC%80%E5%8F%91">应用安全与开发</a>。</p>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/data/research.json" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../../research/o1-llm-vuln/"><span>上一页</span><strong>O1 LLM 辅助漏洞发现与自动修复</strong></a>
+<a class="pager-link next" href="../../research/o3-bcsd/"><span>下一页</span><strong>O3 二进制代码相似性与机器学习</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#background">研究背景</a></li><li class="lvl2"><a href="#tension">核心张力</a></li><li class="lvl2"><a href="#significance">为什么值得做</a></li><li class="lvl2"><a href="#challenges">核心挑战</a></li><li class="lvl2"><a href="#reading">阅读材料</a></li><li class="lvl3"><a href="#基础">基础</a></li><li class="lvl3"><a href="#入门文献">入门文献</a></li><li class="lvl3"><a href="#进阶文献">进阶文献</a></li><li class="lvl3"><a href="#工具与数据">工具与数据</a></li><li class="lvl2"><a href="#plan">十周安排</a></li><li class="lvl2"><a href="#repro">复现目标</a></li><li class="lvl3"><a href="#最低目标">最低目标</a></li><li class="lvl3"><a href="#加分项">加分项</a></li><li class="lvl2"><a href="#gaps">可以做的切口</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#closing">结语</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

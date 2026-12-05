@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E 数据安全 / 合规 · 原点知识库</title>
+<meta name="description" content="把条款翻译成可执行的工程动作，而不是背下来。">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-path="/career/e-grc/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../../"><img src="../../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../../start/">新手指南</a>
+<a class="nav-link" href="../../start/environment/">环境配置</a>
+<a class="nav-link" href="../../start/skills/">基本功</a>
+<a class="nav-link" href="../../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../../basics/">知识地图</a>
+<a class="nav-link" href="../../basics/cs/">计算机基础</a>
+<a class="nav-link" href="../../basics/programming/">编程语言</a>
+<a class="nav-link" href="../../basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="../../basics/web/">Web 基础</a>
+<a class="nav-link" href="../../basics/crypto/">密码学基础</a>
+<a class="nav-link" href="../../basics/security/">安全基础概念</a>
+<a class="nav-link" href="../../basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../../directions/">方向总览</a>
+<details class="nav-sub"><summary>科研专题</summary>
+<a class="nav-link sub" href="../../research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="../../research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="../../research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="../../research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="../../research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub" open><summary>就业方向</summary>
+<a class="nav-link sub" href="../../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="../../career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="../../career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub active" href="../../career/e-grc/" aria-current="page">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="../../career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="../../practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="../../practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="../../practice/contests/">赛事日历</a>
+<a class="nav-link" href="../../practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../../resources/">资源目录</a>
+<a class="nav-link" href="../../tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="../../reference/glossary/">术语表</a>
+<a class="nav-link" href="../../reference/faq/">常见问题</a>
+<a class="nav-link" href="../../reference/rules/">规则速查</a>
+<a class="nav-link" href="../../contribute/">贡献指南</a>
+<a class="nav-link" href="../../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../../">首页</a></li><li><a href="../../directions/">方向</a></li><li>就业方向</li></ol></nav></ol></nav>
+<article class="content">
+<h1>E 数据安全 / 合规</h1>
+<p class="lead">把条款翻译成可执行的工程动作，而不是背下来。</p>
+<div class="table-wrap"><table class="info">
+<thead><tr><th>英文名</th><th>本科可入门</th><th>最小可投递作品</th></tr></thead><tbody>
+<tr><td>Data Security / GRC</td><td>★★★☆☆ 需要基础</td><td>1 份自查报告加 1 套制度文本</td></tr>
+</tbody></table></div>
+<h2 id="daily">日常工作</h2><ul>
+<li>数据分类分级</li>
+<li>DLP 与脱敏方案</li>
+<li>等保测评与内审外审</li>
+<li>制度编写与整改跟踪</li>
+</ul>
+<h2 id="jd">真实岗位要求</h2><ul class="dl">
+<li><strong>北森 · 安全工程师（2026）</strong><p>安全风险评估、合规差距分析、问题整改及审计支持；安全制度与流程制定优化；安全基线制定与落实；安全意识培训与法律宣贯；与监管机构联络沟通。</p></li>
+<li><strong>仙工智能 · 信息安全工程师</strong><p>ISO 27001/27701/20000、等保 2.0 的规划落地与内审外审；数据分类分级、DLP；AI 应用访问控制与合规评估。</p></li>
+</ul>
+<h2 id="observation">岗位共同点</h2><p>二线真实情况：等保测评机构、国企、医院、制造业大量招人，本科足够，稳定性好，加班少，但薪资上限低。</p>
+<h2 id="stack">能力清单</h2><div class="table-wrap"><table>
+<thead><tr><th>优先级</th><th>技能</th><th>说明</th></tr></thead><tbody>
+<tr><td>P0</td><td>网络安全法 / 数据安全法 / 个人信息保护法 基本条款</td><td>—</td></tr>
+<tr><td>P0</td><td>等保 2.0 的定级与测评流程</td><td>—</td></tr>
+<tr><td>P0</td><td>数据分类分级方法论</td><td>—</td></tr>
+<tr><td>P0</td><td>风险分析方法（资产-威胁-脆弱性-影响）</td><td>—</td></tr>
+<tr><td>P0</td><td>制度写作</td><td>核心技能，不是软技能</td></tr>
+<tr><td>P1</td><td>ISO 27001 控制项框架</td><td>—</td></tr>
+<tr><td>P1</td><td>DLP / 加密 / 脱敏的技术方案对比</td><td>—</td></tr>
+<tr><td>P2</td><td>隐私计算、跨境数据流动</td><td>—</td></tr>
+</tbody></table></div>
+<h2 id="reading">建议阅读</h2><div class="table-wrap"><table>
+<thead><tr><th>资料</th><th>说明</th><th>优先级</th><th>费用</th><th>读哪些</th></tr></thead><tbody>
+<tr><td>网络安全法 / 数据安全法 / 个人信息保护法</td><td>原文，都不长</td><td>必做</td><td>免费</td><td>全文</td></tr>
+<tr><td>GB/T 22239-2019（等保 2.0）</td><td>国家标准原文</td><td>必做</td><td>公开</td><td>第 6–8 章（技术要求、管理要求）</td></tr>
+<tr><td>GB/T 22240-2020（定级指南）</td><td>等保定级</td><td>推荐</td><td>公开</td><td>全文</td></tr>
+<tr><td>Security Engineering 第 5 / 25 / 26 章</td><td>Economics / Privacy / Law</td><td>推荐</td><td>免费</td><td>第 8 章（Economics）、第 26 章（Surveillance or Privacy?）</td></tr>
+<tr><td>ISO/IEC 27001 控制项</td><td>框架概览</td><td>选看</td><td>公开概要</td><td>附录 A 的控制项分类</td></tr>
+<tr><td>NIST CSF 2.0</td><td>美国的框架，可对照</td><td>选看</td><td>免费</td><td>Identify / Protect / Detect / Respond / Recover 五功能</td></tr>
+<tr><td>GB/T 22240-2020 定级指南</td><td>等保定级</td><td>推荐</td><td>公开</td><td>全文</td></tr>
+<tr><td>GB/T 35273-2020 个人信息安全规范</td><td>实务标准</td><td>必做</td><td>公开</td><td>第 5–8 章</td></tr>
+<tr><td>ISO/IEC 27001 附录 A 控制项</td><td>控制项分类</td><td>选看</td><td>公开概要</td><td>理解「控制项」怎么组织</td></tr>
+<tr><td>一个真实企业的隐私政策</td><td>公开可得</td><td>推荐</td><td>免费</td><td>逐条对照《个人信息保护法》，看它合规吗</td></tr>
+<tr><td>某上市公司年报的「数据安全」章节</td><td>公开披露</td><td>选看</td><td>免费</td><td>看企业实际怎么讲合规</td></tr>
+<tr><td>中国网络安全等级保护网公开材料</td><td>官方</td><td>查阅</td><td>免费</td><td>政策解读与常见问题</td></tr>
+</tbody></table></div>
+<h2 id="books">书籍</h2><div class="table-wrap"><table>
+<thead><tr><th>书名</th><th>费用</th><th>读哪些</th></tr></thead><tbody>
+<tr><td>Security Engineering（Anderson, 3rd）</td><td>免费</td><td>第 8 章（Economics）、第 26 章（Surveillance or Privacy?）</td></tr>
+<tr><td>等保 2.0 标准原文（GB/T 22239-2019）</td><td>公开</td><td>第 6–8 章（技术要求、管理要求）</td></tr>
+<tr><td>个人信息保护法 / 数据安全法</td><td>公开</td><td>全文（不长）</td></tr>
+</tbody></table></div>
+<h2 id="courses">课程与练习</h2><ul>
+<li>无专门公开课 → 用官方标准原文 + 等保测评机构的公开课件</li>
+<li>ISO 27001 的公开解读材料</li>
+</ul>
+<h2 id="stages">阶段路线</h2><div class="table-wrap"><table>
+<thead><tr><th>阶段</th><th>主题</th><th>时长</th><th>目标</th><th>产出</th></tr></thead><tbody>
+<tr><td>阶段 1</td><td>法规与框架</td><td>6 周</td><td>读三部法原文 + 等保标准</td><td>「与我相关条款」清单</td></tr>
+<tr><td>阶段 2</td><td>落地实践</td><td>10 周</td><td>给协会做一次「小型等保自查」：资产清单 → 风险清单 → 整改建议</td><td>自查报告（真实可用）</td></tr>
+<tr><td>阶段 3</td><td>审计模拟</td><td>8 周</td><td>模拟内审：写制度 → 检查执行 → 出不符合项 → 整改跟踪</td><td>制度文本 + 不符合项清单 + 整改记录</td></tr>
+</tbody></table></div>
+<h2 id="explore">自己探索</h2><ul>
+<li>给协会做一次小型等保自查：资产清单 → 风险清单 → 整改建议</li>
+<li>写一份一页纸的「数据分类分级」方案，给一个假想的校园系统</li>
+<li>逐条对照《个人信息保护法》，审一份真实的隐私政策</li>
+<li>模拟一次内审：写制度 → 检查 → 出不符合项 → 跟踪整改</li>
+</ul>
+<h2 id="portfolio">最小可投递作品</h2><ul>
+<li>1 份自查报告（真实可用，最好是给协会做的那份）</li>
+<li>1 套制度文本（能落地的那种，不是抄模板）</li>
+<li>这个方向的简历要有「制度文本」和「自查报告」，不是 GitHub 代码</li>
+</ul>
+<h2 id="pitfalls">常见坑</h2><ul>
+<li>别把这方向当「背条款」。真正的能力是把条款翻译成可执行的工程动作。</li>
+<li>想拿高薪不要选这条路（天花板明确）；想要稳定和低加班，这是最优解。</li>
+<li>制度写作是核心技能，不是软技能——写不清楚就是干不了这个活。</li>
+</ul>
+<h2 id="ai">AI 怎么用在合规里</h2><div class="table-wrap"><table>
+<thead><tr><th>场景</th><th>说明</th></tr></thead><tbody>
+<tr><td>条款对照</td><td>把标准条款与内部制度并排给模型，找出缺项</td></tr>
+<tr><td>制度草稿</td><td>让模型按模板起稿，人来补实际流程与责任人</td></tr>
+<tr><td>隐私政策审查</td><td>逐条对照《个人信息保护法》，标出可能不合规的表述</td></tr>
+<tr><td>AI 应用本身的合规</td><td>对自建的大模型应用做一次风险评估：数据、日志、输出</td></tr>
+<tr><td>注意</td><td>合规结论不能由模型定，只能由人和监管口径定</td></tr>
+</tbody></table></div>
+<p class="muted">本页内容由主站的方向资料生成，原页面见<a href="https://fafu-origin-program.github.io/Origin-Program/career/e-grc/" target="_blank" rel="noopener noreferrer">就业方向 E</a>。</p><h2 id="related">相关资源</h2><ul class="related"><li><a class="ext" href="https://flk.npc.gov.cn/" target="_blank" rel="noopener noreferrer">国家法律法规数据库</a><span>查询法律、行政法规等原文</span></li><li><a class="ext" href="https://www.cac.gov.cn/" target="_blank" rel="noopener noreferrer">中国网信网</a><span>国家网信办的法规、政策与执法信息</span></li><li><a class="ext" href="https://www.gov.cn/zhengce/content/202409/content_6977766.htm" target="_blank" rel="noopener noreferrer">《网络数据安全管理条例》</a><span>2025 年 1 月 1 日起施行，中国政府网原文</span></li><li><a class="ext" href="https://www.gov.cn/zhengce/content/2021-08/17/content_5631671.htm" target="_blank" rel="noopener noreferrer">《关键信息基础设施安全保护条例》</a><span>2021 年 9 月 1 日起施行，中国政府网原文</span></li><li><a class="ext" href="https://www.tc260.org.cn/" target="_blank" rel="noopener noreferrer">全国网络安全标准化技术委员会</a><span>网络安全国家标准的立项与征求意见</span></li><li><a class="ext" href="https://openstd.samr.gov.cn/bzgk/gb/" target="_blank" rel="noopener noreferrer">国家标准全文公开系统</a><span>查询国家标准，含网络安全等级保护系列标准</span></li><li><a class="ext" href="https://www.nist.gov/privacy-framework" target="_blank" rel="noopener noreferrer">NIST Privacy Framework</a><span>隐私风险管理的框架</span></li><li><a class="ext" href="https://www.nist.gov/privacy-engineering" target="_blank" rel="noopener noreferrer">NIST Privacy Engineering</a><span>隐私工程的研究与资源</span></li></ul><p class="muted">以上摘自资源目录，完整分类见：<a href="../../resources/#cat=%E6%95%B0%E6%8D%AE%E5%AE%89%E5%85%A8%E4%B8%8E%E5%90%88%E8%A7%84">数据安全与合规</a>。</p>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/data/career.json" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../../career/d-appsec/"><span>上一页</span><strong>D 应用安全 / 安全开发</strong></a>
+<a class="pager-link next" href="../../career/f-forensics/"><span>下一页</span><strong>F 电子数据取证 / DFIR</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#daily">日常工作</a></li><li class="lvl2"><a href="#jd">真实岗位要求</a></li><li class="lvl2"><a href="#observation">岗位共同点</a></li><li class="lvl2"><a href="#stack">能力清单</a></li><li class="lvl2"><a href="#reading">建议阅读</a></li><li class="lvl2"><a href="#books">书籍</a></li><li class="lvl2"><a href="#courses">课程与练习</a></li><li class="lvl2"><a href="#stages">阶段路线</a></li><li class="lvl2"><a href="#explore">自己探索</a></li><li class="lvl2"><a href="#portfolio">最小可投递作品</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#ai">AI 怎么用在合规里</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

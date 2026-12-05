@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>赛事日历 · 原点知识库</title>
+<meta name="description" content="本页列出与成员相关的国内外赛事，供组队和安排时间时参考。具体的日期、规则和报名方式以主办方当年的通知为准，完整的赛程可以在 CTFtime 查询。">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-path="/practice/contests/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../../"><img src="../../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../../start/">新手指南</a>
+<a class="nav-link" href="../../start/environment/">环境配置</a>
+<a class="nav-link" href="../../start/skills/">基本功</a>
+<a class="nav-link" href="../../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../../basics/">知识地图</a>
+<a class="nav-link" href="../../basics/cs/">计算机基础</a>
+<a class="nav-link" href="../../basics/programming/">编程语言</a>
+<a class="nav-link" href="../../basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="../../basics/web/">Web 基础</a>
+<a class="nav-link" href="../../basics/crypto/">密码学基础</a>
+<a class="nav-link" href="../../basics/security/">安全基础概念</a>
+<a class="nav-link" href="../../basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../../directions/">方向总览</a>
+<details class="nav-sub"><summary>科研专题</summary>
+<a class="nav-link sub" href="../../research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="../../research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="../../research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="../../research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="../../research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub"><summary>就业方向</summary>
+<a class="nav-link sub" href="../../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="../../career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="../../career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="../../career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="../../career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="../../practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="../../practice/ctf/">CTF 入门</a>
+<a class="nav-link active" href="../../practice/contests/" aria-current="page">赛事日历</a>
+<a class="nav-link" href="../../practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../../resources/">资源目录</a>
+<a class="nav-link" href="../../tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="../../reference/glossary/">术语表</a>
+<a class="nav-link" href="../../reference/faq/">常见问题</a>
+<a class="nav-link" href="../../reference/rules/">规则速查</a>
+<a class="nav-link" href="../../contribute/">贡献指南</a>
+<a class="nav-link" href="../../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../../">首页</a></li><li><a href="../../practice/labs/">实践</a></li></ol></nav></ol></nav>
+<article class="content">
+<h1 id="赛事日历">赛事日历</h1>
+<p>本页列出与成员相关的国内外赛事，供组队和安排时间时参考。具体的日期、规则和报名方式以主办方当年的通知为准，完整的赛程可以在 <a class="ext" href="https://ctftime.org/" target="_blank" rel="noopener noreferrer">CTFtime</a> 查询。</p>
+<h2 id="国内赛事">国内赛事</h2>
+<table>
+<thead>
+<tr>
+<th>赛事</th>
+<th>主办</th>
+<th>面向</th>
+<th>形式</th>
+<th>往届时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全国大学生信息安全竞赛（CISCN）</td>
+<td>教育部高等学校网络空间安全专业教学指导委员会</td>
+<td>高校在校学生，每队最多 4 人</td>
+<td>线上初赛、分区半决赛、总决赛</td>
+<td>初赛多在 4 至 5 月，决赛在暑期</td>
+</tr>
+<tr>
+<td>强网杯</td>
+<td>中央网信办指导，河南省委网信办、河南省教育厅、郑州市人民政府、信息工程大学等联合主办</td>
+<td>公开报名</td>
+<td>线上赛与线下决赛</td>
+<td>2015 年创办，每年一届</td>
+</tr>
+<tr>
+<td>网鼎杯</td>
+<td>公安部指导，举办地人民政府等主办</td>
+<td>公开报名，按行业分组</td>
+<td>线上预选与线下决赛</td>
+<td>2018 年首届，之后约两年一届</td>
+</tr>
+<tr>
+<td>XCTF 联赛</td>
+<td>中国网络空间安全协会竞评演练工作组主办，赛宁网安承办</td>
+<td>公开报名</td>
+<td>多站分站赛加总决赛</td>
+<td>2014 年启动，赛季在半年以上</td>
+</tr>
+<tr>
+<td>蓝帽杯</td>
+<td>公安部网络安全保卫局指导，中国人民公安大学、北京理工大学、奇安信科技集团主办</td>
+<td>公安院校与普通高校的学生</td>
+<td>线上赛与线下决赛</td>
+<td>决赛多在下半年</td>
+</tr>
+<tr>
+<td>RealWorld CTF</td>
+<td>长亭科技</td>
+<td>公开报名，国际赛事</td>
+<td>解题为主，题目取自真实场景</td>
+<td>不定期</td>
+</tr>
+</tbody>
+</table>
+<p>官网：<a class="ext" href="http://www.ciscn.cn/" target="_blank" rel="noopener noreferrer">全国大学生信息安全竞赛</a>、<a class="ext" href="https://www.qiangwangbei.com/" target="_blank" rel="noopener noreferrer">强网杯</a>、<a class="ext" href="http://www.wangdingcup.com/" target="_blank" rel="noopener noreferrer">网鼎杯</a>、<a class="ext" href="https://realworldctf.com/" target="_blank" rel="noopener noreferrer">RealWorld CTF</a>。其他比赛的信息可以在 <a class="ext" href="https://www.saikr.com/" target="_blank" rel="noopener noreferrer">赛氪</a> 检索。</p>
+<p>全国大学生信息安全竞赛另设作品赛，提交安全相关的作品或工具，与创新实践能力赛分开报名。</p>
+<h2 id="国际赛事">国际赛事</h2>
+<table>
+<thead>
+<tr>
+<th>赛事</th>
+<th>说明</th>
+<th>往届时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>picoCTF</td>
+<td>卡内基梅隆大学 CyLab 主办，面向初学者，题目友好</td>
+<td>每年 3 月前后</td>
+</tr>
+<tr>
+<td>DEF CON CTF</td>
+<td>历史最久的 CTF 之一，在每年的 DEF CON 大会期间举行</td>
+<td>8 月</td>
+</tr>
+<tr>
+<td>Google CTF</td>
+<td>Google 主办</td>
+<td>每年不同，见 CTFtime</td>
+</tr>
+<tr>
+<td>PlaidCTF</td>
+<td>卡内基梅隆大学 PPP 战队主办</td>
+<td>每年不同，见 CTFtime</td>
+</tr>
+<tr>
+<td>HITCON CTF</td>
+<td>难度较高</td>
+<td>每年不同，见 CTFtime</td>
+</tr>
+<tr>
+<td>DiceCTF、SekaiCTF、corCTF</td>
+<td>水平较高的国际赛事</td>
+<td>每年不同，见 CTFtime</td>
+</tr>
+<tr>
+<td>NahamCon CTF</td>
+<td>面向各水平的选手</td>
+<td>每年不同，见 CTFtime</td>
+</tr>
+</tbody>
+</table>
+<p>官网：<a class="ext" href="https://picoctf.org/" target="_blank" rel="noopener noreferrer">picoCTF</a>、<a class="ext" href="https://capturetheflag.withgoogle.com/" target="_blank" rel="noopener noreferrer">Google CTF</a>、<a class="ext" href="https://plaidctf.com/" target="_blank" rel="noopener noreferrer">PlaidCTF</a>、<a class="ext" href="https://ctf.hitcon.org/" target="_blank" rel="noopener noreferrer">HITCON CTF</a>、<a class="ext" href="https://dicega.ng/" target="_blank" rel="noopener noreferrer">DiceCTF</a>、<a class="ext" href="https://ctf.sekai.team/" target="_blank" rel="noopener noreferrer">SekaiCTF</a>、<a class="ext" href="https://cor.team/" target="_blank" rel="noopener noreferrer">corCTF</a>、<a class="ext" href="https://www.nahamcon.com/" target="_blank" rel="noopener noreferrer">NahamCon CTF</a>。</p>
+<h2 id="其他类型的比赛">其他类型的比赛</h2>
+<ul>
+<li>作品类：提交安全相关的工具或系统，由评委评审，例如全国大学生信息安全竞赛的作品赛。</li>
+<li>自动化漏洞挖掘类：AI Cyber Challenge 考察自动发现并修复漏洞的系统，2025 年已经结束，公开的技术报告值得阅读。</li>
+</ul>
+<h2 id="参赛建议">参赛建议</h2>
+<ul>
+<li>先定一到两个主攻题型，再找互补的队友，三到四人一队。</li>
+<li>第一次参赛以完成全部新手题为目标，不必追求名次。</li>
+<li>赛后一周内写完 writeup，统计每道题卡在哪里。</li>
+<li>学校的组队、报名和指导教师事宜，留意学院与协会的通知。</li>
+<li>取得的名次可以写进<a href="../../practice/portfolio/">作品与项目</a>。</li>
+</ul>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/content/practice/contests.md" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../../practice/ctf/"><span>上一页</span><strong>CTF 入门</strong></a>
+<a class="pager-link next" href="../../practice/portfolio/"><span>下一页</span><strong>作品与项目</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#国内赛事">国内赛事</a></li><li class="lvl2"><a href="#国际赛事">国际赛事</a></li><li class="lvl2"><a href="#其他类型的比赛">其他类型的比赛</a></li><li class="lvl2"><a href="#参赛建议">参赛建议</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

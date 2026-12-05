@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工具清单 · 原点知识库</title>
+<meta name="description" content="本页按分类列出资源目录中收录的全部工具。工具解决的是操作层面的问题，背后的原理决定了能走多远。安装步骤见环境配置。">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-path="/tools/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../"><img src="../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../start/">新手指南</a>
+<a class="nav-link" href="../start/environment/">环境配置</a>
+<a class="nav-link" href="../start/skills/">基本功</a>
+<a class="nav-link" href="../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../basics/">知识地图</a>
+<a class="nav-link" href="../basics/cs/">计算机基础</a>
+<a class="nav-link" href="../basics/programming/">编程语言</a>
+<a class="nav-link" href="../basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="../basics/web/">Web 基础</a>
+<a class="nav-link" href="../basics/crypto/">密码学基础</a>
+<a class="nav-link" href="../basics/security/">安全基础概念</a>
+<a class="nav-link" href="../basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../directions/">方向总览</a>
+<details class="nav-sub"><summary>科研专题</summary>
+<a class="nav-link sub" href="../research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="../research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="../research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="../research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="../research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub"><summary>就业方向</summary>
+<a class="nav-link sub" href="../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="../career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="../career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="../career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="../career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="../practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="../practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="../practice/contests/">赛事日历</a>
+<a class="nav-link" href="../practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../resources/">资源目录</a>
+<a class="nav-link active" href="../tools/" aria-current="page">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="../reference/glossary/">术语表</a>
+<a class="nav-link" href="../reference/faq/">常见问题</a>
+<a class="nav-link" href="../reference/rules/">规则速查</a>
+<a class="nav-link" href="../contribute/">贡献指南</a>
+<a class="nav-link" href="../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../">首页</a></li><li><a href="../resources/">资源</a></li></ol></nav></ol></nav>
+<article class="content">
+<h1 id="工具清单">工具清单</h1>
+<p>本页按分类列出资源目录中收录的全部工具。工具解决的是操作层面的问题，背后的原理决定了能走多远。安装步骤见<a href="../start/environment/">环境配置</a>。</p>
+<h2 id="使用约定">使用约定</h2>
+<ul>
+<li>攻击类的工具只在靶场或书面授权的环境里使用，见<a href="../basics/law/">法律法规与安全边界</a>。</li>
+<li>从官方网站或官方仓库下载，不用来路不明的整合包。</li>
+<li>留意工具的版本。同一工具的不同版本，参数和输出可能不同。</li>
+<li>在线沙箱和扫描平台不要上传敏感内容。</li>
+</ul>
+<h3 id="基础入门">基础入门</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>工具</th><th>用途</th><th>费用</th></tr></thead><tbody>
+<tr><td><a class="ext" href="https://explainshell.com/" target="_blank" rel="noopener noreferrer">explainshell</a></td><td>粘贴一条命令，逐段解释各参数的含义</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://learn.microsoft.com/windows/terminal/" target="_blank" rel="noopener noreferrer">Windows Terminal</a></td><td>微软官方的终端，支持多标签页</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://www.virtualbox.org/" target="_blank" rel="noopener noreferrer">VirtualBox</a></td><td>开源的虚拟机软件，用来跑靶机或隔离环境</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener noreferrer">Docker Desktop</a></td><td>Windows 与 macOS 上的容器环境，用来运行靶场</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://docs.astral.sh/uv/" target="_blank" rel="noopener noreferrer">uv</a></td><td>Python 包与虚拟环境的管理工具</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://github.com/nvm-sh/nvm" target="_blank" rel="noopener noreferrer">nvm</a></td><td>管理多个 Node.js 版本的脚本工具</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://obsidian.md/" target="_blank" rel="noopener noreferrer">Obsidian</a></td><td>Markdown 笔记软件，个人使用免费</td><td>免费</td></tr>
+</tbody></table></div>
+<h3 id="攻防与-web">攻防与 Web</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>工具</th><th>用途</th><th>费用</th></tr></thead><tbody>
+<tr><td><a class="ext" href="https://portswigger.net/burp/documentation" target="_blank" rel="noopener noreferrer">Burp Suite 文档</a></td><td>Web 安全测试代理 Burp Suite 的官方文档</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://www.zaproxy.org/" target="_blank" rel="noopener noreferrer">OWASP ZAP</a></td><td>开源的 Web 安全测试代理</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://www.kali.org/" target="_blank" rel="noopener noreferrer">Kali Linux</a></td><td>预装安全工具的 Linux 发行版</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://nmap.org/" target="_blank" rel="noopener noreferrer">Nmap</a></td><td>网络扫描与端口探测工具</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://sqlmap.org/" target="_blank" rel="noopener noreferrer">sqlmap</a></td><td>SQL 注入检测与利用工具，只在授权环境使用</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://github.com/ffuf/ffuf" target="_blank" rel="noopener noreferrer">ffuf</a></td><td>快速的 Web 模糊测试工具，常用于目录和参数发现</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://github.com/projectdiscovery/nuclei" target="_blank" rel="noopener noreferrer">Nuclei</a></td><td>基于模板的漏洞扫描器，只在授权环境使用</td><td>开源</td></tr>
+</tbody></table></div>
+<h3 id="二进制与逆向">二进制与逆向</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>工具</th><th>用途</th><th>费用</th></tr></thead><tbody>
+<tr><td><a class="ext" href="https://github.com/NationalSecurityAgency/ghidra" target="_blank" rel="noopener noreferrer">Ghidra</a></td><td>美国国家安全局开源的软件逆向工程工具</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://hex-rays.com/ida-free" target="_blank" rel="noopener noreferrer">IDA Free</a></td><td>IDA Pro 的免费版本，含反编译器</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://cutter.re/" target="_blank" rel="noopener noreferrer">Cutter</a></td><td>基于 radare2 的开源逆向图形界面</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://godbolt.org/" target="_blank" rel="noopener noreferrer">Compiler Explorer</a></td><td>对照查看源码与编译后的汇编</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://github.com/pwndbg/pwndbg" target="_blank" rel="noopener noreferrer">pwndbg</a></td><td>让 GDB 便于做漏洞利用与逆向的插件</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://docs.pwntools.com/" target="_blank" rel="noopener noreferrer">pwntools</a></td><td>CTF 与二进制实验常用的 Python 框架</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://angr.io/" target="_blank" rel="noopener noreferrer">angr</a></td><td>二进制分析与符号执行框架</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://strace.io/" target="_blank" rel="noopener noreferrer">strace</a></td><td>跟踪程序系统调用的工具</td><td>开源</td></tr>
+</tbody></table></div>
+<h3 id="密码学">密码学</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>工具</th><th>用途</th><th>费用</th></tr></thead><tbody>
+<tr><td><a class="ext" href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer">CyberChef</a></td><td>编码、解码、哈希与加解密的通用工具</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://www.sagemath.org/" target="_blank" rel="noopener noreferrer">SageMath</a></td><td>开源的数学软件系统，常用于密码学计算</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://www.dcode.fr/" target="_blank" rel="noopener noreferrer">dCode</a></td><td>编码识别与密码求解的工具索引</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://hashcat.net/hashcat/" target="_blank" rel="noopener noreferrer">hashcat</a></td><td>GPU 哈希破解工具，仅限授权用途</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://www.openwall.com/john/" target="_blank" rel="noopener noreferrer">John the Ripper</a></td><td>口令哈希破解工具</td><td>开源</td></tr>
+</tbody></table></div>
+<h3 id="安全运营与取证">安全运营与取证</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>工具</th><th>用途</th><th>费用</th></tr></thead><tbody>
+<tr><td><a class="ext" href="https://www.wireshark.org/" target="_blank" rel="noopener noreferrer">Wireshark</a></td><td>网络协议分析工具</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://caldera.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE Caldera</a></td><td>自动化对抗模拟框架，用来检验检测能力</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://learn.microsoft.com/sysinternals/downloads/sysmon" target="_blank" rel="noopener noreferrer">Sysmon</a></td><td>Windows 系统监控日志工具</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://osquery.io/" target="_blank" rel="noopener noreferrer">Osquery</a></td><td>把系统状态当作 SQL 表来查询</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://wazuh.com/" target="_blank" rel="noopener noreferrer">Wazuh</a></td><td>开源的安全监测与入侵检测平台</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://securityonionsolutions.com/" target="_blank" rel="noopener noreferrer">Security Onion</a></td><td>网络监测与安全运营平台</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://docs.velociraptor.app/" target="_blank" rel="noopener noreferrer">Velociraptor</a></td><td>端点监控与数字取证平台</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://www.autopsy.com/" target="_blank" rel="noopener noreferrer">Autopsy</a></td><td>数字取证与事件响应平台</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://www.sleuthkit.org/" target="_blank" rel="noopener noreferrer">The Sleuth Kit</a></td><td>磁盘与文件系统取证的工具库</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://ericzimmerman.github.io/" target="_blank" rel="noopener noreferrer">Eric Zimmerman's Tools</a></td><td>Windows 取证的常用工具集</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://exiftool.org/" target="_blank" rel="noopener noreferrer">ExifTool</a></td><td>读写文件元数据的工具</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://www.cgsecurity.org/" target="_blank" rel="noopener noreferrer">TestDisk 与 PhotoRec</a></td><td>分区恢复与文件恢复工具</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://github.com/ReFirmLabs/binwalk" target="_blank" rel="noopener noreferrer">binwalk</a></td><td>固件镜像分析工具</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://github.com/skylot/jadx" target="_blank" rel="noopener noreferrer">jadx</a></td><td>Android APK 的反编译工具</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://frida.re/" target="_blank" rel="noopener noreferrer">Frida</a></td><td>动态插桩工具，常用于移动应用分析</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://virustotal.github.io/yara/" target="_blank" rel="noopener noreferrer">YARA</a></td><td>恶意样本的模式匹配规则引擎</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">VirusTotal</a></td><td>样本与网址的多引擎扫描，不要上传敏感内容</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://www.hybrid-analysis.com/" target="_blank" rel="noopener noreferrer">Hybrid Analysis</a></td><td>在线的恶意样本沙箱</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://any.run/" target="_blank" rel="noopener noreferrer">ANY.RUN</a></td><td>可交互的在线恶意样本沙箱</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://tria.ge/" target="_blank" rel="noopener noreferrer">Triage</a></td><td>在线的样本分析沙箱</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://urlscan.io/" target="_blank" rel="noopener noreferrer">urlscan.io</a></td><td>扫描网页并记录其网络请求与行为</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://www.misp-project.org/" target="_blank" rel="noopener noreferrer">MISP</a></td><td>开源的威胁情报共享平台</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://www.shodan.io/" target="_blank" rel="noopener noreferrer">Shodan</a></td><td>联网设备与服务的搜索引擎</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://search.censys.io/" target="_blank" rel="noopener noreferrer">Censys</a></td><td>联网主机与证书的搜索引擎</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://fofa.info/" target="_blank" rel="noopener noreferrer">FOFA</a></td><td>网络空间资产搜索引擎</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://www.zoomeye.org/" target="_blank" rel="noopener noreferrer">ZoomEye</a></td><td>网络空间资产搜索引擎</td><td>部分收费</td></tr>
+</tbody></table></div>
+<h3 id="应用安全与开发">应用安全与开发</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>工具</th><th>用途</th><th>费用</th></tr></thead><tbody>
+<tr><td><a class="ext" href="https://owasp.org/projects/threat-dragon" target="_blank" rel="noopener noreferrer">OWASP Threat Dragon</a></td><td>OWASP 的开源威胁建模工具</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://semgrep.dev/" target="_blank" rel="noopener noreferrer">Semgrep</a></td><td>代码安全扫描与自定义规则</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://github.com/opengrep/opengrep" target="_blank" rel="noopener noreferrer">OpenGrep</a></td><td>开源的静态代码分析引擎</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://owasp.org/projects/dependency-check" target="_blank" rel="noopener noreferrer">OWASP Dependency-Check</a></td><td>识别项目依赖中的已知漏洞</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://github.com/AFLplusplus/AFLplusplus" target="_blank" rel="noopener noreferrer">AFL++</a></td><td>覆盖率引导的模糊测试器</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://github.com/anchore/syft" target="_blank" rel="noopener noreferrer">Syft</a></td><td>从容器镜像与文件系统生成 SBOM</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://github.com/sigstore/cosign" target="_blank" rel="noopener noreferrer">Cosign</a></td><td>容器镜像与制品的签名工具</td><td>开源</td></tr>
+</tbody></table></div>
+<h3 id="云与容器安全">云与容器安全</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>工具</th><th>用途</th><th>费用</th></tr></thead><tbody>
+<tr><td><a class="ext" href="https://falco.org/" target="_blank" rel="noopener noreferrer">Falco</a></td><td>Kubernetes 运行时安全监测</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://github.com/aquasecurity/kube-bench" target="_blank" rel="noopener noreferrer">kube-bench</a></td><td>按 CIS 基线检查 Kubernetes 的配置</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://github.com/bridgecrewio/checkov" target="_blank" rel="noopener noreferrer">Checkov</a></td><td>基础设施即代码的配置扫描</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://github.com/prowler-cloud/prowler" target="_blank" rel="noopener noreferrer">Prowler</a></td><td>多云环境的安全配置审计</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://github.com/nccgroup/ScoutSuite" target="_blank" rel="noopener noreferrer">ScoutSuite</a></td><td>多云环境的安全审计工具</td><td>开源</td></tr>
+</tbody></table></div>
+<h3 id="ai-与安全">AI 与安全</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>工具</th><th>用途</th><th>费用</th></tr></thead><tbody>
+<tr><td><a class="ext" href="https://www.promptfoo.dev/" target="_blank" rel="noopener noreferrer">promptfoo</a></td><td>提示词与大模型应用的测试评测框架</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://github.com/mmaitre314/picklescan" target="_blank" rel="noopener noreferrer">picklescan</a></td><td>检测 pickle 模型文件中的可疑操作</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://github.com/protectai/modelscan" target="_blank" rel="noopener noreferrer">ModelScan</a></td><td>模型文件的安全扫描工具</td><td>开源</td></tr>
+</tbody></table></div>
+<h3 id="科研与论文">科研与论文</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>工具</th><th>用途</th><th>费用</th></tr></thead><tbody>
+<tr><td><a class="ext" href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Google Scholar</a></td><td>学术文献检索与引用追踪</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://www.semanticscholar.org/" target="_blank" rel="noopener noreferrer">Semantic Scholar</a></td><td>AI 辅助的论文检索</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://dblp.org/" target="_blank" rel="noopener noreferrer">DBLP</a></td><td>计算机科学的文献索引</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a></td><td>开放的学术作品索引</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://www.zotero.org/" target="_blank" rel="noopener noreferrer">Zotero</a></td><td>开源的文献管理工具</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://www.overleaf.com/" target="_blank" rel="noopener noreferrer">Overleaf</a></td><td>在线 LaTeX 编辑器，用于论文写作</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://www.connectedpapers.com/" target="_blank" rel="noopener noreferrer">Connected Papers</a></td><td>用关系图探索相关论文，部分功能收费</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://www.researchrabbit.ai/" target="_blank" rel="noopener noreferrer">ResearchRabbit</a></td><td>按引用关系可视化梳理文献</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://www.litmaps.com/" target="_blank" rel="noopener noreferrer">Litmaps</a></td><td>按引用关系绘制文献地图</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://unpaywall.org/" target="_blank" rel="noopener noreferrer">Unpaywall</a></td><td>查找论文的合法开放获取版本</td><td>免费</td></tr>
+</tbody></table></div>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/content/tools.md" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../resources/"><span>上一页</span><strong>资源目录</strong></a>
+<a class="pager-link next" href="../reference/glossary/"><span>下一页</span><strong>术语表</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../contribute/">贡献指南</a><a href="../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#使用约定">使用约定</a></li><li class="lvl3"><a href="#基础入门">基础入门</a></li><li class="lvl3"><a href="#攻防与-web">攻防与 Web</a></li><li class="lvl3"><a href="#二进制与逆向">二进制与逆向</a></li><li class="lvl3"><a href="#密码学">密码学</a></li><li class="lvl3"><a href="#安全运营与取证">安全运营与取证</a></li><li class="lvl3"><a href="#应用安全与开发">应用安全与开发</a></li><li class="lvl3"><a href="#云与容器安全">云与容器安全</a></li><li class="lvl3"><a href="#ai-与安全">AI 与安全</a></li><li class="lvl3"><a href="#科研与论文">科研与论文</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

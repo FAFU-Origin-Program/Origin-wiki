@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>规则速查 · 原点知识库</title>
+<meta name="description" content="本页把培养与考核的规则整理成表格，方便查阅。规则的完整说明和最新版本以主站的规则页为准。">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-path="/reference/rules/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../../"><img src="../../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../../start/">新手指南</a>
+<a class="nav-link" href="../../start/environment/">环境配置</a>
+<a class="nav-link" href="../../start/skills/">基本功</a>
+<a class="nav-link" href="../../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../../basics/">知识地图</a>
+<a class="nav-link" href="../../basics/cs/">计算机基础</a>
+<a class="nav-link" href="../../basics/programming/">编程语言</a>
+<a class="nav-link" href="../../basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="../../basics/web/">Web 基础</a>
+<a class="nav-link" href="../../basics/crypto/">密码学基础</a>
+<a class="nav-link" href="../../basics/security/">安全基础概念</a>
+<a class="nav-link" href="../../basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../../directions/">方向总览</a>
+<details class="nav-sub"><summary>科研专题</summary>
+<a class="nav-link sub" href="../../research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="../../research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="../../research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="../../research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="../../research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub"><summary>就业方向</summary>
+<a class="nav-link sub" href="../../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="../../career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="../../career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="../../career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="../../career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="../../practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="../../practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="../../practice/contests/">赛事日历</a>
+<a class="nav-link" href="../../practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../../resources/">资源目录</a>
+<a class="nav-link" href="../../tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="../../reference/glossary/">术语表</a>
+<a class="nav-link" href="../../reference/faq/">常见问题</a>
+<a class="nav-link active" href="../../reference/rules/" aria-current="page">规则速查</a>
+<a class="nav-link" href="../../contribute/">贡献指南</a>
+<a class="nav-link" href="../../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../../">首页</a></li><li><a href="../../reference/glossary/">参考</a></li></ol></nav></ol></nav>
+<article class="content">
+<h1 id="规则速查">规则速查</h1>
+<p>本页把培养与考核的规则整理成表格，方便查阅。规则的完整说明和最新版本以主站的规则页为准。</p>
+<p>规则用于两件事：让留下有客观标准，让退出不至于变成人际冲突。所有数字都可查。</p>
+<h2 id="周志与达标">周志与达标</h2>
+<div class="table-wrap"><table class="kv">
+<thead><tr><th>条目</th><th>内容</th></tr></thead><tbody>
+<tr><td>截止时间</td><td>每周六 20:00 前。过点不催，但会记录。</td></tr>
+<tr><td>写什么</td><td>这周做了什么、卡在哪、下周打算、需要什么帮助。不要求字数，也不规定格式——几行、一段、列个清单都行。写清楚比写多重要。</td></tr>
+<tr><td>单周达标</td><td>满足任一项即可：①有产出链接（commit / 文档 / 实验记录 / 代码片段）②有自己的思考（对某个问题的分析、判断、疑问，写清楚就行）。</td></tr>
+<tr><td>阶段达标</td><td>入门期 10 周，最长不超过 14 周。连续 14 周内有效打卡满 10 次，即可申请答辩。</td></tr>
+<tr><td>什么算交付</td><td>「我在学 XX 课程」本身不算。要么给能点开的链接，要么写出你自己的思考。</td></tr>
+<tr><td>不评价</td><td>我们不评价你写得好不好、学得快不快。只看有没有在动。</td></tr>
+</tbody></table></div>
+<h2 id="清退">清退</h2>
+<div class="table-wrap"><table class="kv">
+<thead><tr><th>条目</th><th>内容</th></tr></thead><tbody>
+<tr><td>触发条件</td><td>连续 2 周不交 → 进入观察；连续 4 周不交且无回应 → 清退。</td></tr>
+<tr><td>清退动作</td><td>移出正式群。就是这样。</td></tr>
+<tr><td>重新加入</td><td>清退后需间隔一个学期才能重新申请。重新加入从入门期开始，不保留原阶段。</td></tr>
+<tr><td>为什么要间隔</td><td>不是惩罚。一个学期的时间刚好够你把状态调整过来——如果两周后就回来，通常还是同样的状态。</td></tr>
+</tbody></table></div>
+<h2 id="阶段答辩">阶段答辩</h2>
+<div class="table-wrap"><table class="kv">
+<thead><tr><th>条目</th><th>内容</th></tr></thead><tbody>
+<tr><td>入门期结束要答辩</td><td>连续 14 周内有效打卡满 10 次，即可申请。答辩通过才进分流期。</td></tr>
+<tr><td>专项期结束要答辩</td><td>同上，通过才进实践期。</td></tr>
+<tr><td>分流期不答辩</td><td>只交方向选择表，简单说明为什么选它。</td></tr>
+<tr><td>答辩内容</td><td>15 分钟讲 + 10 分钟问。四段结构：我要解决什么、我做了什么、卡在哪怎么过的、还没解决什么。</td></tr>
+<tr><td>不通过怎么办</td><td>给两周缓冲，进行第二次答辩。</td></tr>
+<tr><td>第二次还不过</td><td>回到上一个阶段的一半，重新计算打卡。已经提前交的下一阶段周志，保留 50% 的有效周数。</td></tr>
+</tbody></table></div>
+<div class="admonition note"><p class="admonition-title">举个例子（假设入门期答辩没过）</p><ol><li>第二次答辩在缓冲两周后，仍不通过</li><li>回到入门期一半，即从第 5 周左右重新开始计算有效打卡</li><li>如果你在那期间已经提前交了分流期的周志，那部分保留 50%（例如提前交了 6 周，计 3 周有效）</li></ol><p>这条设计的意图是：不让人靠拖混过去，但也不让人因为一次失误全盘重来。</p></div>
+<h2 id="转方向">转方向</h2>
+<div class="table-wrap"><table class="kv">
+<thead><tr><th>条目</th><th>内容</th></tr></thead><tbody>
+<tr><td>允许一次</td><td>科研 ↔ 就业，或科研内部换专题、就业内部换方向，第一次免费。</td></tr>
+<tr><td>第一次转</td><td>保留已完成的周数。从新方向对应位置继续。</td></tr>
+<tr><td>第二次转</td><td>周数清零，从入门期重新开始。</td></tr>
+<tr><td>为什么要清零</td><td>不是惩罚。换两次方向通常说明还没想清楚，与其在中间层反复横跳，不如把地基重新打一遍。</td></tr>
+</tbody></table></div>
+<h2 id="用-ai">用 AI</h2>
+<div class="table-wrap"><table class="kv">
+<thead><tr><th>条目</th><th>内容</th></tr></thead><tbody>
+<tr><td>随便用</td><td>解释概念、给示例、查报错、读代码、写文档、做对比——都是正当用法。</td></tr>
+<tr><td>只有一条</td><td>用完之后，你得能说清楚它在做什么。说不清楚，就是你还没学会，不是 AI 的问题。</td></tr>
+</tbody></table></div>
+<h2 id="相关说明">相关说明</h2>
+<ul>
+<li>入门期的必做内容、检查点和每周节奏，见主站的<a class="ext" href="https://fafu-origin-program.github.io/Origin-Program/foundation/" target="_blank" rel="noopener noreferrer">入门期页面</a>和本站的<a href="../../start/">新手指南</a>。</li>
+<li>周志写什么、怎样算达标，见<a href="../../start/method/">学习方法</a>。</li>
+<li>用 AI 的边界，见上面「用 AI」一节和主站的<a class="ext" href="https://fafu-origin-program.github.io/Origin-Program/rules/" target="_blank" rel="noopener noreferrer">规则页面</a>。</li>
+</ul>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/content/reference/rules.md" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../../reference/faq/"><span>上一页</span><strong>常见问题</strong></a>
+<a class="pager-link next" href="../../contribute/"><span>下一页</span><strong>贡献指南</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#周志与达标">周志与达标</a></li><li class="lvl2"><a href="#清退">清退</a></li><li class="lvl2"><a href="#阶段答辩">阶段答辩</a></li><li class="lvl2"><a href="#转方向">转方向</a></li><li class="lvl2"><a href="#用-ai">用 AI</a></li><li class="lvl2"><a href="#相关说明">相关说明</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

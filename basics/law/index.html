@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>法律法规与安全边界 · 原点知识库</title>
+<meta name="description" content="安全技术本身是中性的，是否合法取决于用在哪里、有没有得到授权。本页说明原点计划的三条底线、相关的法律，以及学生最容易遇到的几种情况。本页是学习参考，不构成法律意见。">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-path="/basics/law/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../../"><img src="../../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../../start/">新手指南</a>
+<a class="nav-link" href="../../start/environment/">环境配置</a>
+<a class="nav-link" href="../../start/skills/">基本功</a>
+<a class="nav-link" href="../../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../../basics/">知识地图</a>
+<a class="nav-link" href="../../basics/cs/">计算机基础</a>
+<a class="nav-link" href="../../basics/programming/">编程语言</a>
+<a class="nav-link" href="../../basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="../../basics/web/">Web 基础</a>
+<a class="nav-link" href="../../basics/crypto/">密码学基础</a>
+<a class="nav-link" href="../../basics/security/">安全基础概念</a>
+<a class="nav-link active" href="../../basics/law/" aria-current="page">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../../directions/">方向总览</a>
+<details class="nav-sub"><summary>科研专题</summary>
+<a class="nav-link sub" href="../../research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="../../research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="../../research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="../../research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="../../research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub"><summary>就业方向</summary>
+<a class="nav-link sub" href="../../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="../../career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="../../career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="../../career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="../../career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="../../practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="../../practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="../../practice/contests/">赛事日历</a>
+<a class="nav-link" href="../../practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../../resources/">资源目录</a>
+<a class="nav-link" href="../../tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="../../reference/glossary/">术语表</a>
+<a class="nav-link" href="../../reference/faq/">常见问题</a>
+<a class="nav-link" href="../../reference/rules/">规则速查</a>
+<a class="nav-link" href="../../contribute/">贡献指南</a>
+<a class="nav-link" href="../../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../../">首页</a></li><li><a href="../../basics/">基础知识</a></li></ol></nav></ol></nav>
+<article class="content">
+<h1 id="法律法规与安全边界">法律法规与安全边界</h1>
+<p>安全技术本身是中性的，是否合法取决于用在哪里、有没有得到授权。本页说明原点计划的三条底线、相关的法律，以及学生最容易遇到的几种情况。本页是学习参考，不构成法律意见。</p>
+<div class="admonition warning">
+<p class="admonition-title">先读这一条</p>
+<p>任何针对真实系统的测试，都必须事先取得书面授权。口头同意不算。没有授权，即使只是看看有没有漏洞，也可能违法。</p>
+</div>
+<h2 id="三条底线">三条底线</h2>
+<p>原点计划对所有成员一票否决的三条：</p>
+<ol>
+<li>未授权测试。只对有明确书面授权的目标做测试，授权要写清范围、时间和停止条件。</li>
+<li>留存或外传真实数据。验证到能证明问题存在为止，不下载、不保存、不传播真实数据。</li>
+<li>公开未披露的漏洞。发现真实漏洞先私下报告，不在群里讨论，不公开，不售卖。</li>
+</ol>
+<h2 id="什么算授权">什么算授权</h2>
+<p>书面授权至少包含四项：测试的具体目标（域名、IP 范围），允许的测试方式，时间范围，遇到意外情况时的联系人。校内系统的评估必须有负责人签字的书面文件，老师说一句「随便测」不算。SRC 平台的规则等同于授权范围，超出平台规则的目标不能测。</p>
+<h2 id="相关法律">相关法律</h2>
+<table>
+<thead>
+<tr>
+<th>法律</th>
+<th>施行时间</th>
+<th>与安全研究相关的要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>《中华人民共和国网络安全法》</td>
+<td>2017 年 6 月 1 日施行，2025 年修正后自 2026 年 1 月 1 日施行</td>
+<td>禁止非法侵入他人网络、干扰网络正常功能、窃取网络数据，禁止提供专门用于这些活动的程序和工具</td>
+</tr>
+<tr>
+<td>《中华人民共和国数据安全法》</td>
+<td>2021 年 9 月 1 日</td>
+<td>建立数据分类分级保护制度，对重要数据提出安全保护义务</td>
+</tr>
+<tr>
+<td>《中华人民共和国个人信息保护法》</td>
+<td>2021 年 11 月 1 日</td>
+<td>处理个人信息要遵循合法、正当、必要和诚信的原则，并取得个人同意</td>
+</tr>
+<tr>
+<td>《中华人民共和国刑法》第 285 条</td>
+<td>现行有效</td>
+<td>非法侵入计算机信息系统罪，非法获取计算机信息系统数据、非法控制计算机信息系统罪，提供侵入、非法控制计算机信息系统的程序、工具罪</td>
+</tr>
+<tr>
+<td>《中华人民共和国刑法》第 286 条</td>
+<td>现行有效</td>
+<td>破坏计算机信息系统罪</td>
+</tr>
+<tr>
+<td>《中华人民共和国刑法》第 287 条之二</td>
+<td>现行有效</td>
+<td>帮助信息网络犯罪活动罪</td>
+</tr>
+<tr>
+<td>《网络数据安全管理条例》</td>
+<td>2025 年 1 月 1 日</td>
+<td>细化网络数据处理者的安全义务</td>
+</tr>
+<tr>
+<td>《关键信息基础设施安全保护条例》</td>
+<td>2021 年 9 月 1 日</td>
+<td>对关键信息基础设施提出专门的保护要求</td>
+</tr>
+</tbody>
+</table>
+<p>配套的规范性文件还有网络安全等级保护制度（等保 2.0，国家标准 GB/T 22239-2019），以及最高人民法院、最高人民检察院关于办理危害计算机信息系统安全刑事案件的司法解释（法释〔2011〕19 号）。法律原文可以在 <a class="ext" href="https://flk.npc.gov.cn/" target="_blank" rel="noopener noreferrer">国家法律法规数据库</a> 查询。</p>
+<div class="admonition note">
+<p class="admonition-title">以官方文本为准</p>
+<p>法律会修订。表中标注「现行有效」的条文没有写版本，引用前请到数据库核对最新的文本。</p>
+</div>
+<h2 id="学生常见的几种情况">学生常见的几种情况</h2>
+<table>
+<thead>
+<tr>
+<th>情形</th>
+<th>问题在哪里</th>
+<th>应该怎么做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>扫描学校或他人的网站，想看看有没有漏洞</td>
+<td>没有授权的扫描本身就属违规，没造成破坏也不例外</td>
+<td>只在靶场或书面授权的目标上练习。想测真实系统，走 SRC 平台并遵守其规则</td>
+</tr>
+<tr>
+<td>用同学的账号密码登录，或测试别人的弱口令</td>
+<td>属于非法获取或控制</td>
+<td>只测试自己注册的账号</td>
+</tr>
+<tr>
+<td>发现漏洞后把数据下载下来留作证据</td>
+<td>留存真实数据违反底线，情节严重时构成犯罪</td>
+<td>截图证明问题存在即可，并遮盖个人信息</td>
+</tr>
+<tr>
+<td>在群聊、博客或公开仓库发布未修复漏洞的细节</td>
+<td>可能构成提供工具或帮助，也会被攻击者利用</td>
+<td>先私下报告，等修复后再写文章，或者只写原理</td>
+</tr>
+<tr>
+<td>把攻击工具、木马程序分享给别人</td>
+<td>可能构成提供侵入、非法控制计算机信息系统的程序、工具罪</td>
+<td>不传播此类程序</td>
+</tr>
+<tr>
+<td>发现漏洞后反复验证，扩大测试范围</td>
+<td>超出了授权的范围</td>
+<td>验证一次，确认问题存在即止</td>
+</tr>
+</tbody>
+</table>
+<h2 id="怎样安全地练习">怎样安全地练习</h2>
+<ul>
+<li>在靶场练习，或者在自己电脑的虚拟机里搭建带漏洞的应用，见<a href="../../practice/labs/">靶场与练习平台</a>。</li>
+<li>分析不确定是否安全的程序时，使用打了快照的虚拟机，并断开网络。</li>
+<li>需要真实目标时，走学校的授权流程，或者到有资质的安全公司实习。</li>
+</ul>
+<h2 id="发现真实漏洞怎么办">发现真实漏洞怎么办</h2>
+<ol>
+<li>停止进一步测试。保存证明问题存在所需的最少证据，例如截图或请求响应记录，对个人信息打码。</li>
+<li>向厂商的 SRC 报告。教育行业的系统可以通过 <a class="ext" href="https://src.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">教育漏洞报告平台（EDUSRC）</a> 提交，也可以提交到 <a class="ext" href="https://www.cnvd.org.cn/" target="_blank" rel="noopener noreferrer">CNVD</a>。</li>
+<li>报告写清五项：目标、发现时间、复现步骤、可能的影响、修复建议。不要附带真实数据。</li>
+<li>等厂商确认并修复后，再决定是否公开。公开前征得对方同意。</li>
+</ol>
+<h2 id="关于法律风险">关于法律风险</h2>
+<p>是否构成犯罪，取决于获取数据的数量、造成的损失、违法所得等具体情节，司法解释中有明确的数量标准。「没有恶意」「只是测试」在法律上不是免责事由。遇到不确定的情况，先问指导老师或学校的相关部门。</p>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/content/basics/law.md" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../../basics/security/"><span>上一页</span><strong>安全基础概念</strong></a>
+<a class="pager-link next" href="../../directions/"><span>下一页</span><strong>方向总览</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#三条底线">三条底线</a></li><li class="lvl2"><a href="#什么算授权">什么算授权</a></li><li class="lvl2"><a href="#相关法律">相关法律</a></li><li class="lvl2"><a href="#学生常见的几种情况">学生常见的几种情况</a></li><li class="lvl2"><a href="#怎样安全地练习">怎样安全地练习</a></li><li class="lvl2"><a href="#发现真实漏洞怎么办">发现真实漏洞怎么办</a></li><li class="lvl2"><a href="#关于法律风险">关于法律风险</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

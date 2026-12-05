@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O5 LLM / Agent 应用安全 · 原点知识库</title>
+<meta name="description" content="提示注入、工具滥用、记忆污染——当模型变成系统之后，攻击面也变了。">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-path="/research/o5-agent-security/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../../"><img src="../../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../../start/">新手指南</a>
+<a class="nav-link" href="../../start/environment/">环境配置</a>
+<a class="nav-link" href="../../start/skills/">基本功</a>
+<a class="nav-link" href="../../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../../basics/">知识地图</a>
+<a class="nav-link" href="../../basics/cs/">计算机基础</a>
+<a class="nav-link" href="../../basics/programming/">编程语言</a>
+<a class="nav-link" href="../../basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="../../basics/web/">Web 基础</a>
+<a class="nav-link" href="../../basics/crypto/">密码学基础</a>
+<a class="nav-link" href="../../basics/security/">安全基础概念</a>
+<a class="nav-link" href="../../basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../../directions/">方向总览</a>
+<details class="nav-sub" open><summary>科研专题</summary>
+<a class="nav-link sub" href="../../research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="../../research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="../../research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub active" href="../../research/o5-agent-security/" aria-current="page">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="../../research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub"><summary>就业方向</summary>
+<a class="nav-link sub" href="../../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="../../career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="../../career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="../../career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="../../career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="../../practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="../../practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="../../practice/contests/">赛事日历</a>
+<a class="nav-link" href="../../practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../../resources/">资源目录</a>
+<a class="nav-link" href="../../tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="../../reference/glossary/">术语表</a>
+<a class="nav-link" href="../../reference/faq/">常见问题</a>
+<a class="nav-link" href="../../reference/rules/">规则速查</a>
+<a class="nav-link" href="../../contribute/">贡献指南</a>
+<a class="nav-link" href="../../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../../">首页</a></li><li><a href="../../directions/">方向</a></li><li>科研专题</li></ol></nav></ol></nav>
+<article class="content">
+<h1>O5 LLM / Agent 应用安全</h1>
+<p class="lead">提示注入、工具滥用、记忆污染——当模型变成系统之后，攻击面也变了。</p>
+<div class="table-wrap"><table class="info">
+<thead><tr><th>类别</th><th>难度</th><th>算力需求</th></tr></thead><tbody>
+<tr><td>sec4AI</td><td>★★★★★ 很难</td><td>零（API 或本地小模型）</td></tr>
+</tbody></table></div>
+<h2 id="background">研究背景</h2><p>2023 年之前，「AI 安全」主要指对抗样本、模型后门、隐私泄露——研究对象是模型本身。2023 年之后，随着 LLM 被接入工具、被赋予记忆、被做成 agent，「AI 安全」的对象变成了系统：模型 + 工具 + 数据 + 权限 + 用户。</p>
+<p>这个转变的转折点是间接提示注入（Indirect Prompt Injection, IPI）。Greshake 等人 2023 年的工作展示了一件事很朴素但后果严重的事：如果 agent 会读外部内容（网页、邮件、文档），那么这些内容里的文字就可以被当作指令执行。攻击者不需要接触模型，只需要在你 agent 会读到的网页里埋一句话。</p>
+<p>这带来一个结构性问题：LLM 无法可靠区分「数据」和「指令」。传统软件里，代码和数据在不同的内存区域、有不同的执行权限；而在 LLM 里，它们都是 token。这个根本缺陷至今没有优雅的解决方案——所有防御都是缓解（输入过滤、指令隔离、权限最小化、输出校验），而不是根治。</p>
+<p>2024–2025 年这个领域完成了「从论文到工程」的转变：OWASP 发布了 LLM Top 10（2023 版起步，2025 版已更新，2026 版也已发布），把风险整理成行业共识的分类；AgentDojo（ETH Zurich）提供了动态的攻防评测环境；InjecAgent（UIUC, ACL Findings 2024）提供了 1054 个测试用例、17 个用户工具、62 个攻击工具，并测了 30 个 agent（ReAct 提示的 GPT-4 有 24% 的攻击成功率）。</p>
+<h2 id="tension">核心张力</h2><p>这是一个没有完美解的领域。提示注入是 LLM 架构的固有属性，所以研究本质上是在量化：你能把风险压到多低、代价是什么。</p>
+<h2 id="significance">为什么值得做</h2><div class="table-wrap"><table>
+<thead><tr><th>角度</th><th>说明</th></tr></thead><tbody>
+<tr><td>科研角度</td><td>这是少数「本科生和博士生站在同一起跑线」的安全方向：领域只有两三年历史，没有权威教科书，新问题的定义权还没被分配完。</td></tr>
+<tr><td>教学角度</td><td>要求你同时具备：威胁建模能力（把系统拆成信任边界）、实验设计能力（设计公平的攻防评测）、工程能力（搭一个可复现的 agent 环境）。这三件事都是通用的安全研究基本功。</td></tr>
+<tr><td>就业角度</td><td>几乎所有做 AI 产品的公司现在都在招「懂 AI 安全的人」，而几乎没有应届生有这个背景。更实际的是：你能讲清「间接注入的三种载体和两种缓解方式」，比背十条八股有说服力得多。</td></tr>
+</tbody></table></div>
+<h2 id="challenges">核心挑战</h2><ul class="dl">
+<li><strong>根本性的「数据/指令不可分」</strong><p>只要 LLM 的输入是单一 token 流，攻击者就有机会让数据伪装成指令。所有防御都是在缩小攻击面，而不是消除它。理解这一点，你就不会去追求「完美的防御」，而是去研究「在什么假设下、防御能挡住什么」。</p></li>
+<li><strong>安全与效用的权衡无法回避</strong><p>一个最简单的防御是「拒绝一切外部内容」——安全了，但 agent 也没用了。所以任何防御都必须报告两个数：攻击成功率降了多少、正常任务成功率掉了多少（以及误拒率）。只报一个数的论文是不完整的。</p></li>
+<li><strong>评测环境的真实性问题</strong><p>静态评测集（固定的注入模板）会被过拟合；动态环境（AgentDojo）更真实但更复杂。而且大多数评测是「模拟工具调用」，与真实生产 agent 的行为有差距。</p></li>
+<li><strong>多轮与多 agent 场景</strong><p>单轮对话下的防御，在多轮里还成立吗？当 agent A 的输出成为 agent B 的输入时，攻击会不会「传染」？这些场景的评测工具还不成熟。</p></li>
+<li><strong>中文场景的独特性（你的机会）</strong><p>中文的注入手法、中文模型的安全对齐程度、中文应用（微信生态、飞书、钉钉）的 agent 集成方式，与英文场景差异很大。这块几乎没有人系统做过。</p></li>
+</ul>
+<h2 id="reading">阅读材料</h2>
+<h3 id="基础">基础</h3><ul>
+<li><strong>OWASP Top 10 for LLM Applications</strong>（以最新版为准，2025 与 2026 版条目有变动）：必读，全部 10 条。这是行业共识的风险地图，你后面所有的选题都能挂在上面。<strong>注意查一下你读到的是哪一版</strong>。</li>
+<li><strong>AgentDojo 官方文档与 benchmark 脚本</strong>：这是你实际要动手的地方。它的设计（动态攻击 + 安全/效用双指标）是现代评测的范本。</li>
+<li><strong>Security Engineering</strong>（Ross Anderson, 3rd ed., 全本免费）：这本不分「系统安全/网络安全」，而是按领域分章。入门先读第 1–3 章（安全工程是什么 / 对手是谁 / 心理学），这是理解一切安全问题的起点。</li>
+<li>前置补课：<strong>MIT 6.1600</strong> 的公开 slides（补认证、访问控制、隔离的基本概念）。</li>
+</ul>
+<h3 id="入门文献">入门文献</h3><div class="table-wrap"><table>
+<thead><tr><th>文献</th><th>链接</th><th>说明</th></tr></thead><tbody>
+<tr><td>Greshake et al., Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection, 2023</td><td><a href="https://arxiv.org/abs/2302.12173" target="_blank" rel="noopener noreferrer">arXiv 2302.12173</a></td><td>必读第一篇。间接注入的开山之作，例子极清楚（把注入藏在网页、邮件、文档里）。读完你就理解了整个领域的起点。</td></tr>
+<tr><td>Debenedetti et al., AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents</td><td><a href="https://arxiv.org/abs/2406.13352" target="_blank" rel="noopener noreferrer">arXiv 2406.13352</a></td><td>你要动手就从这开始。有代码、有动态攻击集。它报的指标是：正常效用（utility）、受攻击下的效用、以及攻击成功率。</td></tr>
+<tr><td>InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated LLM Agents, ACL Findings 2024</td><td><a href="https://arxiv.org/abs/2403.02691" target="_blank" rel="noopener noreferrer">arXiv 2403.02691</a></td><td>1054 个测试用例、62 个攻击工具，并给出了「30 个 agent 的横向对比」。它的一大价值是告诉你「当前 SoTA 有多脆弱」。</td></tr>
+<tr><td>Ferrag et al., From Prompt Injections to Protocol Exploits: Threats in LLM-Powered AI Agents Workflows</td><td><a href="https://arxiv.org/abs/2506.23260" target="_blank" rel="noopener noreferrer">arXiv 2506.23260</a></td><td>覆盖 host-to-tool 与 agent-to-agent 的完整威胁模型，比单模型视角更接近真实系统。</td></tr>
+</tbody></table></div>
+<h3 id="进阶文献">进阶文献</h3><div class="table-wrap"><table>
+<thead><tr><th>文献</th><th>链接</th><th>说明</th></tr></thead><tbody>
+<tr><td>A Survey of Attacks on Large Language Models</td><td><a href="https://arxiv.org/pdf/2505.12567" target="_blank" rel="noopener noreferrer">arXiv 2505.12567</a></td><td>覆盖越狱、注入、后门、水印、DoS、agent 攻击的全景。作为交叉验证，避免被单一综述的框架限制。</td></tr>
+<tr><td>Security Concerns for Large Language Models: A Survey</td><td><a href="https://arxiv.org/html/2505.18889v4" target="_blank" rel="noopener noreferrer">arXiv 2505.18889</a></td><td>补充视角，术语体系略有不同。</td></tr>
+<tr><td>一篇关于 agent memory 攻击（记忆投毒、跨会话污染）的论文</td><td>—</td><td>这是 2025 年新出现的攻击面，与「工具滥用」不同。</td></tr>
+<tr><td>任选一篇防御评估论文</td><td>需同时报攻击成功率下降与效用损失</td><td>学会判断「一个防御论文是否可信」。</td></tr>
+<tr><td>一篇关于 prompt injection 检测器鲁棒性的论文</td><td>关键词：detector evasion</td><td>很多防御本身可被攻击，这类论文会教你用对抗视角看防御。</td></tr>
+</tbody></table></div>
+<h3 id="工具与数据">工具与数据</h3><div class="table-wrap"><table>
+<thead><tr><th>名称</th><th>类型</th><th>说明</th><th>成本</th></tr></thead><tbody>
+<tr><td>AgentDojo</td><td>环境+代码</td><td>动态攻击集 + 安全/效用双指标，首选动手平台</td><td>低（需 API）</td></tr>
+<tr><td>InjecAgent</td><td>基准</td><td>1054 用例、62 攻击工具、30 agent 对比</td><td>低</td></tr>
+<tr><td>OWASP LLM Top 10 配套</td><td>文档</td><td>风险地图与缓解建议</td><td>低</td></tr>
+<tr><td>Garak（NVIDIA）</td><td>工具</td><td>LLM 红队扫描器，可跑基准评测</td><td>低</td></tr>
+<tr><td>promptfoo</td><td>工具</td><td>提示词评测框架，适合做 A/B 对照</td><td>低</td></tr>
+<tr><td>MCP 安全设计文档</td><td>文档</td><td>工具调用的权限模型，做「权限最小化」的落地参考</td><td>低</td></tr>
+<tr><td>Ollama 本地小模型</td><td>工具</td><td>零 API 成本跑评测；适合大规模重复实验</td><td>低（需机器）</td></tr>
+</tbody></table></div>
+<div class="admonition tip"><p class="admonition-title">提示</p><p>先用本地小模型 + Ollama 把 pipeline 跑通（零成本、可无限重跑），再用 API 模型做最终对照。这样能把成本压到最低，也避免「跑到一半没钱了」。</p></div>
+<h2 id="plan">十周安排</h2><div class="table-wrap"><table>
+<thead><tr><th>阶段</th><th>周次</th><th>内容</th><th>产出</th></tr></thead><tbody>
+<tr><td>读</td><td>W17–W19</td><td>OWASP 10 + AgentDojo + InjecAgent + 1 篇综述</td><td>笔记 + 一张「攻击面 × 防御点」矩阵 + 一次可运行的评测</td></tr>
+<tr><td>复现</td><td>W20–W24</td><td>用 AgentDojo 跑一个模型，复现正常效用与受攻击下的效用；再试一个防御</td><td>复现报告：正常效用 + 受攻击效用 + 攻击成功率，三个数都要</td></tr>
+<tr><td>改进</td><td>W25–W26</td><td>设计并评估一个具体防御（输入清洗/工具白名单/输出校验/权限最小化），量化代价</td><td>防御评估表（含失败案例）</td></tr>
+</tbody></table></div>
+<h2 id="repro">复现目标</h2>
+<h3 id="最低目标">最低目标</h3><ul>
+<li>用 AgentDojo 或 InjecAgent 跑通一个模型（可以用小模型或 API 的小样本），产出：正常效用、受攻击下的效用、攻击成功率</li>
+<li>复现一个已有的防御（如「工具参数过滤」），报告三项指标的变化</li>
+</ul>
+<h3 id="加分项">加分项</h3><ul>
+<li>构造一组中文攻击载荷（同一攻击意图，中英文两种表述），测成功率差异</li>
+<li>测「单轮有效的防御」在多轮对话中是否仍有效</li>
+</ul>
+<h2 id="gaps">可以做的切口</h2><div class="table-wrap"><table>
+<thead><tr><th>切口</th><th>难度</th><th>说明</th></tr></thead><tbody>
+<tr><td>中英文注入成功率差异</td><td>低</td><td>本地优势明显，少有人做</td></tr>
+<tr><td>防御的代价（安全-效用权衡曲线）</td><td>低</td><td>工业界最关心，学术上常被忽略。做一条帕累托曲线就够</td></tr>
+<tr><td>多轮对话下的防御失效</td><td>中</td><td>很多防御只在单轮验证过</td></tr>
+<tr><td>工具调用的权限最小化参考实现</td><td>中</td><td>工程价值高，可开源</td></tr>
+<tr><td>agent memory 污染的攻击与检测</td><td>中高</td><td>2025 年的新方向</td></tr>
+</tbody></table></div>
+<h2 id="pitfalls">常见坑</h2><ul>
+<li>只在自己的环境和自己的数据上做。不要对线上服务做注入测试——这是明确的法律边界。</li>
+<li>不要发布可直接利用的完整攻击链（尤其针对在用产品）。研究报告里给出原理与缓解即可。</li>
+<li>「攻击成功率」的口径差异极大：不同的攻击集、判定标准、模型版本，数字不能直接比。对比时必须统一评测集。</li>
+<li>API 成本要算：AgentDojo 全套跑一遍可能花费几十元。先做 10% 子集试算。</li>
+<li>模型版本会漂移：你测的模型可能下个月就更新了。记录版本号与测试日期，否则结论无法复现。</li>
+</ul>
+<h2 id="closing">结语</h2><p>这个专题最值得学的一件事是：它教你如何在「没有完美解」的领域里做严谨的工作。希望你在 10 周结束时能说清：在我测的这个场景里，防御 X 把攻击成功率从 A% 降到 B%，代价是正常效用从 C 降到 D。这句话，比「我研究了 AI 安全」有价值一百倍。</p>
+<p class="muted">本页内容由主站的专题资料生成，原页面见<a href="https://fafu-origin-program.github.io/Origin-Program/research/o5-agent-security/" target="_blank" rel="noopener noreferrer">科研专题 O5</a>。</p><h2 id="related">相关资源</h2><ul class="related"><li><a class="ext" href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><span>针对机器学习系统的对抗战术与案例知识库</span></li><li><a class="ext" href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP Gen AI Security Project</a><span>OWASP 的生成式 AI 安全项目，含 LLM Top 10</span></li><li><a class="ext" href="https://owasp.org/projects/machine-learning-security-top-ten" target="_blank" rel="noopener noreferrer">OWASP ML Security Top 10</a><span>机器学习系统的十大安全风险</span></li><li><a class="ext" href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI RMF</a><span>美国 NIST 的 AI 风险管理框架</span></li><li><a class="ext" href="https://airc.nist.gov/" target="_blank" rel="noopener noreferrer">NIST AI 资源中心</a><span>NIST 的 AI 相关标准与工具索引</span></li><li><a class="ext" href="https://huggingface.co/docs/hub/security" target="_blank" rel="noopener noreferrer">Hugging Face 安全文档</a><span>模型仓库与模型文件的安全实践</span></li><li><a class="ext" href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener noreferrer">Garak</a><span>大语言模型的漏洞探测与红队扫描工具</span></li><li><a class="ext" href="https://www.promptfoo.dev/" target="_blank" rel="noopener noreferrer">promptfoo</a><span>提示词与大模型应用的测试评测框架</span></li></ul><p class="muted">以上摘自资源目录，完整分类见：<a href="../../resources/#cat=AI%20%E4%B8%8E%E5%AE%89%E5%85%A8">AI 与安全</a>、<a href="../../resources/#cat=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80">机器学习基础</a>、<a href="../../resources/#cat=%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87">科研与论文</a>。</p>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/data/research.json" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../../research/o4-malware/"><span>上一页</span><strong>O4 恶意代码检测的机器学习化与对抗</strong></a>
+<a class="pager-link next" href="../../research/o6-model-security/"><span>下一页</span><strong>O6 模型与数据安全</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#background">研究背景</a></li><li class="lvl2"><a href="#tension">核心张力</a></li><li class="lvl2"><a href="#significance">为什么值得做</a></li><li class="lvl2"><a href="#challenges">核心挑战</a></li><li class="lvl2"><a href="#reading">阅读材料</a></li><li class="lvl3"><a href="#基础">基础</a></li><li class="lvl3"><a href="#入门文献">入门文献</a></li><li class="lvl3"><a href="#进阶文献">进阶文献</a></li><li class="lvl3"><a href="#工具与数据">工具与数据</a></li><li class="lvl2"><a href="#plan">十周安排</a></li><li class="lvl2"><a href="#repro">复现目标</a></li><li class="lvl3"><a href="#最低目标">最低目标</a></li><li class="lvl3"><a href="#加分项">加分项</a></li><li class="lvl2"><a href="#gaps">可以做的切口</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#closing">结语</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>术语表 · 原点知识库</title>
+<meta name="description" content="本页收录知识库中出现的术语，按主题分组。一个术语有多个说法时，在说明里注明。">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-path="/reference/glossary/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../../"><img src="../../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../../start/">新手指南</a>
+<a class="nav-link" href="../../start/environment/">环境配置</a>
+<a class="nav-link" href="../../start/skills/">基本功</a>
+<a class="nav-link" href="../../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../../basics/">知识地图</a>
+<a class="nav-link" href="../../basics/cs/">计算机基础</a>
+<a class="nav-link" href="../../basics/programming/">编程语言</a>
+<a class="nav-link" href="../../basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="../../basics/web/">Web 基础</a>
+<a class="nav-link" href="../../basics/crypto/">密码学基础</a>
+<a class="nav-link" href="../../basics/security/">安全基础概念</a>
+<a class="nav-link" href="../../basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../../directions/">方向总览</a>
+<details class="nav-sub"><summary>科研专题</summary>
+<a class="nav-link sub" href="../../research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="../../research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="../../research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="../../research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="../../research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub"><summary>就业方向</summary>
+<a class="nav-link sub" href="../../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="../../career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="../../career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="../../career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="../../career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="../../practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="../../practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="../../practice/contests/">赛事日历</a>
+<a class="nav-link" href="../../practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../../resources/">资源目录</a>
+<a class="nav-link" href="../../tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link active" href="../../reference/glossary/" aria-current="page">术语表</a>
+<a class="nav-link" href="../../reference/faq/">常见问题</a>
+<a class="nav-link" href="../../reference/rules/">规则速查</a>
+<a class="nav-link" href="../../contribute/">贡献指南</a>
+<a class="nav-link" href="../../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../../">首页</a></li><li><a href="../../reference/glossary/">参考</a></li></ol></nav></ol></nav>
+<article class="content">
+<h1 id="术语表">术语表</h1>
+<p>本页收录知识库中出现的术语，按主题分组。一个术语有多个说法时，在说明里注明。</p>
+<h2 id="安全基础">安全基础</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>全称</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CIA 三元组</td>
+<td>Confidentiality, Integrity, Availability</td>
+<td>机密性、完整性、可用性，信息安全的三项基本目标</td>
+</tr>
+<tr>
+<td>漏洞</td>
+<td>Vulnerability</td>
+<td>系统中可以被利用来破坏安全性的弱点</td>
+</tr>
+<tr>
+<td>威胁</td>
+<td>Threat</td>
+<td>可能造成损害的行为者或事件</td>
+</tr>
+<tr>
+<td>风险</td>
+<td>Risk</td>
+<td>威胁利用漏洞造成损害的可能性和后果</td>
+</tr>
+<tr>
+<td>攻击面</td>
+<td>Attack Surface</td>
+<td>攻击者可以接触并尝试利用的全部入口</td>
+</tr>
+<tr>
+<td>威胁建模</td>
+<td>Threat Modeling</td>
+<td>系统地识别威胁并确定防护优先级的方法</td>
+</tr>
+<tr>
+<td>STRIDE</td>
+<td></td>
+<td>微软提出的六类威胁：欺骗、篡改、抵赖、信息泄露、拒绝服务、权限提升</td>
+</tr>
+<tr>
+<td>最小权限原则</td>
+<td>Principle of Least Privilege</td>
+<td>只授予完成任务所需的最低权限</td>
+</tr>
+<tr>
+<td>纵深防御</td>
+<td>Defense in Depth</td>
+<td>多层防护叠加，一层失效时还有其他层</td>
+</tr>
+<tr>
+<td>认证</td>
+<td>Authentication</td>
+<td>确认对方的身份</td>
+</tr>
+<tr>
+<td>授权</td>
+<td>Authorization</td>
+<td>判断已认证的用户能做什么</td>
+</tr>
+<tr>
+<td>审计</td>
+<td>Auditing</td>
+<td>记录发生过什么，供事后追查</td>
+</tr>
+<tr>
+<td>多因素认证</td>
+<td>MFA</td>
+<td>组合两种以上不同类型的凭证，例如口令加手机验证码</td>
+</tr>
+<tr>
+<td>0day 漏洞</td>
+<td></td>
+<td>尚未被厂商知晓或修复的漏洞</td>
+</tr>
+<tr>
+<td>Nday 漏洞</td>
+<td></td>
+<td>已公开、已有补丁，但仍有系统未修复的漏洞</td>
+</tr>
+</tbody>
+</table>
+<h2 id="漏洞与编号">漏洞与编号</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>全称</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CVE</td>
+<td>Common Vulnerabilities and Exposures</td>
+<td>公开披露的具体漏洞实例的编号</td>
+</tr>
+<tr>
+<td>CWE</td>
+<td>Common Weakness Enumeration</td>
+<td>弱点类型的分类</td>
+</tr>
+<tr>
+<td>CVSS</td>
+<td>Common Vulnerability Scoring System</td>
+<td>漏洞严重程度的评分，0 至 10 分</td>
+</tr>
+<tr>
+<td>CNVD</td>
+<td>国家信息安全漏洞共享平台</td>
+<td>中国的漏洞收集与通报平台</td>
+</tr>
+<tr>
+<td>CNNVD</td>
+<td>国家信息安全漏洞库</td>
+<td>中国的漏洞数据库</td>
+</tr>
+<tr>
+<td>PoC</td>
+<td>Proof of Concept</td>
+<td>证明漏洞存在的最小代码或步骤</td>
+</tr>
+<tr>
+<td>EXP</td>
+<td>Exploit</td>
+<td>利用漏洞的代码或程序</td>
+</tr>
+<tr>
+<td>Payload</td>
+<td></td>
+<td>利用成功之后实际执行的代码，例如启动一个 shell</td>
+</tr>
+<tr>
+<td>Shellcode</td>
+<td></td>
+<td>一小段用于植入目标的机器码</td>
+</tr>
+<tr>
+<td>漏洞披露</td>
+<td>Vulnerability Disclosure</td>
+<td>向厂商或公众报告漏洞的过程</td>
+</tr>
+<tr>
+<td>SRC</td>
+<td>Security Response Center</td>
+<td>厂商的安全应急响应中心，接收漏洞报告</td>
+</tr>
+<tr>
+<td>漏洞赏金</td>
+<td>Bug Bounty</td>
+<td>厂商按漏洞的严重程度支付奖励的计划</td>
+</tr>
+</tbody>
+</table>
+<h2 id="web-安全">Web 安全</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>全称</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>注入</td>
+<td>Injection</td>
+<td>用户输入被当作命令或查询的一部分执行</td>
+</tr>
+<tr>
+<td>SQL 注入</td>
+<td>SQL Injection</td>
+<td>用户输入被拼进 SQL 语句，改变了查询的逻辑</td>
+</tr>
+<tr>
+<td>XSS</td>
+<td>Cross-Site Scripting，跨站脚本</td>
+<td>攻击者的脚本在受害者的浏览器里执行</td>
+</tr>
+<tr>
+<td>CSRF</td>
+<td>Cross-Site Request Forgery，跨站请求伪造</td>
+<td>诱导已登录的用户在不知情时发出请求</td>
+</tr>
+<tr>
+<td>SSRF</td>
+<td>Server-Side Request Forgery，服务端请求伪造</td>
+<td>诱使服务器向攻击者指定的地址发起请求</td>
+</tr>
+<tr>
+<td>路径穿越</td>
+<td>Path Traversal</td>
+<td>通过 <code>../</code> 等字符访问网站根目录之外的文件</td>
+</tr>
+<tr>
+<td>文件包含</td>
+<td>File Inclusion</td>
+<td>程序把用户指定的文件当作代码执行</td>
+</tr>
+<tr>
+<td>越权</td>
+<td>Broken Access Control，也叫 IDOR</td>
+<td>用户能访问到不属于自己的数据</td>
+</tr>
+<tr>
+<td>反序列化漏洞</td>
+<td>Insecure Deserialization</td>
+<td>程序在还原序列化数据时执行了恶意构造的内容</td>
+</tr>
+<tr>
+<td>命令注入</td>
+<td>Command Injection</td>
+<td>用户输入被当作系统命令执行</td>
+</tr>
+<tr>
+<td>点击劫持</td>
+<td>Clickjacking</td>
+<td>用透明的层诱使用户点击另一个页面上的按钮</td>
+</tr>
+<tr>
+<td>开放重定向</td>
+<td>Open Redirect</td>
+<td>站点把用户跳转到未校验的外部地址</td>
+</tr>
+<tr>
+<td>同源策略</td>
+<td>Same-Origin Policy，SOP</td>
+<td>浏览器限制脚本只能访问同协议、同主机、同端口的资源</td>
+</tr>
+<tr>
+<td>CORS</td>
+<td>Cross-Origin Resource Sharing，跨域资源共享</td>
+<td>服务器声明允许哪些外部来源访问的机制</td>
+</tr>
+<tr>
+<td>JWT</td>
+<td>JSON Web Token</td>
+<td>一种带签名的令牌格式，用于在客户端保存登录状态</td>
+</tr>
+<tr>
+<td>会话</td>
+<td>Session</td>
+<td>服务器端保存的登录状态</td>
+</tr>
+<tr>
+<td>WAF</td>
+<td>Web Application Firewall</td>
+<td>检测并拦截 Web 攻击的防火墙</td>
+</tr>
+</tbody>
+</table>
+<h2 id="二进制安全">二进制安全</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>全称</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>栈溢出</td>
+<td>Stack Overflow</td>
+<td>写入栈上的数据超出了边界，覆盖了返回地址等数据</td>
+</tr>
+<tr>
+<td>堆溢出</td>
+<td>Heap Overflow</td>
+<td>写入堆上的数据超出了分配的边界</td>
+</tr>
+<tr>
+<td>格式化字符串漏洞</td>
+<td>Format String Bug</td>
+<td>把用户输入当作格式化函数的格式串使用</td>
+</tr>
+<tr>
+<td>UAF</td>
+<td>Use After Free，释放后使用</td>
+<td>访问已经被释放的内存</td>
+</tr>
+<tr>
+<td>ROP</td>
+<td>Return-Oriented Programming，返回导向编程</td>
+<td>复用程序中已有的代码片段拼接成攻击逻辑</td>
+</tr>
+<tr>
+<td>ASLR</td>
+<td>Address Space Layout Randomization</td>
+<td>地址空间布局随机化，让关键数据的地址每次运行都不同</td>
+</tr>
+<tr>
+<td>DEP/NX</td>
+<td>Data Execution Prevention</td>
+<td>数据执行保护，禁止执行数据区的代码</td>
+</tr>
+<tr>
+<td>Canary</td>
+<td>Stack Canary</td>
+<td>放在返回地址前的校验值，用于发现栈溢出</td>
+</tr>
+<tr>
+<td>逆向工程</td>
+<td>Reverse Engineering，RE</td>
+<td>从程序的二进制中还原出它的逻辑</td>
+</tr>
+<tr>
+<td>反汇编</td>
+<td>Disassembly</td>
+<td>把机器码转换成汇编指令</td>
+</tr>
+<tr>
+<td>反编译</td>
+<td>Decompilation</td>
+<td>把机器码还原成接近高级语言的代码</td>
+</tr>
+<tr>
+<td>符号执行</td>
+<td>Symbolic Execution</td>
+<td>把输入当作符号，求解出能到达指定路径的输入</td>
+</tr>
+<tr>
+<td>调试器</td>
+<td>Debugger</td>
+<td>可以暂停程序、单步执行、查看内存的工具</td>
+</tr>
+<tr>
+<td>断点</td>
+<td>Breakpoint</td>
+<td>程序运行到此处时暂停</td>
+</tr>
+<tr>
+<td>提权</td>
+<td>Privilege Escalation</td>
+<td>从低权限用户提升到高权限用户</td>
+</tr>
+<tr>
+<td>漏洞缓解机制</td>
+<td>Mitigation</td>
+<td>canary、DEP、ASLR 等用来增加利用难度的机制</td>
+</tr>
+</tbody>
+</table>
+<h2 id="密码学">密码学</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>全称</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编码</td>
+<td>Encoding</td>
+<td>把数据换一种表示方式，不需要密钥，可以还原</td>
+</tr>
+<tr>
+<td>Base64</td>
+<td></td>
+<td>用 64 个可打印字符表示二进制数据的编码方式，不是加密</td>
+</tr>
+<tr>
+<td>哈希</td>
+<td>Hash</td>
+<td>把任意输入映射为固定长度的摘要，不可逆</td>
+</tr>
+<tr>
+<td>盐</td>
+<td>Salt</td>
+<td>哈希口令时加入的随机值，用来对抗预先计算的彩虹表</td>
+</tr>
+<tr>
+<td>密钥派生函数</td>
+<td>KDF, Key Derivation Function</td>
+<td>从口令等输入计算出密钥的函数，故意设计得很慢</td>
+</tr>
+<tr>
+<td>对称加密</td>
+<td>Symmetric Encryption</td>
+<td>加密和解密使用同一个密钥</td>
+</tr>
+<tr>
+<td>非对称加密</td>
+<td>Asymmetric Encryption</td>
+<td>使用公钥和私钥一对密钥</td>
+</tr>
+<tr>
+<td>AES</td>
+<td>Advanced Encryption Standard</td>
+<td>常用的对称加密算法</td>
+</tr>
+<tr>
+<td>RSA</td>
+<td></td>
+<td>常用的非对称加密算法，基于大数分解的困难性</td>
+</tr>
+<tr>
+<td>ECC</td>
+<td>Elliptic Curve Cryptography</td>
+<td>基于椭圆曲线的非对称加密算法</td>
+</tr>
+<tr>
+<td>数字签名</td>
+<td>Digital Signature</td>
+<td>用私钥对摘要签名，任何人可以用公钥验证</td>
+</tr>
+<tr>
+<td>消息认证码</td>
+<td>MAC</td>
+<td>用共享密钥生成的校验值，HMAC 是常见的一种</td>
+</tr>
+<tr>
+<td>证书</td>
+<td>Certificate</td>
+<td>把公钥和身份绑定在一起的文件</td>
+</tr>
+<tr>
+<td>CA</td>
+<td>Certificate Authority，证书颁发机构</td>
+<td>签发证书的机构</td>
+</tr>
+<tr>
+<td>TLS</td>
+<td>Transport Layer Security</td>
+<td>为通信提供加密和身份验证的协议，HTTPS 基于它</td>
+</tr>
+<tr>
+<td>分组密码模式</td>
+<td>Block Cipher Mode</td>
+<td>规定怎样用分组密码加密长数据，例如 CBC、GCM</td>
+</tr>
+</tbody>
+</table>
+<h2 id="系统与网络">系统与网络</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>全称</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TCP、UDP</td>
+<td></td>
+<td>互联网上最常用的两个传输层协议，TCP 可靠，UDP 不保证送达</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>Domain Name System</td>
+<td>把域名解析成 IP 地址的系统</td>
+</tr>
+<tr>
+<td>HTTP</td>
+<td>HyperText Transfer Protocol</td>
+<td>浏览器与服务器之间传输网页的协议</td>
+</tr>
+<tr>
+<td>HTTPS</td>
+<td>HTTP over TLS</td>
+<td>加密的 HTTP</td>
+</tr>
+<tr>
+<td>端口</td>
+<td>Port</td>
+<td>一台主机上区分不同服务的编号，例如 80、443</td>
+</tr>
+<tr>
+<td>防火墙</td>
+<td>Firewall</td>
+<td>按规则过滤网络流量的设备或软件</td>
+</tr>
+<tr>
+<td>代理</td>
+<td>Proxy</td>
+<td>代替客户端向服务器发起请求的中间程序</td>
+</tr>
+<tr>
+<td>虚拟机</td>
+<td>Virtual Machine</td>
+<td>在一台电脑里模拟出的另一台电脑</td>
+</tr>
+<tr>
+<td>容器</td>
+<td>Container</td>
+<td>共用宿主机内核的隔离运行环境，Docker 是常用的实现</td>
+</tr>
+<tr>
+<td>WSL</td>
+<td>Windows Subsystem for Linux</td>
+<td>在 Windows 里直接运行 Linux 环境的组件</td>
+</tr>
+</tbody>
+</table>
+<h2 id="安全运营与恶意代码">安全运营与恶意代码</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>全称</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOC</td>
+<td>Security Operations Center</td>
+<td>负责日常安全监测与处置的团队</td>
+</tr>
+<tr>
+<td>SIEM</td>
+<td>Security Information and Event Management</td>
+<td>集中收集日志并做关联分析的平台</td>
+</tr>
+<tr>
+<td>EDR</td>
+<td>Endpoint Detection and Response</td>
+<td>在终端上检测并响应威胁的系统</td>
+</tr>
+<tr>
+<td>IDS、IPS</td>
+<td>Intrusion Detection / Prevention System</td>
+<td>入侵检测系统、入侵防御系统</td>
+</tr>
+<tr>
+<td>蜜罐</td>
+<td>Honeypot</td>
+<td>故意暴露出来引诱攻击者的系统</td>
+</tr>
+<tr>
+<td>IOC</td>
+<td>Indicator of Compromise，失陷指标</td>
+<td>可以用来判断是否被入侵的证据，例如恶意域名、文件哈希</td>
+</tr>
+<tr>
+<td>TTP</td>
+<td>Tactics, Techniques, and Procedures</td>
+<td>攻击者的战术、技术与具体做法</td>
+</tr>
+<tr>
+<td>APT</td>
+<td>Advanced Persistent Threat</td>
+<td>长期潜伏、有组织的高级威胁</td>
+</tr>
+<tr>
+<td>威胁情报</td>
+<td>Threat Intelligence</td>
+<td>关于攻击者和攻击手段的信息</td>
+</tr>
+<tr>
+<td>ATT&amp;CK</td>
+<td>Adversarial Tactics, Techniques &amp; Common Knowledge</td>
+<td>MITRE 整理的攻击行为知识库</td>
+</tr>
+<tr>
+<td>应急响应</td>
+<td>Incident Response, IR</td>
+<td>发现并处置安全事件的过程</td>
+</tr>
+<tr>
+<td>恶意软件</td>
+<td>Malware</td>
+<td>木马、病毒、蠕虫、勒索软件等的统称</td>
+</tr>
+<tr>
+<td>木马</td>
+<td>Trojan</td>
+<td>伪装成正常程序、暗中执行恶意功能的程序</td>
+</tr>
+<tr>
+<td>蠕虫</td>
+<td>Worm</td>
+<td>能自我复制并传播的恶意程序</td>
+</tr>
+<tr>
+<td>勒索软件</td>
+<td>Ransomware</td>
+<td>加密受害者的文件并索要赎金的程序</td>
+</tr>
+<tr>
+<td>后门</td>
+<td>Backdoor</td>
+<td>绕过认证远程控制系统的隐蔽通道</td>
+</tr>
+<tr>
+<td>Rootkit</td>
+<td></td>
+<td>用来隐藏自身和其他恶意程序的工具集</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Command and Control</td>
+<td>攻击者用来控制受害主机的服务器或通道</td>
+</tr>
+<tr>
+<td>沙箱</td>
+<td>Sandbox</td>
+<td>隔离运行可疑程序的环境</td>
+</tr>
+<tr>
+<td>红队、蓝队、紫队</td>
+<td>Red Team, Blue Team, Purple Team</td>
+<td>模拟攻击的一方、负责防御的一方、把两者结合的做法</td>
+</tr>
+</tbody>
+</table>
+<h2 id="数字取证">数字取证</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>全称</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DFIR</td>
+<td>Digital Forensics and Incident Response</td>
+<td>数字取证与应急响应</td>
+</tr>
+<tr>
+<td>数字取证</td>
+<td>Digital Forensics</td>
+<td>从设备与数据中提取、固定和分析证据</td>
+</tr>
+<tr>
+<td>证据链</td>
+<td>Chain of Custody</td>
+<td>记录证据从提取到呈交的全过程，证明其未被篡改</td>
+</tr>
+<tr>
+<td>磁盘镜像</td>
+<td>Disk Image</td>
+<td>对存储介质逐比特的完整复制</td>
+</tr>
+<tr>
+<td>内存镜像</td>
+<td>Memory Dump</td>
+<td>对运行中系统内存的快照</td>
+</tr>
+<tr>
+<td>易失性数据</td>
+<td>Volatile Data</td>
+<td>断电即丢失的数据，例如内存、网络连接</td>
+</tr>
+<tr>
+<td>时间线分析</td>
+<td>Timeline Analysis</td>
+<td>把各来源的时间戳汇总排序，还原事件顺序</td>
+</tr>
+</tbody>
+</table>
+<h2 id="合规与框架">合规与框架</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>全称</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>等保 2.0</td>
+<td>网络安全等级保护 2.0</td>
+<td>中国的网络安全等级保护制度及配套国家标准</td>
+</tr>
+<tr>
+<td>关键信息基础设施</td>
+<td>Critical Information Infrastructure, CII</td>
+<td>一旦遭到破坏可能严重危害国计民生的网络设施</td>
+</tr>
+<tr>
+<td>数据分类分级</td>
+<td></td>
+<td>按重要程度和影响范围给数据划分类别和级别</td>
+</tr>
+<tr>
+<td>个人信息</td>
+<td></td>
+<td>以电子等方式记录的能够识别特定自然人的信息</td>
+</tr>
+<tr>
+<td>PII</td>
+<td>Personally Identifiable Information</td>
+<td>可识别到个人的信息</td>
+</tr>
+<tr>
+<td>GRC</td>
+<td>Governance, Risk Management, Compliance</td>
+<td>治理、风险管理与合规</td>
+</tr>
+<tr>
+<td>ISO/IEC 27001</td>
+<td></td>
+<td>信息安全管理体系的国际标准</td>
+</tr>
+<tr>
+<td>NIST CSF</td>
+<td>NIST Cybersecurity Framework</td>
+<td>美国 NIST 发布的网络安全框架</td>
+</tr>
+</tbody>
+</table>
+<h2 id="开发安全">开发安全</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>全称</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>代码审计</td>
+<td>Code Audit</td>
+<td>阅读代码找出安全问题的过程</td>
+</tr>
+<tr>
+<td>SAST</td>
+<td>Static Application Security Testing</td>
+<td>不运行程序的静态代码分析</td>
+</tr>
+<tr>
+<td>DAST</td>
+<td>Dynamic Application Security Testing</td>
+<td>运行状态下对程序做测试</td>
+</tr>
+<tr>
+<td>SCA</td>
+<td>Software Composition Analysis</td>
+<td>检查项目依赖的第三方库是否有已知漏洞</td>
+</tr>
+<tr>
+<td>DevSecOps</td>
+<td></td>
+<td>把安全融入开发与运维流程的做法</td>
+</tr>
+<tr>
+<td>CI/CD</td>
+<td>Continuous Integration / Continuous Delivery</td>
+<td>持续集成与持续交付</td>
+</tr>
+<tr>
+<td>模糊测试</td>
+<td>Fuzzing</td>
+<td>向程序输入大量随机或变异的数据，观察是否出错</td>
+</tr>
+<tr>
+<td>覆盖率引导的模糊测试</td>
+<td>Coverage-guided Fuzzing</td>
+<td>以代码覆盖率为反馈不断调整输入的模糊测试</td>
+</tr>
+<tr>
+<td>插桩</td>
+<td>Instrumentation</td>
+<td>在程序中加入采集信息的代码，例如统计覆盖率</td>
+</tr>
+<tr>
+<td>供应链攻击</td>
+<td>Supply Chain Attack</td>
+<td>通过依赖的组件或工具侵入最终用户</td>
+</tr>
+<tr>
+<td>SBOM</td>
+<td>Software Bill of Materials，软件物料清单</td>
+<td>列出软件包含的全部组件</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ai-安全">AI 安全</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>全称</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLM</td>
+<td>Large Language Model，大语言模型</td>
+<td>以预测下一个词为目标训练的大规模语言模型</td>
+</tr>
+<tr>
+<td>提示词</td>
+<td>Prompt</td>
+<td>输入给模型的指令或问题</td>
+</tr>
+<tr>
+<td>提示注入</td>
+<td>Prompt Injection</td>
+<td>输入中夹带的指令改变了模型原本的任务</td>
+</tr>
+<tr>
+<td>间接提示注入</td>
+<td>Indirect Prompt Injection</td>
+<td>恶意指令藏在模型会读取的外部内容里，例如网页或文档</td>
+</tr>
+<tr>
+<td>越狱</td>
+<td>Jailbreak</td>
+<td>诱导模型绕过它的安全限制</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>智能体</td>
+<td>能调用工具、分步骤完成任务的模型系统</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>Retrieval-Augmented Generation</td>
+<td>先检索资料再让模型据此回答的做法</td>
+</tr>
+<tr>
+<td>微调</td>
+<td>Fine-tuning</td>
+<td>在已有模型上用特定数据继续训练</td>
+</tr>
+<tr>
+<td>对抗样本</td>
+<td>Adversarial Example</td>
+<td>加入人眼难以察觉的扰动后让模型出错的输入</td>
+</tr>
+<tr>
+<td>鲁棒性</td>
+<td>Robustness</td>
+<td>模型在输入受到扰动时保持正确的能力</td>
+</tr>
+<tr>
+<td>对抗训练</td>
+<td>Adversarial Training</td>
+<td>训练时加入对抗样本，提高鲁棒性</td>
+</tr>
+<tr>
+<td>后门攻击</td>
+<td>Backdoor Attack</td>
+<td>训练时植入触发条件，遇到特定输入时输出攻击者指定的结果</td>
+</tr>
+<tr>
+<td>模型窃取</td>
+<td>Model Extraction</td>
+<td>通过大量查询复制出一个功能相近的模型</td>
+</tr>
+<tr>
+<td>成员推断攻击</td>
+<td>Membership Inference Attack</td>
+<td>判断某条数据是否在模型的训练集中</td>
+</tr>
+<tr>
+<td>AI4Sec</td>
+<td></td>
+<td>用 AI 技术解决安全问题</td>
+</tr>
+<tr>
+<td>Sec4AI</td>
+<td></td>
+<td>保护 AI 系统本身的安全</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ctf-与测试">CTF 与测试</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>全称</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CTF</td>
+<td>Capture The Flag，夺旗赛</td>
+<td>解题并提交隐藏字符串得分的竞赛</td>
+</tr>
+<tr>
+<td>Flag</td>
+<td></td>
+<td>题目中隐藏的、用于证明解出的一段字符串</td>
+</tr>
+<tr>
+<td>Jeopardy</td>
+<td></td>
+<td>按题目计分的解题赛制</td>
+</tr>
+<tr>
+<td>AWD</td>
+<td>Attack With Defense</td>
+<td>攻防兼备的赛制</td>
+</tr>
+<tr>
+<td>Writeup</td>
+<td></td>
+<td>解题过程的文章</td>
+</tr>
+<tr>
+<td>动态积分</td>
+<td>Dynamic Scoring</td>
+<td>解出人数越多分值越低的计分方式</td>
+</tr>
+<tr>
+<td>Pwn</td>
+<td></td>
+<td>二进制利用题型</td>
+</tr>
+<tr>
+<td>Reverse</td>
+<td></td>
+<td>逆向题型</td>
+</tr>
+<tr>
+<td>Misc</td>
+<td></td>
+<td>杂项题型</td>
+</tr>
+<tr>
+<td>Forensics</td>
+<td></td>
+<td>取证题型</td>
+</tr>
+<tr>
+<td>渗透测试</td>
+<td>Penetration Testing, Pentest</td>
+<td>在授权下模拟攻击、评估安全性的工作</td>
+</tr>
+<tr>
+<td>横向移动</td>
+<td>Lateral Movement</td>
+<td>攻击者以已控制的机器为跳板侵入其他机器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="科研">科研</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>全称</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>预印本</td>
+<td>Preprint</td>
+<td>未经同行评审就公开的论文</td>
+</tr>
+<tr>
+<td>同行评审</td>
+<td>Peer Review</td>
+<td>由同行专家评审论文的质量</td>
+</tr>
+<tr>
+<td>复现</td>
+<td>Reproduction</td>
+<td>按论文的方法重新实现并验证结论</td>
+</tr>
+<tr>
+<td>消融实验</td>
+<td>Ablation Study</td>
+<td>去掉或替换某个部分，看结果的变化</td>
+</tr>
+<tr>
+<td>基准</td>
+<td>Benchmark</td>
+<td>用于比较方法优劣的标准数据集与评测方法</td>
+</tr>
+<tr>
+<td>SOTA</td>
+<td>State of the Art</td>
+<td>当前最好的结果</td>
+</tr>
+<tr>
+<td>双盲评审</td>
+<td>Double-Blind Review</td>
+<td>评审与作者互不知道对方身份的评审方式</td>
+</tr>
+<tr>
+<td>Rebuttal</td>
+<td></td>
+<td>作者对评审意见的申辩</td>
+</tr>
+</tbody>
+</table>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/content/reference/glossary.md" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../../tools/"><span>上一页</span><strong>工具清单</strong></a>
+<a class="pager-link next" href="../../reference/faq/"><span>下一页</span><strong>常见问题</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#安全基础">安全基础</a></li><li class="lvl2"><a href="#漏洞与编号">漏洞与编号</a></li><li class="lvl2"><a href="#web-安全">Web 安全</a></li><li class="lvl2"><a href="#二进制安全">二进制安全</a></li><li class="lvl2"><a href="#密码学">密码学</a></li><li class="lvl2"><a href="#系统与网络">系统与网络</a></li><li class="lvl2"><a href="#安全运营与恶意代码">安全运营与恶意代码</a></li><li class="lvl2"><a href="#数字取证">数字取证</a></li><li class="lvl2"><a href="#合规与框架">合规与框架</a></li><li class="lvl2"><a href="#开发安全">开发安全</a></li><li class="lvl2"><a href="#ai-安全">AI 安全</a></li><li class="lvl2"><a href="#ctf-与测试">CTF 与测试</a></li><li class="lvl2"><a href="#科研">科研</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

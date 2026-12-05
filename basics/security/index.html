@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安全基础概念 · 原点知识库</title>
+<meta name="description" content="本页整理各方向通用的术语和方法：安全的目标、基本原则、威胁建模、漏洞的编号与评分、渗透测试的流程、漏洞披露，以及红队与蓝队的分工。">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-path="/basics/security/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../../"><img src="../../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../../start/">新手指南</a>
+<a class="nav-link" href="../../start/environment/">环境配置</a>
+<a class="nav-link" href="../../start/skills/">基本功</a>
+<a class="nav-link" href="../../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../../basics/">知识地图</a>
+<a class="nav-link" href="../../basics/cs/">计算机基础</a>
+<a class="nav-link" href="../../basics/programming/">编程语言</a>
+<a class="nav-link" href="../../basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="../../basics/web/">Web 基础</a>
+<a class="nav-link" href="../../basics/crypto/">密码学基础</a>
+<a class="nav-link active" href="../../basics/security/" aria-current="page">安全基础概念</a>
+<a class="nav-link" href="../../basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../../directions/">方向总览</a>
+<details class="nav-sub"><summary>科研专题</summary>
+<a class="nav-link sub" href="../../research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="../../research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="../../research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="../../research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="../../research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub"><summary>就业方向</summary>
+<a class="nav-link sub" href="../../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="../../career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="../../career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="../../career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="../../career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="../../practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="../../practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="../../practice/contests/">赛事日历</a>
+<a class="nav-link" href="../../practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../../resources/">资源目录</a>
+<a class="nav-link" href="../../tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="../../reference/glossary/">术语表</a>
+<a class="nav-link" href="../../reference/faq/">常见问题</a>
+<a class="nav-link" href="../../reference/rules/">规则速查</a>
+<a class="nav-link" href="../../contribute/">贡献指南</a>
+<a class="nav-link" href="../../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../../">首页</a></li><li><a href="../../basics/">基础知识</a></li></ol></nav></ol></nav>
+<article class="content">
+<h1 id="安全基础概念">安全基础概念</h1>
+<p>本页整理各方向通用的术语和方法：安全的目标、基本原则、威胁建模、漏洞的编号与评分、渗透测试的流程、漏洞披露，以及红队与蓝队的分工。</p>
+<h2 id="安全的目标">安全的目标</h2>
+<p>通常用三个词概括：</p>
+<ul>
+<li>机密性：信息不被未授权的人获取。</li>
+<li>完整性：信息不被未授权地修改。</li>
+<li>可用性：授权的用户在需要时能够访问。</li>
+</ul>
+<p>安全工作是在这三者之间做权衡，同时考虑成本和使用的便利。</p>
+<h2 id="基本术语">基本术语</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>漏洞</td>
+<td>系统中可以被利用来破坏安全性的弱点</td>
+</tr>
+<tr>
+<td>威胁</td>
+<td>可能造成损害的行为者或事件</td>
+</tr>
+<tr>
+<td>风险</td>
+<td>威胁利用漏洞造成损害的可能性和后果</td>
+</tr>
+<tr>
+<td>攻击面</td>
+<td>攻击者可以接触并尝试利用的全部入口</td>
+</tr>
+<tr>
+<td>暴露面</td>
+<td>对外开放、可以被外部访问的服务与信息</td>
+</tr>
+</tbody>
+</table>
+<h2 id="基本原则">基本原则</h2>
+<ul>
+<li>最小权限：只授予完成任务所需的最低权限。</li>
+<li>纵深防御：多个防护层叠加，一层失效时还有其他层。</li>
+<li>默认安全：默认配置是安全的，不需要用户手动加固。</li>
+<li>不信任输入：所有来自外部的数据都先校验再使用。</li>
+<li>失败时保持安全：系统出错时拒绝访问，而不是放开。</li>
+</ul>
+<h2 id="认证授权与审计">认证、授权与审计</h2>
+<ul>
+<li>认证：确认对方的身份，依据是口令、令牌、指纹等。多因素认证组合两种以上不同类型的凭证。</li>
+<li>授权：判断已认证的用户能做什么。越权漏洞就出在这一步。</li>
+<li>审计：记录发生过什么，供事后追查。日志要完整，并且不被篡改。</li>
+</ul>
+<h2 id="威胁建模">威胁建模</h2>
+<p>威胁建模是系统地找出「系统可能出什么问题」的方法。STRIDE 把威胁分成六类：</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>欺骗（Spoofing）</td>
+<td>冒充他人的身份</td>
+</tr>
+<tr>
+<td>篡改（Tampering）</td>
+<td>修改数据或代码</td>
+</tr>
+<tr>
+<td>抵赖（Repudiation）</td>
+<td>否认自己做过的操作</td>
+</tr>
+<tr>
+<td>信息泄露（Information Disclosure）</td>
+<td>信息暴露给不该看到的人</td>
+</tr>
+<tr>
+<td>拒绝服务（Denial of Service）</td>
+<td>让服务不可用</td>
+</tr>
+<tr>
+<td>权限提升（Elevation of Privilege）</td>
+<td>获得本不该有的权限</td>
+</tr>
+</tbody>
+</table>
+<p>做法是画出系统的组件和数据流，标出信任边界，再逐一检查每个边界上可能出现上述哪一类威胁。工具可以用 <a class="ext" href="https://owasp.org/projects/threat-dragon" target="_blank" rel="noopener noreferrer">OWASP Threat Dragon</a>。</p>
+<h2 id="漏洞的分类编号与评分">漏洞的分类、编号与评分</h2>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CWE</td>
+<td>弱点类型的分类，例如「缓冲区溢出」是一类弱点</td>
+</tr>
+<tr>
+<td>CVE</td>
+<td>公开披露的具体漏洞实例的编号</td>
+</tr>
+<tr>
+<td>CNVD、CNNVD</td>
+<td>中国的漏洞共享平台与漏洞库</td>
+</tr>
+<tr>
+<td>CVSS</td>
+<td>漏洞严重程度的评分，0 至 10 分，分数越高越严重</td>
+</tr>
+<tr>
+<td>0day</td>
+<td>尚未被厂商知晓或修复的漏洞</td>
+</tr>
+<tr>
+<td>Nday</td>
+<td>已公开、已有补丁，但仍有系统未修复的漏洞</td>
+</tr>
+</tbody>
+</table>
+<p>同一个弱点类型下可以有很多具体的漏洞。查询工具见 <a class="ext" href="https://cwe.mitre.org/" target="_blank" rel="noopener noreferrer">CWE</a>、<a class="ext" href="https://nvd.nist.gov/" target="_blank" rel="noopener noreferrer">NVD</a> 和 <a class="ext" href="https://www.cnvd.org.cn/" target="_blank" rel="noopener noreferrer">CNVD</a>。Web 应用的常见风险可以看 <a class="ext" href="https://owasp.org/projects/top-ten" target="_blank" rel="noopener noreferrer">OWASP Top 10</a>，它定期更新，以官网的最新版为准。</p>
+<h2 id="渗透测试的流程">渗透测试的流程</h2>
+<p>渗透测试是在授权范围内模拟攻击、评估系统安全性的工作。常见的流程分七个阶段：</p>
+<ol>
+<li>前期交互：确认范围、时间、授权与停止条件。</li>
+<li>情报收集：了解目标的结构与技术信息。</li>
+<li>威胁建模：确定最值得关注的攻击面。</li>
+<li>漏洞分析：找出可能存在的问题。</li>
+<li>漏洞利用：验证问题确实可以被利用。</li>
+<li>后渗透：评估拿到权限之后能触及多少。</li>
+<li>报告：写清发现、影响与修复建议。</li>
+</ol>
+<p>第一步和最后一步决定了一份工作是否合规，以及别人能否使用它。方法细节见 <a class="ext" href="https://owasp.org/projects/web-security-testing-guide" target="_blank" rel="noopener noreferrer">OWASP Web Security Testing Guide</a>。</p>
+<h2 id="漏洞披露">漏洞披露</h2>
+<p>发现真实漏洞后的常规路径：先私下报告给厂商，厂商确认并修复，之后再公开细节或分配 CVE 编号。国内的渠道包括各厂商的安全应急响应中心（SRC）和 <a class="ext" href="https://www.cnvd.org.cn/" target="_blank" rel="noopener noreferrer">CNVD</a>。在漏洞修复之前公开细节，可能被攻击者利用，也有法律风险，见<a href="../../basics/law/">法律法规与安全边界</a>。</p>
+<h2 id="攻击者与防御者的视角">攻击者与防御者的视角</h2>
+<ul>
+<li>MITRE ATT&amp;CK：把真实攻击者的行为整理成战术与技术，用于描述和检测攻击，见 <a class="ext" href="https://attack.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK</a>。</li>
+<li>红队：在授权下模拟攻击者，检验防御是否有效。</li>
+<li>蓝队：负责监测、检测与响应。</li>
+<li>紫队：把两者结合起来，用检测结果改进攻击模拟。</li>
+</ul>
+<h2 id="安全运营与应急响应">安全运营与应急响应</h2>
+<p>安全运营中心（SOC）负责日常的告警监测与处置。应急响应常分为六个阶段：准备、识别、遏制、根除、恢复、总结。相关的工具与练习见<a href="../../career/c-soc/">方向 C 安全运营</a>和<a href="../../career/f-forensics/">方向 F 电子取证</a>。</p>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/content/basics/security.md" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../../basics/crypto/"><span>上一页</span><strong>密码学基础</strong></a>
+<a class="pager-link next" href="../../basics/law/"><span>下一页</span><strong>法律法规与安全边界</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#安全的目标">安全的目标</a></li><li class="lvl2"><a href="#基本术语">基本术语</a></li><li class="lvl2"><a href="#基本原则">基本原则</a></li><li class="lvl2"><a href="#认证授权与审计">认证、授权与审计</a></li><li class="lvl2"><a href="#威胁建模">威胁建模</a></li><li class="lvl2"><a href="#漏洞的分类编号与评分">漏洞的分类、编号与评分</a></li><li class="lvl2"><a href="#渗透测试的流程">渗透测试的流程</a></li><li class="lvl2"><a href="#漏洞披露">漏洞披露</a></li><li class="lvl2"><a href="#攻击者与防御者的视角">攻击者与防御者的视角</a></li><li class="lvl2"><a href="#安全运营与应急响应">安全运营与应急响应</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

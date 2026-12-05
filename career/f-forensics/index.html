@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F 电子数据取证 / DFIR · 原点知识库</title>
+<meta name="description" content="从设备里取出证据，并让它在法庭上站得住。">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-path="/career/f-forensics/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../../"><img src="../../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../../start/">新手指南</a>
+<a class="nav-link" href="../../start/environment/">环境配置</a>
+<a class="nav-link" href="../../start/skills/">基本功</a>
+<a class="nav-link" href="../../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../../basics/">知识地图</a>
+<a class="nav-link" href="../../basics/cs/">计算机基础</a>
+<a class="nav-link" href="../../basics/programming/">编程语言</a>
+<a class="nav-link" href="../../basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="../../basics/web/">Web 基础</a>
+<a class="nav-link" href="../../basics/crypto/">密码学基础</a>
+<a class="nav-link" href="../../basics/security/">安全基础概念</a>
+<a class="nav-link" href="../../basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../../directions/">方向总览</a>
+<details class="nav-sub"><summary>科研专题</summary>
+<a class="nav-link sub" href="../../research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="../../research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="../../research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="../../research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="../../research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub" open><summary>就业方向</summary>
+<a class="nav-link sub" href="../../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="../../career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="../../career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="../../career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub active" href="../../career/f-forensics/" aria-current="page">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="../../practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="../../practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="../../practice/contests/">赛事日历</a>
+<a class="nav-link" href="../../practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../../resources/">资源目录</a>
+<a class="nav-link" href="../../tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="../../reference/glossary/">术语表</a>
+<a class="nav-link" href="../../reference/faq/">常见问题</a>
+<a class="nav-link" href="../../reference/rules/">规则速查</a>
+<a class="nav-link" href="../../contribute/">贡献指南</a>
+<a class="nav-link" href="../../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../../">首页</a></li><li><a href="../../directions/">方向</a></li><li>就业方向</li></ol></nav></ol></nav>
+<article class="content">
+<h1>F 电子数据取证 / DFIR</h1>
+<p class="lead">从设备里取出证据，并让它在法庭上站得住。</p>
+<div class="table-wrap"><table class="info">
+<thead><tr><th>英文名</th><th>本科可入门</th><th>最小可投递作品</th></tr></thead><tbody>
+<tr><td>Digital Forensics</td><td>★★★★☆ 较易入门</td><td>1 份完整取证报告，含证据链记录</td></tr>
+</tbody></table></div>
+<h2 id="daily">日常工作</h2><ul>
+<li>镜像提取与数据恢复</li>
+<li>时间线还原与关联分析</li>
+<li>取证报告与证据链记录</li>
+<li>必要时出庭/应对法律质证</li>
+</ul>
+<h2 id="jd">真实岗位要求</h2><ul class="dl">
+<li><strong>取证方向的典型要求（美亚柏科等）</strong><p>懂文件系统、懂操作系统、懂移动端、会写报告、能出庭/能应对法律质证（这条是独有的）。</p></li>
+<li><strong>公安机关/司法鉴定机构（辅助岗）</strong><p>电子数据提取、固定、分析与鉴定辅助；严格遵守证据链规范。</p></li>
+<li><strong>企业 DFIR</strong><p>安全事件的取证调查、溯源分析、事件复盘与改进。</p></li>
+<li><strong>优势</strong><p>稳定（公安/司法/国企需求刚性）、地域集中（厦门）。</p></li>
+<li><strong>代价</strong><p>薪资中等、出差多、需要极强的严谨性（证据链不能出错）。</p></li>
+</ul>
+<h2 id="observation">岗位共同点</h2><p>厦门的美亚柏科是国内电子数据取证行业龙头（国投智能控股，1999 年成立，公安大数据领先），这意味着厦门有全国最集中的取证岗位。而高校的安全培养体系里很少系统讲取证。取证是「安全」的一个正统分支（DFIR 的 F），且它不需要 GPU、不需要靶场、不需要 CTF。</p>
+<h2 id="stack">能力清单</h2><div class="table-wrap"><table>
+<thead><tr><th>优先级</th><th>技能</th><th>说明</th></tr></thead><tbody>
+<tr><td>P0</td><td>文件系统（NTFS / ext4 / APFS 的基本结构）</td><td>—</td></tr>
+<tr><td>P0</td><td>操作系统原理（进程、注册表、日志）</td><td>—</td></tr>
+<tr><td>P0</td><td>证据链规范（哈希、时间戳、操作记录）</td><td>这条是能不能上庭的关键</td></tr>
+<tr><td>P0</td><td>报告写作（能经受法律质证）</td><td>—</td></tr>
+<tr><td>P1</td><td>移动端取证（Android / iOS 数据提取）</td><td>移动取证是当前主战场</td></tr>
+<tr><td>P1</td><td>取证工具（Autopsy / Volatility / FTK Imager）</td><td>—</td></tr>
+<tr><td>P1</td><td>NIST SP 800-86 / SWGDE 最佳实践</td><td>—</td></tr>
+<tr><td>P2</td><td>内存取证、网络取证、云取证</td><td>—</td></tr>
+<tr><td>P2</td><td>反取证（anti-forensics）与对抗</td><td>—</td></tr>
+</tbody></table></div>
+<h2 id="reading">建议阅读</h2><div class="table-wrap"><table>
+<thead><tr><th>资料</th><th>说明</th><th>优先级</th><th>费用</th><th>读哪些</th></tr></thead><tbody>
+<tr><td>NIST SP 800-86</td><td>取证流程标准</td><td>必读</td><td>免费</td><td>全文（不长）</td></tr>
+<tr><td>SWGDE 最佳实践文档</td><td>证据处理规范</td><td>必读</td><td>免费</td><td>Best Practices for Computer Forensic Acquisitions 等核心几篇</td></tr>
+<tr><td>Digital Evidence and Computer Crime</td><td>Eoghan Casey, 3rd</td><td>必读</td><td>需购买</td><td>第 1–3 章 + 你关心的设备类型章节</td></tr>
+<tr><td>Autopsy / FTK Imager 官方文档</td><td>主流工具</td><td>必做</td><td>免费</td><td>各自的 Getting Started</td></tr>
+<tr><td>CyberDefenders 取证类题目</td><td>真实案例</td><td>必做</td><td>免费</td><td>做完 3 个</td></tr>
+<tr><td>The Art of Memory Forensics</td><td>Volatility 团队</td><td>选看</td><td>需购买</td><td>第 1–3 章</td></tr>
+<tr><td>File System Forensic Analysis</td><td>Brian Carrier</td><td>选看</td><td>需购买</td><td>按需查 NTFS / ext4 章节</td></tr>
+<tr><td>Autopsy 官方训练数据</td><td>可练习的磁盘镜像</td><td>必做</td><td>免费</td><td>自带案例，跟着做完</td></tr>
+<tr><td>Volatility 3 文档 + 示例内存镜像</td><td>内存取证</td><td>推荐</td><td>免费</td><td>完成 3 个内存分析案例</td></tr>
+<tr><td>The Sleuth Kit 文档</td><td>底层文件系统取证</td><td>推荐</td><td>免费</td><td>理解工具在做什么</td></tr>
+<tr><td>DFIR 报告公开样例</td><td>真实报告</td><td>推荐</td><td>免费</td><td>读 5 份，学证据链怎么写</td></tr>
+<tr><td>SANS DFIR 免费白皮书</td><td>官方</td><td>选看</td><td>免费</td><td>挑你关心的设备类型</td></tr>
+<tr><td>Mobile Forensic 相关公开论文</td><td>综述</td><td>选看</td><td>免费</td><td>了解 Android / iOS 提取方法</td></tr>
+</tbody></table></div>
+<h2 id="books">书籍</h2><div class="table-wrap"><table>
+<thead><tr><th>书名</th><th>费用</th><th>读哪些</th></tr></thead><tbody>
+<tr><td>Digital Evidence and Computer Crime（Casey, 3rd）</td><td>需购买</td><td>这个领域的标准教科书</td></tr>
+<tr><td>NIST SP 800-86</td><td>免费</td><td>全文（取证流程标准，必读第一篇）</td></tr>
+<tr><td>SWGDE 最佳实践文档</td><td>免费</td><td>全文（证据处理规范，直接影响你能否上庭）</td></tr>
+</tbody></table></div>
+<h2 id="courses">课程与练习</h2><ul>
+<li>SANS 的 DFIR 免费资源 / 公开网络研讨会</li>
+<li>CyberDefenders 的取证类题目（免费，真实案例）</li>
+</ul>
+<h2 id="stages">阶段路线</h2><div class="table-wrap"><table>
+<thead><tr><th>阶段</th><th>主题</th><th>时长</th><th>目标</th><th>产出</th></tr></thead><tbody>
+<tr><td>阶段 1</td><td>标准与流程</td><td>3 周</td><td>NIST 800-86 + SWGDE 文档 + Casey 前 3 章</td><td>笔记 + 一张「证据类型 × 提取方法」表</td></tr>
+<tr><td>阶段 2</td><td>完整演练</td><td>5 周</td><td>在自己的虚拟机/自己的手机上做一次完整取证：镜像 → 提取 → 时间线 → 报告</td><td>取证报告（含证据链记录）</td></tr>
+<tr><td>阶段 3</td><td>规范化</td><td>2 周</td><td>写一份「证据链完整性」检查清单，并解释每一条为什么必要</td><td>清单 + 说明</td></tr>
+</tbody></table></div>
+<h2 id="explore">自己探索</h2><ul>
+<li>在自己的旧手机或虚拟机上做一次完整取证：镜像 → 提取 → 时间线 → 报告</li>
+<li>用 Autopsy 官方训练数据完成案例，写报告</li>
+<li>做 3 个 Volatility 内存分析案例，输出时间线</li>
+<li>写一份「证据链完整性」检查清单，并解释每一条为什么必要</li>
+</ul>
+<h2 id="portfolio">最小可投递作品</h2><ul>
+<li>1 份完整取证报告（含证据链记录：时间、工具版本、hash 值、操作人）</li>
+<li>一份「证据链完整性」检查清单</li>
+<li>这个方向的作品是报告，不是代码</li>
+</ul>
+<h2 id="pitfalls">常见坑</h2><ul>
+<li>绝不对他人设备/账号做取证，无论理由多正当。对他人设备取证在法律上等同于搜查，必须有授权——这一点比任何技术都重要。</li>
+<li>报告必须能经受法律质证：写清时间、工具版本、hash 值、操作人。</li>
+<li>这个方向的最大门槛不是技术，是严谨和耐心。</li>
+</ul>
+<h2 id="ai">AI 怎么用在取证里</h2><div class="table-wrap"><table>
+<thead><tr><th>场景</th><th>说明</th></tr></thead><tbody>
+<tr><td>海量文件初筛</td><td>用模型对文件做内容归类，缩小人工排查范围</td></tr>
+<tr><td>时间线摘要</td><td>把上千条事件压缩成几个关键阶段</td></tr>
+<tr><td>报告初稿</td><td>按模板生成结构，人工补证据编号与哈希</td></tr>
+<tr><td>多语言内容理解</td><td>涉案材料含多语言时，先机器翻译再人工核对</td></tr>
+<tr><td>注意</td><td>取证结论必须可追溯到原始证据；AI 的输出只能作为线索，不能作为证据</td></tr>
+</tbody></table></div>
+<p class="muted">本页内容由主站的方向资料生成，原页面见<a href="https://fafu-origin-program.github.io/Origin-Program/career/f-forensics/" target="_blank" rel="noopener noreferrer">就业方向 F</a>。</p><h2 id="related">相关资源</h2><ul class="related"><li><a class="ext" href="https://attack.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK</a><span>对手战术与技术的知识库</span></li><li><a class="ext" href="https://d3fend.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE D3FEND</a><span>与 ATT&amp;CK 对应的防御技术知识库</span></li><li><a class="ext" href="https://csrc.nist.gov/projects/incident-response" target="_blank" rel="noopener noreferrer">NIST 事件响应</a><span>NIST 的事件响应指南与资源</span></li><li><a class="ext" href="https://www.sans.org/posters" target="_blank" rel="noopener noreferrer">SANS 海报与速查表</a><span>取证、事件响应等主题的速查海报</span></li><li><a class="ext" href="https://abuse.ch/" target="_blank" rel="noopener noreferrer">abuse.ch</a><span>威胁情报项目集合，含 MalwareBazaar 与 ThreatFox</span></li><li><a class="ext" href="https://otx.alienvault.com/" target="_blank" rel="noopener noreferrer">Open Threat Exchange</a><span>社区化的威胁情报平台</span></li><li><a class="ext" href="https://training.13cubed.com/" target="_blank" rel="noopener noreferrer">13Cubed</a><span>数字取证与事件响应的视频教程</span></li><li><a class="ext" href="https://cyberdefenders.org/" target="_blank" rel="noopener noreferrer">CyberDefenders</a><span>蓝队与数字取证的实战练习</span></li></ul><p class="muted">以上摘自资源目录，完整分类见：<a href="../../resources/#cat=%E5%AE%89%E5%85%A8%E8%BF%90%E8%90%A5%E4%B8%8E%E5%8F%96%E8%AF%81">安全运营与取证</a>。</p>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/data/career.json" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../../career/e-grc/"><span>上一页</span><strong>E 数据安全 / 合规</strong></a>
+<a class="pager-link next" href="../../practice/labs/"><span>下一页</span><strong>靶场与练习平台</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#daily">日常工作</a></li><li class="lvl2"><a href="#jd">真实岗位要求</a></li><li class="lvl2"><a href="#observation">岗位共同点</a></li><li class="lvl2"><a href="#stack">能力清单</a></li><li class="lvl2"><a href="#reading">建议阅读</a></li><li class="lvl2"><a href="#books">书籍</a></li><li class="lvl2"><a href="#courses">课程与练习</a></li><li class="lvl2"><a href="#stages">阶段路线</a></li><li class="lvl2"><a href="#explore">自己探索</a></li><li class="lvl2"><a href="#portfolio">最小可投递作品</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#ai">AI 怎么用在取证里</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

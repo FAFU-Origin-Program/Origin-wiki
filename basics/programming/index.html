@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>编程语言 · 原点知识库</title>
+<meta name="description" content="不同方向依赖的语言不同，起步阶段只需要 C、Python 和 Shell。本页说明每门语言的用途、学到什么程度、用什么材料入门。">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-path="/basics/programming/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../../"><img src="../../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../../start/">新手指南</a>
+<a class="nav-link" href="../../start/environment/">环境配置</a>
+<a class="nav-link" href="../../start/skills/">基本功</a>
+<a class="nav-link" href="../../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../../basics/">知识地图</a>
+<a class="nav-link" href="../../basics/cs/">计算机基础</a>
+<a class="nav-link active" href="../../basics/programming/" aria-current="page">编程语言</a>
+<a class="nav-link" href="../../basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="../../basics/web/">Web 基础</a>
+<a class="nav-link" href="../../basics/crypto/">密码学基础</a>
+<a class="nav-link" href="../../basics/security/">安全基础概念</a>
+<a class="nav-link" href="../../basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../../directions/">方向总览</a>
+<details class="nav-sub"><summary>科研专题</summary>
+<a class="nav-link sub" href="../../research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="../../research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="../../research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="../../research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="../../research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub"><summary>就业方向</summary>
+<a class="nav-link sub" href="../../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="../../career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="../../career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="../../career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="../../career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="../../practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="../../practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="../../practice/contests/">赛事日历</a>
+<a class="nav-link" href="../../practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../../resources/">资源目录</a>
+<a class="nav-link" href="../../tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="../../reference/glossary/">术语表</a>
+<a class="nav-link" href="../../reference/faq/">常见问题</a>
+<a class="nav-link" href="../../reference/rules/">规则速查</a>
+<a class="nav-link" href="../../contribute/">贡献指南</a>
+<a class="nav-link" href="../../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../../">首页</a></li><li><a href="../../basics/">基础知识</a></li></ol></nav></ol></nav>
+<article class="content">
+<h1 id="编程语言">编程语言</h1>
+<p>不同方向依赖的语言不同，起步阶段只需要 C、Python 和 Shell。本页说明每门语言的用途、学到什么程度、用什么材料入门。</p>
+<h2 id="一览">一览</h2>
+<table>
+<thead>
+<tr>
+<th>语言</th>
+<th>主要用途</th>
+<th>学到什么程度</th>
+<th>入门材料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C</td>
+<td>理解内存、指针与程序运行机制</td>
+<td>能写结构体和指针，会用 GDB 调试</td>
+<td><a class="ext" href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener noreferrer">CS50x</a>、<a class="ext" href="https://csapp.cs.cmu.edu/" target="_blank" rel="noopener noreferrer">CSAPP 官网</a></td>
+</tr>
+<tr>
+<td>Python</td>
+<td>写脚本、处理数据、调用工具、机器学习</td>
+<td>熟悉标准库和虚拟环境，能读别人的项目</td>
+<td><a class="ext" href="https://docs.python.org/zh-cn/3/tutorial/" target="_blank" rel="noopener noreferrer">Python 官方教程（中文）</a>、<a class="ext" href="https://www.liaoxuefeng.com/wiki/1016959663602400" target="_blank" rel="noopener noreferrer">廖雪峰 Python 教程</a></td>
+</tr>
+<tr>
+<td>Shell（Bash）</td>
+<td>自动化操作、服务器管理、批量任务</td>
+<td>能写带变量、条件和循环的脚本</td>
+<td><a class="ext" href="https://missing.csail.mit.edu/" target="_blank" rel="noopener noreferrer">MIT Missing Semester</a>、<a class="ext" href="https://github.com/jlevy/the-art-of-command-line" target="_blank" rel="noopener noreferrer">The Art of Command Line</a></td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td>Web 前端、Node.js 工具</td>
+<td>能读懂网页脚本，知道浏览器如何执行它</td>
+<td><a class="ext" href="https://developer.mozilla.org/zh-CN/" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>操作数据库，理解注入的原理</td>
+<td>会写查询、连接与联合查询</td>
+<td><a class="ext" href="https://sqlbolt.com/" target="_blank" rel="noopener noreferrer">SQLBolt</a></td>
+</tr>
+<tr>
+<td>汇编（x86-64）</td>
+<td>逆向分析与漏洞利用</td>
+<td>认识寄存器和常用指令，能读简单的函数</td>
+<td><a class="ext" href="https://ost2.fyi/" target="_blank" rel="noopener noreferrer">OpenSecurityTraining2</a>、<a class="ext" href="https://pwn.college/" target="_blank" rel="noopener noreferrer">pwn.college</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="学习顺序">学习顺序</h2>
+<p>入门期以 C 和 Python 为主。CS50 前半段用 C 讲内存和数据结构，后半段转入 Python。Shell 跟着 Missing Semester 学。JavaScript 和 SQL 在选了 Web 相关的方向之后再学。汇编放在专项期，和二进制方向的内容一起学。</p>
+<h2 id="c">C</h2>
+<p>C 是多数安全问题的发生地。缓冲区溢出、越界访问、格式化字符串漏洞都源于它直接操作内存的方式。学习的重点：</p>
+<ul>
+<li>指针与数组的关系，指针运算，<code>malloc</code> 与 <code>free</code>。</li>
+<li>结构体的内存布局与对齐。</li>
+<li>字符串以空字符结尾的约定，以及 <code>strcpy</code> 这类不检查边界的函数为什么危险。</li>
+<li>编译和链接的过程，<code>gcc</code> 的常用选项。</li>
+</ul>
+<h2 id="python">Python</h2>
+<p>Python 是写工具和处理数据的主力语言。学习的重点：</p>
+<ul>
+<li>基本语法、函数、模块、异常处理。</li>
+<li>常用标准库：<code>os</code>、<code>sys</code>、<code>re</code>、<code>json</code>、<code>pathlib</code>、<code>argparse</code>、<code>subprocess</code>。</li>
+<li>第三方库的安装与虚拟环境，见<a href="../../start/environment/">环境配置</a>。</li>
+<li>用 <code>requests</code> 发送 HTTP 请求，这是写安全脚本时最常见的操作。</li>
+</ul>
+<h2 id="shell">Shell</h2>
+<p>Shell 脚本把命令行操作保存下来重复执行。一个最小的脚本：</p>
+<pre><code class="language-bash">#!/bin/bash
+# 统计当前目录下各类扩展名的文件数量
+for file in *; do
+    echo &quot;${file##*.}&quot;
+done | sort | uniq -c | sort -rn
+</code></pre>
+<p>要点有三个：第一行声明解释器，用 <code>chmod +x</code> 加上执行权限，变量用 <code>$</code> 取值。</p>
+<h2 id="javascript">JavaScript</h2>
+<p>做 Web 方向需要读懂 JavaScript：前端代码在浏览器里如何运行，哪些输入会被当成代码执行（XSS 的来源），以及 Node.js 环境下的后端代码。</p>
+<h2 id="sql">SQL</h2>
+<p>SQL 注入长期排在 Web 漏洞的前列。理解它的前提是会写 SQL：<code>SELECT</code>、<code>WHERE</code>、<code>JOIN</code>、<code>UNION</code>，以及参数化查询为什么能防注入。</p>
+<h2 id="汇编">汇编</h2>
+<p>逆向和漏洞利用需要读汇编。先学 x86-64 的寄存器、栈、常用指令和函数调用约定，再学 ARM 等其他架构。<a class="ext" href="https://godbolt.org/" target="_blank" rel="noopener noreferrer">Compiler Explorer</a> 可以对照查看同一段 C 代码在不同编译选项下的汇编输出。</p>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/content/basics/programming.md" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../../basics/cs/"><span>上一页</span><strong>计算机基础</strong></a>
+<a class="pager-link next" href="../../basics/linux/"><span>下一页</span><strong>Linux 与命令行</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#一览">一览</a></li><li class="lvl2"><a href="#学习顺序">学习顺序</a></li><li class="lvl2"><a href="#c">C</a></li><li class="lvl2"><a href="#python">Python</a></li><li class="lvl2"><a href="#shell">Shell</a></li><li class="lvl2"><a href="#javascript">JavaScript</a></li><li class="lvl2"><a href="#sql">SQL</a></li><li class="lvl2"><a href="#汇编">汇编</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品与项目 · 原点知识库</title>
+<meta name="description" content="作品是能被别人打开、验证的东西：一个仓库、一份报告、一组检测规则。答辩和求职都靠它。本页说明作品有哪些类型、各方向要拿出什么、怎样算合格。">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-path="/practice/portfolio/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../../"><img src="../../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../../start/">新手指南</a>
+<a class="nav-link" href="../../start/environment/">环境配置</a>
+<a class="nav-link" href="../../start/skills/">基本功</a>
+<a class="nav-link" href="../../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../../basics/">知识地图</a>
+<a class="nav-link" href="../../basics/cs/">计算机基础</a>
+<a class="nav-link" href="../../basics/programming/">编程语言</a>
+<a class="nav-link" href="../../basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="../../basics/web/">Web 基础</a>
+<a class="nav-link" href="../../basics/crypto/">密码学基础</a>
+<a class="nav-link" href="../../basics/security/">安全基础概念</a>
+<a class="nav-link" href="../../basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../../directions/">方向总览</a>
+<details class="nav-sub"><summary>科研专题</summary>
+<a class="nav-link sub" href="../../research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="../../research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="../../research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="../../research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="../../research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub"><summary>就业方向</summary>
+<a class="nav-link sub" href="../../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="../../career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="../../career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="../../career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="../../career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="../../practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="../../practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="../../practice/contests/">赛事日历</a>
+<a class="nav-link active" href="../../practice/portfolio/" aria-current="page">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../../resources/">资源目录</a>
+<a class="nav-link" href="../../tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="../../reference/glossary/">术语表</a>
+<a class="nav-link" href="../../reference/faq/">常见问题</a>
+<a class="nav-link" href="../../reference/rules/">规则速查</a>
+<a class="nav-link" href="../../contribute/">贡献指南</a>
+<a class="nav-link" href="../../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../../">首页</a></li><li><a href="../../practice/labs/">实践</a></li></ol></nav></ol></nav>
+<article class="content">
+<h1 id="作品与项目">作品与项目</h1>
+<p>作品是能被别人打开、验证的东西：一个仓库、一份报告、一组检测规则。答辩和求职都靠它。本页说明作品有哪些类型、各方向要拿出什么、怎样算合格。</p>
+<h2 id="作品的类型">作品的类型</h2>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>例子</th>
+<th>能说明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>脚本与工具</td>
+<td>目录扫描器、日志分析脚本、报告生成器</td>
+<td>编程能力，对问题的理解</td>
+</tr>
+<tr>
+<td>测试与审计报告</td>
+<td>渗透测试报告、代码审计报告</td>
+<td>方法是否规范，写作与沟通</td>
+</tr>
+<tr>
+<td>检测规则与事件报告</td>
+<td>Sigma 规则、应急响应报告</td>
+<td>分析与复盘能力</td>
+</tr>
+<tr>
+<td>Writeup 与技术文章</td>
+<td>题解、靶机复盘、漏洞分析</td>
+<td>表达与总结能力</td>
+</tr>
+<tr>
+<td>复现报告</td>
+<td>论文方法的复现与对比</td>
+<td>科研的基本功</td>
+</tr>
+<tr>
+<td>开源贡献</td>
+<td>被合并的 Pull Request，尤其是安全修复</td>
+<td>协作与工程能力</td>
+</tr>
+<tr>
+<td>测量研究</td>
+<td>对一类软件的漏洞统计</td>
+<td>科研的选题能力</td>
+</tr>
+</tbody>
+</table>
+<h2 id="各方向要拿出什么">各方向要拿出什么</h2>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th>最小可投递作品</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 攻防 / 渗透测试</td>
+<td>1 份完整测试报告加 1 个自写工具</td>
+</tr>
+<tr>
+<td>B 安全研究 / 二进制</td>
+<td>1 份独立 CVE 分析加 pwn.college 进度</td>
+</tr>
+<tr>
+<td>C 安全运营 / 应急响应</td>
+<td>1 套检测规则加 1 份事件报告</td>
+</tr>
+<tr>
+<td>D 应用安全 / 安全开发</td>
+<td>1 条 CI 流水线加 1 个已合并的安全修复 PR</td>
+</tr>
+<tr>
+<td>E 数据安全 / 合规</td>
+<td>1 份自查报告加 1 套制度文本</td>
+</tr>
+<tr>
+<td>F 电子数据取证 / DFIR</td>
+<td>1 份完整取证报告，含证据链记录</td>
+</tr>
+</tbody>
+</table>
+<p>科研专题的产出是复现报告和可运行的演示，各专题的最低目标见对应的专题页。</p>
+<h2 id="一个合格的仓库">一个合格的仓库</h2>
+<ul>
+<li>README：是什么、给谁用、怎么安装、怎么运行、已知问题。模板见<a href="../../start/skills/">基本功</a>。</li>
+<li>许可证：在仓库里放一份 <code>LICENSE</code>，说明别人可以怎样使用。</li>
+<li>提交历史：有多次有意义的提交，能看出项目是怎么逐步完成的。</li>
+<li>示例：截图或一段示例输出，让人不用运行也能理解。</li>
+<li>失败记录：写明试过哪些行不通的做法。答辩时这部分最有价值。</li>
+</ul>
+<h2 id="报告的结构">报告的结构</h2>
+<p>渗透测试报告：</p>
+<ol>
+<li>授权与范围</li>
+<li>摘要：发现了几个问题，各是什么等级</li>
+<li>测试方法与时间</li>
+<li>发现：每个问题写复现步骤、影响、修复建议</li>
+<li>复测结果</li>
+<li>附录</li>
+</ol>
+<p>复现报告：</p>
+<ol>
+<li>论文信息与要复现的结论</li>
+<li>环境与数据集，写清版本号</li>
+<li>复现步骤</li>
+<li>结果与论文的对比，差异的原因</li>
+<li>失败的尝试</li>
+<li>结论</li>
+</ol>
+<p>技术文章：问题是什么、背景、分析过程、验证、结论、参考。写之前先想清楚一句话结论，放在开头。</p>
+<h2 id="从练习到作品">从练习到作品</h2>
+<ul>
+<li>把一道有代表性的题写成 writeup。</li>
+<li>把重复做的操作写成脚本。</li>
+<li>把脚本整理成带 README 的仓库。</li>
+<li>给用过的开源工具修一个文档错误或小 bug，提交 Pull Request。</li>
+</ul>
+<h2 id="发布时的注意">发布时的注意</h2>
+<ul>
+<li>脱敏：删去真实姓名、学号、IP 地址、访问令牌和个人信息。</li>
+<li>不公开未修复漏洞的细节，见<a href="../../basics/law/">法律法规与安全边界</a>。</li>
+<li>引用别人的内容注明出处，图片和代码遵守原许可。</li>
+<li>靶场的报告注明「靶场环境」，不要与真实项目的报告混淆。</li>
+</ul>
+<h2 id="放在哪里">放在哪里</h2>
+<ul>
+<li>代码放在 GitHub。个人主页的置顶仓库挑三四个最能代表自己的项目。</li>
+<li>文章可以发在用 GitHub Pages 搭的个人博客，或者技术社区的专栏。用静态站点生成器（例如 Astro、Hexo、Hugo）搭一个博客，本身也是一个作品。</li>
+</ul>
+<h2 id="资料">资料</h2>
+<ul>
+<li><a class="ext" href="https://www.bestpractices.dev/" target="_blank" rel="noopener noreferrer">OpenSSF Best Practices</a>：开源项目的实践清单，可以对照检查自己的仓库。</li>
+<li>给开源项目提修改的流程见<a href="../../start/skills/">基本功</a>。</li>
+</ul>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/content/practice/portfolio.md" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../../practice/contests/"><span>上一页</span><strong>赛事日历</strong></a>
+<a class="pager-link next" href="../../resources/"><span>下一页</span><strong>资源目录</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#作品的类型">作品的类型</a></li><li class="lvl2"><a href="#各方向要拿出什么">各方向要拿出什么</a></li><li class="lvl2"><a href="#一个合格的仓库">一个合格的仓库</a></li><li class="lvl2"><a href="#报告的结构">报告的结构</a></li><li class="lvl2"><a href="#从练习到作品">从练习到作品</a></li><li class="lvl2"><a href="#发布时的注意">发布时的注意</a></li><li class="lvl2"><a href="#放在哪里">放在哪里</a></li><li class="lvl2"><a href="#资料">资料</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

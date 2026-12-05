@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D 应用安全 / 安全开发 · 原点知识库</title>
+<meta name="description" content="能发现漏洞，也能写出修复代码，还能把它接进 CI。">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-path="/career/d-appsec/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../../"><img src="../../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../../start/">新手指南</a>
+<a class="nav-link" href="../../start/environment/">环境配置</a>
+<a class="nav-link" href="../../start/skills/">基本功</a>
+<a class="nav-link" href="../../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../../basics/">知识地图</a>
+<a class="nav-link" href="../../basics/cs/">计算机基础</a>
+<a class="nav-link" href="../../basics/programming/">编程语言</a>
+<a class="nav-link" href="../../basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="../../basics/web/">Web 基础</a>
+<a class="nav-link" href="../../basics/crypto/">密码学基础</a>
+<a class="nav-link" href="../../basics/security/">安全基础概念</a>
+<a class="nav-link" href="../../basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../../directions/">方向总览</a>
+<details class="nav-sub"><summary>科研专题</summary>
+<a class="nav-link sub" href="../../research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="../../research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="../../research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="../../research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="../../research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub" open><summary>就业方向</summary>
+<a class="nav-link sub" href="../../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="../../career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub active" href="../../career/d-appsec/" aria-current="page">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="../../career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="../../career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="../../practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="../../practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="../../practice/contests/">赛事日历</a>
+<a class="nav-link" href="../../practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../../resources/">资源目录</a>
+<a class="nav-link" href="../../tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="../../reference/glossary/">术语表</a>
+<a class="nav-link" href="../../reference/faq/">常见问题</a>
+<a class="nav-link" href="../../reference/rules/">规则速查</a>
+<a class="nav-link" href="../../contribute/">贡献指南</a>
+<a class="nav-link" href="../../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../../">首页</a></li><li><a href="../../directions/">方向</a></li><li>就业方向</li></ol></nav></ol></nav>
+<article class="content">
+<h1>D 应用安全 / 安全开发</h1>
+<p class="lead">能发现漏洞，也能写出修复代码，还能把它接进 CI。</p>
+<div class="table-wrap"><table class="info">
+<thead><tr><th>英文名</th><th>本科可入门</th><th>最小可投递作品</th></tr></thead><tbody>
+<tr><td>Application Security / DevSecOps</td><td>★★★★☆ 较易入门</td><td>1 条 CI 流水线加 1 个已合并的安全修复 PR</td></tr>
+</tbody></table></div>
+<h2 id="daily">日常工作</h2><ul>
+<li>代码审计与白盒扫描运营</li>
+<li>CI/CD 安全集成</li>
+<li>威胁建模与安全评审</li>
+<li>面向研发做安全赋能</li>
+</ul>
+<h2 id="jd">真实岗位要求</h2><ul class="dl">
+<li><strong>宁德时代 · 开发安全工程师</strong><p>统筹 SDLC 全流程体系设计，推动 DevSecOps 嵌入需求/设计/编码/测试/上线；主导工具链选型部署运营（SCA、SAST、DAST、RASP）；推动安全检查自动化融入 CI/CD；威胁建模、安全架构评审、代码审计。</p></li>
+<li><strong>沐瞳 · 高级应用安全工程师</strong><p>SDL 体系建设；熟练使用至少一种白盒扫描工具如 CodeQL、Fortify、Semgrep；熟悉至少一门开发语言。</p></li>
+<li><strong>中控 · 信息安全工程师</strong><p>SDL / DevSecOps 流程建设；SAST/DAST/SCA/IAST 工具运营（策略配置、结果审核、规则优化、告警处置）。</p></li>
+</ul>
+<h2 id="observation">岗位共同点</h2><p>需求增长最快、最不卷、最适合「就业路径」的方向，且不要求会打 CTF。二线的情况是：一个人做应用安全 + 部分运维安全。</p>
+<h2 id="stack">能力清单</h2><div class="table-wrap"><table>
+<thead><tr><th>优先级</th><th>技能</th><th>说明</th></tr></thead><tbody>
+<tr><td>P0</td><td>一门后端语言（Java / Go / Python）+ 一个 Web 框架</td><td>—</td></tr>
+<tr><td>P0</td><td>Web 漏洞原理 + 能写出修复代码</td><td>不是「能发现问题」，是「能解决问题」</td></tr>
+<tr><td>P0</td><td>Git / CI（GitHub Actions）+ Docker</td><td>—</td></tr>
+<tr><td>P0</td><td>至少一种 SAST 工具实操（Semgrep 或 CodeQL，前者上手快）</td><td>—</td></tr>
+<tr><td>P1</td><td>威胁建模（STRIDE）+ 安全设计评审</td><td>—</td></tr>
+<tr><td>P1</td><td>SCA（依赖扫描）、SBOM 生成</td><td>—</td></tr>
+<tr><td>P1</td><td>密钥管理、认证授权设计（OAuth2/OIDC 基础）</td><td>—</td></tr>
+<tr><td>P2</td><td>DAST / IAST / RASP</td><td>—</td></tr>
+<tr><td>P2</td><td>K8s 安全基线、镜像扫描、供应链签名（cosign/SLSA）</td><td>—</td></tr>
+</tbody></table></div>
+<h2 id="reading">建议阅读</h2><div class="table-wrap"><table>
+<thead><tr><th>资料</th><th>说明</th><th>优先级</th><th>费用</th><th>读哪些</th></tr></thead><tbody>
+<tr><td>OWASP Top 10</td><td>应用安全的共识清单</td><td>必做</td><td>免费</td><td>全部 10 条</td></tr>
+<tr><td>OWASP ASVS</td><td>应用安全验证标准</td><td>推荐</td><td>免费</td><td>挑 20 个条目对照一个真实项目看</td></tr>
+<tr><td>Building Secure and Reliable Systems</td><td>Google</td><td>必读</td><td>免费全本</td><td>第 5 章（Design for Least Privilege）、第 6 章（Design for Understandability）、第 14 章（Deploying Code）</td></tr>
+<tr><td>Security Engineering 第 12–13 章</td><td>Software Development / API Security</td><td>必读</td><td>免费</td><td>第 27 章（Secure Systems Development）</td></tr>
+<tr><td>Semgrep 官方文档 + 规则库</td><td>上手最快的 SAST</td><td>必做</td><td>免费</td><td>写完你自己的 3 条规则</td></tr>
+<tr><td>CodeQL 官方教程</td><td>GitHub 的白盒引擎</td><td>推荐</td><td>免费</td><td>把 CodeQL 跑通一遍</td></tr>
+<tr><td>OpenSSF 安全开发课程</td><td>SDL / SBOM / 供应链</td><td>推荐</td><td>免费</td><td>挑 SDL 与 SBOM 部分</td></tr>
+<tr><td>OWASP Juice Shop 源码</td><td>一个有大量漏洞的完整应用</td><td>推荐</td><td>免费</td><td>读它的代码，找 10 个漏洞再修掉</td></tr>
+<tr><td>DVWA</td><td>经典靶场，六档难度</td><td>必做</td><td>免费</td><td>六档都打一遍</td></tr>
+<tr><td>Semgrep 官方规则库</td><td>真实生产规则</td><td>必做</td><td>免费</td><td>读 100 条，理解规则写法</td></tr>
+<tr><td>GitHub Security Lab 的 CodeQL 查询</td><td>真实 CVE 对应的查询</td><td>推荐</td><td>免费</td><td>跟着官方案例学 CodeQL</td></tr>
+<tr><td>sigstore/cosign 文档</td><td>制品签名</td><td>选看</td><td>免费</td><td>做一次真实的镜像签名与验签</td></tr>
+<tr><td>OpenSSF Scorecard</td><td>项目安全实践评分</td><td>推荐</td><td>免费</td><td>跑一遍你们自己的仓库</td></tr>
+</tbody></table></div>
+<h2 id="books">书籍</h2><div class="table-wrap"><table>
+<thead><tr><th>书名</th><th>费用</th><th>读哪些</th></tr></thead><tbody>
+<tr><td>Building Secure and Reliable Systems（Google）</td><td>免费</td><td>第 5 章（Design for Least Privilege）、第 6 章（Design for Understandability）、第 14 章（Deploying Code）</td></tr>
+<tr><td>Security Engineering（Anderson, 3rd）</td><td>免费</td><td>第 27 章（Secure Systems Development）</td></tr>
+<tr><td>The Web Application Hacker's Handbook</td><td>需购买</td><td>第 1–11 章（作为查漏）</td></tr>
+</tbody></table></div>
+<h2 id="courses">课程与练习</h2><ul>
+<li>CodeQL 官方教程（免费）</li>
+<li>Semgrep 官方文档（上手最快）</li>
+<li>OpenSSF 安全开发课程（免费，覆盖 SDL/SBOM）</li>
+</ul>
+<h2 id="stages">阶段路线</h2><div class="table-wrap"><table>
+<thead><tr><th>阶段</th><th>主题</th><th>时长</th><th>目标</th><th>产出</th></tr></thead><tbody>
+<tr><td>阶段 1</td><td>能写能修</td><td>8 周</td><td>能独立写出有安全考量的 Web 服务</td><td>一个带认证授权 + 输入校验 + 依赖锁定的最小服务</td></tr>
+<tr><td>阶段 2</td><td>工具链</td><td>10 周</td><td>在自己的项目上接一条完整 CI 安全流水线：Semgrep → 依赖扫描 → gitleaks → SBOM</td><td>CI 配置 + 「为什么这样配」的说明</td></tr>
+<tr><td>阶段 3</td><td>安全评审</td><td>8 周</td><td>对开源项目做完整安全评审，提 PR 修复</td><td>评审报告 + 已合并的安全修复 PR</td></tr>
+</tbody></table></div>
+<h2 id="explore">自己探索</h2><ul>
+<li>给你自己的项目接一条 CI：Semgrep + 依赖扫描 + gitleaks + SBOM</li>
+<li>对你们协会的网站做一次完整安全评审，提 PR 修复至少 3 个问题</li>
+<li>写 3 条自定义 Semgrep 规则，针对你见过的真实漏洞模式</li>
+<li>把一个有漏洞的开源小项目 fork 下来，修好它并提 PR</li>
+</ul>
+<h2 id="portfolio">最小可投递作品</h2><ul>
+<li>1 条 CI 安全流水线（可复现，附「为什么这样配」）</li>
+<li>1 个已合并的安全修复 PR —— 这是这个方向最强的简历素材，同时证明「能发现」和「能解决」</li>
+<li>在初创面试里，这一个 PR 比任何证书都有说服力</li>
+</ul>
+<h2 id="pitfalls">常见坑</h2><ul>
+<li>别只做扫描器操作员。JD 里「规则优化」和「误报治理」才是核心。</li>
+<li>别忽略「面向研发做安全赋能」——写作和沟通在这里价值最高。</li>
+<li>初创可能没有 CI/CD，你得先帮他们建（是机会也是坑：工作量会很大）。</li>
+</ul>
+<h2 id="ai">AI 怎么用在应用安全里</h2><div class="table-wrap"><table>
+<thead><tr><th>场景</th><th>说明</th></tr></thead><tbody>
+<tr><td>AI 辅助代码审计</td><td>把可疑函数连同调用链交给模型，让它指出风险点，人再验证</td></tr>
+<tr><td>在 CI 里加一层 LLM 检查</td><td>对 diff 做安全审阅，只提示不阻断</td></tr>
+<tr><td>自动生成修复建议</td><td>模型给出补丁草稿，人审后再提 PR</td></tr>
+<tr><td>威胁建模加速</td><td>把架构描述交给模型，让它按 STRIDE 列出候选威胁</td></tr>
+<tr><td>注意</td><td>模型的修复建议常「看起来对」，必须跑测试验证行为未变</td></tr>
+</tbody></table></div>
+<p class="muted">本页内容由主站的方向资料生成，原页面见<a href="https://fafu-origin-program.github.io/Origin-Program/career/d-appsec/" target="_blank" rel="noopener noreferrer">就业方向 D</a>。</p><h2 id="related">相关资源</h2><ul class="related"><li><a class="ext" href="https://cwe.mitre.org/" target="_blank" rel="noopener noreferrer">CWE</a><span>软件与硬件弱点的分类</span></li><li><a class="ext" href="https://nvd.nist.gov/" target="_blank" rel="noopener noreferrer">NVD</a><span>美国的漏洞数据库，可查 CVE 与 CVSS 评分</span></li><li><a class="ext" href="https://osv.dev/" target="_blank" rel="noopener noreferrer">OSV</a><span>开源生态的漏洞数据库</span></li><li><a class="ext" href="https://asvs.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP ASVS</a><span>应用安全验证标准，用来定义验收项</span></li><li><a class="ext" href="https://owasp.org/projects/proactive-controls" target="_blank" rel="noopener noreferrer">OWASP Proactive Controls</a><span>面向开发者的安全设计要点</span></li><li><a class="ext" href="https://owasp.org/projects/threat-dragon" target="_blank" rel="noopener noreferrer">OWASP Threat Dragon</a><span>OWASP 的开源威胁建模工具</span></li><li><a class="ext" href="https://codeql.github.com/docs/" target="_blank" rel="noopener noreferrer">CodeQL 文档</a><span>GitHub 的代码查询与静态分析</span></li><li><a class="ext" href="https://docs.github.com/zh/code-security" target="_blank" rel="noopener noreferrer">GitHub 代码安全文档</a><span>代码扫描、密钥扫描、依赖审查等功能说明</span></li></ul><p class="muted">以上摘自资源目录，完整分类见：<a href="../../resources/#cat=%E5%BA%94%E7%94%A8%E5%AE%89%E5%85%A8%E4%B8%8E%E5%BC%80%E5%8F%91">应用安全与开发</a>、<a href="../../resources/#cat=%E4%BA%91%E4%B8%8E%E5%AE%B9%E5%99%A8%E5%AE%89%E5%85%A8">云与容器安全</a>。</p>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/data/career.json" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../../career/c-soc/"><span>上一页</span><strong>C 安全运营 / 应急响应</strong></a>
+<a class="pager-link next" href="../../career/e-grc/"><span>下一页</span><strong>E 数据安全 / 合规</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#daily">日常工作</a></li><li class="lvl2"><a href="#jd">真实岗位要求</a></li><li class="lvl2"><a href="#observation">岗位共同点</a></li><li class="lvl2"><a href="#stack">能力清单</a></li><li class="lvl2"><a href="#reading">建议阅读</a></li><li class="lvl2"><a href="#books">书籍</a></li><li class="lvl2"><a href="#courses">课程与练习</a></li><li class="lvl2"><a href="#stages">阶段路线</a></li><li class="lvl2"><a href="#explore">自己探索</a></li><li class="lvl2"><a href="#portfolio">最小可投递作品</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#ai">AI 怎么用在应用安全里</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

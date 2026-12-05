@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>密码学基础 · 原点知识库</title>
+<meta name="description" content="本页说明编码、哈希与加密的区别，常见算法的用途，以及初学时容易混淆的地方。深入的材料见资源目录的「密码学」分类。">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-path="/basics/crypto/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../../"><img src="../../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../../start/">新手指南</a>
+<a class="nav-link" href="../../start/environment/">环境配置</a>
+<a class="nav-link" href="../../start/skills/">基本功</a>
+<a class="nav-link" href="../../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../../basics/">知识地图</a>
+<a class="nav-link" href="../../basics/cs/">计算机基础</a>
+<a class="nav-link" href="../../basics/programming/">编程语言</a>
+<a class="nav-link" href="../../basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="../../basics/web/">Web 基础</a>
+<a class="nav-link active" href="../../basics/crypto/" aria-current="page">密码学基础</a>
+<a class="nav-link" href="../../basics/security/">安全基础概念</a>
+<a class="nav-link" href="../../basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../../directions/">方向总览</a>
+<details class="nav-sub"><summary>科研专题</summary>
+<a class="nav-link sub" href="../../research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="../../research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="../../research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="../../research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="../../research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub"><summary>就业方向</summary>
+<a class="nav-link sub" href="../../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="../../career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="../../career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="../../career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="../../career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="../../practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="../../practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="../../practice/contests/">赛事日历</a>
+<a class="nav-link" href="../../practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../../resources/">资源目录</a>
+<a class="nav-link" href="../../tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="../../reference/glossary/">术语表</a>
+<a class="nav-link" href="../../reference/faq/">常见问题</a>
+<a class="nav-link" href="../../reference/rules/">规则速查</a>
+<a class="nav-link" href="../../contribute/">贡献指南</a>
+<a class="nav-link" href="../../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../../">首页</a></li><li><a href="../../basics/">基础知识</a></li></ol></nav></ol></nav>
+<article class="content">
+<h1 id="密码学基础">密码学基础</h1>
+<p>本页说明编码、哈希与加密的区别，常见算法的用途，以及初学时容易混淆的地方。深入的材料见<a href="../../resources/#cat=%E5%AF%86%E7%A0%81%E5%AD%A6">资源目录</a>的「密码学」分类。</p>
+<h2 id="编码哈希与加密">编码、哈希与加密</h2>
+<p>三者常被混为一谈，目的完全不同：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>目的</th>
+<th>需要密钥</th>
+<th>能否还原</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编码</td>
+<td>让数据适应某种格式或传输方式</td>
+<td>否</td>
+<td>能</td>
+<td>Base64、十六进制、URL 编码</td>
+</tr>
+<tr>
+<td>哈希</td>
+<td>生成固定长度的摘要，用于校验</td>
+<td>否</td>
+<td>不能</td>
+<td>SHA-256、MD5</td>
+</tr>
+<tr>
+<td>加密</td>
+<td>保密内容，只有持有密钥的人能读出</td>
+<td>是</td>
+<td>能，用密钥解密</td>
+<td>AES、RSA</td>
+</tr>
+</tbody>
+</table>
+<p>Base64 不是加密。任何人都能解码，它只是二进制数据的一种文本表示方式。</p>
+<h2 id="对称加密">对称加密</h2>
+<p>加密和解密使用同一个密钥，速度快，用于加密大量数据。常见的算法是 AES。</p>
+<p>要点：</p>
+<ul>
+<li>密钥要随机生成，长度足够。AES 常用的密钥长度是 128 位或 256 位。</li>
+<li>分组密码需要选择工作模式。GCM 模式在加密的同时提供完整性校验，是常用的选择。</li>
+<li>怎样把密钥安全地交给对方，是对称加密的主要难题，要靠非对称加密或密钥交换来解决。</li>
+</ul>
+<h2 id="非对称加密">非对称加密</h2>
+<p>使用一对密钥：公钥可以公开，私钥自己保存。用公钥加密的内容只有私钥能解密。常见的算法有 RSA 和椭圆曲线密码（ECC）。</p>
+<p>它有两个用途。一是密钥交换，双方通过非对称算法协商出对称密钥，之后的通信用对称加密。二是数字签名，用私钥对摘要签名，任何人可以用公钥验证内容确实来自持有私钥的人，且未被篡改。</p>
+<h2 id="哈希">哈希</h2>
+<p>哈希函数把任意长度的输入映射为固定长度的输出。它的特点是不可逆，输入稍有变化输出就完全不同，并且难以找到两个输出相同的输入。</p>
+<p>用途：</p>
+<ul>
+<li>校验文件的完整性，例如比对下载文件的 SHA-256 值。</li>
+<li>存储口令。实际的做法是加盐，并使用专门为此设计的慢哈希函数，例如 bcrypt、scrypt 或 Argon2。</li>
+<li>数字签名先对内容做哈希，再对摘要签名。</li>
+</ul>
+<p>MD5 和 SHA-1 已被发现存在碰撞，不应再用于安全目的。校验文件是否损坏仍然可以用。</p>
+<h2 id="消息认证码与数字签名">消息认证码与数字签名</h2>
+<ul>
+<li>消息认证码（MAC，常用 HMAC）：双方共享一个密钥，用来确认消息来自持有密钥的人，且未被篡改。</li>
+<li>数字签名：作用与消息认证码类似，但使用非对称密钥。任何人都能验证，签名人也无法否认。</li>
+</ul>
+<h2 id="证书与-tls">证书与 TLS</h2>
+<p>数字证书把公钥和身份绑定在一起，由证书颁发机构（CA）签名。浏览器和操作系统内置了受信任的 CA 列表。HTTPS 依赖证书确认对方确实是它所声称的网站。一次 TLS 握手的逐字节过程可以看 <a class="ext" href="https://tls12.xargs.org/" target="_blank" rel="noopener noreferrer">The Illustrated TLS Connection</a>。</p>
+<h2 id="常见的错误用法">常见的错误用法</h2>
+<ul>
+<li>把密钥直接写在代码里并提交到仓库。</li>
+<li>自己设计加密算法，或者随意修改现有算法的参数。</li>
+<li>只加密，不做完整性校验。</li>
+<li>用普通哈希存储口令，不加盐。</li>
+</ul>
+<h2 id="ctf-中的密码学">CTF 中的密码学</h2>
+<p>CTF 的密码学题主要考察对算法细节的理解：古典密码、异或运算、RSA 的数学性质、分组模式的缺陷等。练习平台有 <a class="ext" href="https://cryptohack.org/" target="_blank" rel="noopener noreferrer">CryptoHack</a>、<a class="ext" href="https://cryptopals.com/" target="_blank" rel="noopener noreferrer">Cryptopals</a> 和 <a class="ext" href="https://overthewire.org/wargames/" target="_blank" rel="noopener noreferrer">OverTheWire</a> 的 Krypton 关卡。常用工具是 Python、<a class="ext" href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer">CyberChef</a> 和 <a class="ext" href="https://www.sagemath.org/" target="_blank" rel="noopener noreferrer">SageMath</a>。</p>
+<h2 id="资料">资料</h2>
+<ul>
+<li><a class="ext" href="https://www.crypto101.io/" target="_blank" rel="noopener noreferrer">Crypto 101</a>：面向开发者的入门材料，先看这个。</li>
+<li><a class="ext" href="https://joyofcryptography.com/" target="_blank" rel="noopener noreferrer">The Joy of Cryptography</a>：本科教材，内容系统。</li>
+<li><a class="ext" href="https://www.coursera.org/learn/crypto" target="_blank" rel="noopener noreferrer">密码学 I（Coursera）</a>：Dan Boneh 的课程，可以免费旁听。</li>
+<li><a class="ext" href="https://dnsimple.com/comics/how-https-works/" target="_blank" rel="noopener noreferrer">How HTTPS Works</a>：用漫画讲解 HTTPS 的原理。</li>
+</ul>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/content/basics/crypto.md" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../../basics/web/"><span>上一页</span><strong>Web 基础</strong></a>
+<a class="pager-link next" href="../../basics/security/"><span>下一页</span><strong>安全基础概念</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#编码哈希与加密">编码、哈希与加密</a></li><li class="lvl2"><a href="#对称加密">对称加密</a></li><li class="lvl2"><a href="#非对称加密">非对称加密</a></li><li class="lvl2"><a href="#哈希">哈希</a></li><li class="lvl2"><a href="#消息认证码与数字签名">消息认证码与数字签名</a></li><li class="lvl2"><a href="#证书与-tls">证书与 TLS</a></li><li class="lvl2"><a href="#常见的错误用法">常见的错误用法</a></li><li class="lvl2"><a href="#ctf-中的密码学">CTF 中的密码学</a></li><li class="lvl2"><a href="#资料">资料</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

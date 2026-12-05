@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>贡献指南 · 原点知识库</title>
+<meta name="description" content="知识库由成员共同维护。本页说明可以贡献什么、怎样提交、内容有什么要求。">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-path="/contribute/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../"><img src="../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../start/">新手指南</a>
+<a class="nav-link" href="../start/environment/">环境配置</a>
+<a class="nav-link" href="../start/skills/">基本功</a>
+<a class="nav-link" href="../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../basics/">知识地图</a>
+<a class="nav-link" href="../basics/cs/">计算机基础</a>
+<a class="nav-link" href="../basics/programming/">编程语言</a>
+<a class="nav-link" href="../basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="../basics/web/">Web 基础</a>
+<a class="nav-link" href="../basics/crypto/">密码学基础</a>
+<a class="nav-link" href="../basics/security/">安全基础概念</a>
+<a class="nav-link" href="../basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../directions/">方向总览</a>
+<details class="nav-sub"><summary>科研专题</summary>
+<a class="nav-link sub" href="../research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="../research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="../research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="../research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="../research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub"><summary>就业方向</summary>
+<a class="nav-link sub" href="../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="../career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="../career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="../career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="../career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="../practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="../practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="../practice/contests/">赛事日历</a>
+<a class="nav-link" href="../practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../resources/">资源目录</a>
+<a class="nav-link" href="../tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="../reference/glossary/">术语表</a>
+<a class="nav-link" href="../reference/faq/">常见问题</a>
+<a class="nav-link" href="../reference/rules/">规则速查</a>
+<a class="nav-link active" href="../contribute/" aria-current="page">贡献指南</a>
+<a class="nav-link" href="../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../">首页</a></li><li><a href="../reference/glossary/">参考</a></li></ol></nav></ol></nav>
+<article class="content">
+<h1 id="贡献指南">贡献指南</h1>
+<p>知识库由成员共同维护。本页说明可以贡献什么、怎样提交、内容有什么要求。</p>
+<h2 id="仓库结构">仓库结构</h2>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>内容</th>
+<th>修改方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>content/</code></td>
+<td>各页面的 Markdown 原文</td>
+<td>直接编辑</td>
+</tr>
+<tr>
+<td><code>data/resources.json</code></td>
+<td>资源目录的全部条目</td>
+<td>直接编辑，每条一行</td>
+</tr>
+<tr>
+<td><code>data/research.json</code>、<code>data/career.json</code></td>
+<td>科研专题与就业方向的资料，来自主站</td>
+<td>从主站同步，不在本仓库单独修改</td>
+</tr>
+<tr>
+<td><code>data/rules.json</code></td>
+<td>规则速查的内容，来自主站</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><code>assets/</code></td>
+<td>样式、脚本与图片</td>
+<td>需要前端知识</td>
+</tr>
+<tr>
+<td><code>build.py</code></td>
+<td>静态页面的生成脚本</td>
+<td>一般不用修改</td>
+</tr>
+</tbody>
+</table>
+<p>站点根目录下的 HTML 文件是生成的结果，不要直接修改，它们会在下次生成时被覆盖。</p>
+<h2 id="可以贡献什么">可以贡献什么</h2>
+<ul>
+<li>修正错误：失效的链接、过时的信息、错别字。</li>
+<li>补充资源：课程、工具、靶场、文章。</li>
+<li>成员文章：自己的 writeup、笔记、技术文章。</li>
+<li>完善页面：补充遗漏的知识点，改进说不清楚的地方。</li>
+</ul>
+<h2 id="资源收录的标准">资源收录的标准</h2>
+<ul>
+<li>真实可用：提交前自己打开确认，链接有效，内容与描述相符。</li>
+<li>一手来源：优先收录官方网站、官方文档和作者的原始发布页。</li>
+<li>信息完整：分类、类型、语言、费用四项都要填。费用按实际情况写免费、开源、部分收费或需购买。</li>
+<li>描述准确：用一到两句话说明内容，不夸大，不写宣传语。</li>
+<li>注明时效：已停止运营的网站、已经结束的赛事，在描述里写明。</li>
+</ul>
+<h2 id="成员文章">成员文章</h2>
+<p>成员文章收录在资源目录的「成员文章」分类，格式与其他条目相同：</p>
+<pre><code class="language-json">{&quot;category&quot;: &quot;成员文章&quot;, &quot;title&quot;: &quot;文章标题 · 作者&quot;, &quot;url&quot;: &quot;https://example.com/post&quot;, &quot;desc&quot;: &quot;一句话说明文章内容&quot;, &quot;type&quot;: &quot;知识&quot;, &quot;lang&quot;: &quot;中文&quot;, &quot;cost&quot;: &quot;免费&quot;}
+</code></pre>
+<p>文章放在自己能长期维护的地址上，例如个人博客或 GitHub 仓库。发布前脱敏，不包含未修复漏洞的细节。</p>
+<h2 id="内容的边界">内容的边界</h2>
+<ul>
+<li>不收录未公开漏洞的细节，不收录可以直接用于攻击真实目标的完整方案。</li>
+<li>涉及攻击技术的页面，写明只用于授权环境。</li>
+<li>转载他人的内容前确认许可，并在页面注明出处。只给出链接不需要获得许可。</li>
+<li>不提交他人的个人信息、账号口令和访问令牌。</li>
+</ul>
+<h2 id="提交流程">提交流程</h2>
+<ol>
+<li>在 GitHub 上 Fork 仓库，克隆到本地。</li>
+<li>新建分支，修改后提交。提交说明写清做了什么。</li>
+<li>本地生成并预览，确认页面正常：<code>python build.py --serve</code>。</li>
+<li>把生成的文件一起提交，发起 Pull Request。</li>
+<li>等待审核。合并到 <code>main</code> 之后，GitHub Pages 会自动发布。</li>
+</ol>
+<p>改动很小的时候，例如改一个错别字、换一条链接，可以直接在页面上点「在 GitHub 上修改本页」，在线编辑后提交。</p>
+<h2 id="markdown-页面的写法">Markdown 页面的写法</h2>
+<ul>
+<li>每个页面以一级标题开始，标题就是页面的名称。</li>
+<li>站内链接以 <code>/</code> 开头，例如 <code>[环境配置](/start/environment/)</code>。</li>
+<li>引用资源目录里的条目时写 <code>{{r:条目名称}}</code>，名称要与资源目录里的标题完全一致，生成时会变成链接。</li>
+<li>新增页面要在 <code>build.py</code> 的导航配置里登记，否则生成时会报错。</li>
+<li>文风：用平实的陈述句，写具体的事实。不用口号、感叹号和排比句，少用破折号。</li>
+</ul>
+<h2 id="本地预览">本地预览</h2>
+<p>需要 Python 3.9 以上版本，并安装依赖：</p>
+<pre><code class="language-bash">pip install markdown
+python build.py --serve
+</code></pre>
+<p>脚本会生成页面，并在浏览器打开 <code>http://localhost:8000</code>。也可以只查看已经生成的页面：在仓库目录运行 <code>python -m http.server 8000</code>。</p>
+<h2 id="报告问题">报告问题</h2>
+<p>不便提交修改时，可以在仓库的 Issues 里说明：哪个页面，什么问题，建议怎么改。</p>
+<h2 id="许可">许可</h2>
+<p>本站的文字内容采用 <a class="ext" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，署名「原点计划」。所链接的外部资源归原作者所有，收录不代表获得转载许可。品牌图形归原点计划所有。</p>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/content/contribute.md" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../reference/rules/"><span>上一页</span><strong>规则速查</strong></a>
+<a class="pager-link next" href="../changelog/"><span>下一页</span><strong>更新日志</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../contribute/">贡献指南</a><a href="../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#仓库结构">仓库结构</a></li><li class="lvl2"><a href="#可以贡献什么">可以贡献什么</a></li><li class="lvl2"><a href="#资源收录的标准">资源收录的标准</a></li><li class="lvl2"><a href="#成员文章">成员文章</a></li><li class="lvl2"><a href="#内容的边界">内容的边界</a></li><li class="lvl2"><a href="#提交流程">提交流程</a></li><li class="lvl2"><a href="#markdown-页面的写法">Markdown 页面的写法</a></li><li class="lvl2"><a href="#本地预览">本地预览</a></li><li class="lvl2"><a href="#报告问题">报告问题</a></li><li class="lvl2"><a href="#许可">许可</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

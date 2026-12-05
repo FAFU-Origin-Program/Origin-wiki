@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>靶场与练习平台 · 原点知识库</title>
+<meta name="description" content="靶场是专门用来练习的漏洞环境，在里面做任何测试都是合法的。本页给出使用的顺序建议，并在后面按分类列出资源目录里收录的全部靶场。">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-path="/practice/labs/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../../"><img src="../../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../../start/">新手指南</a>
+<a class="nav-link" href="../../start/environment/">环境配置</a>
+<a class="nav-link" href="../../start/skills/">基本功</a>
+<a class="nav-link" href="../../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../../basics/">知识地图</a>
+<a class="nav-link" href="../../basics/cs/">计算机基础</a>
+<a class="nav-link" href="../../basics/programming/">编程语言</a>
+<a class="nav-link" href="../../basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="../../basics/web/">Web 基础</a>
+<a class="nav-link" href="../../basics/crypto/">密码学基础</a>
+<a class="nav-link" href="../../basics/security/">安全基础概念</a>
+<a class="nav-link" href="../../basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../../directions/">方向总览</a>
+<details class="nav-sub"><summary>科研专题</summary>
+<a class="nav-link sub" href="../../research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="../../research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="../../research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="../../research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="../../research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub"><summary>就业方向</summary>
+<a class="nav-link sub" href="../../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="../../career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="../../career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="../../career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="../../career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link active" href="../../practice/labs/" aria-current="page">靶场与练习平台</a>
+<a class="nav-link" href="../../practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="../../practice/contests/">赛事日历</a>
+<a class="nav-link" href="../../practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../../resources/">资源目录</a>
+<a class="nav-link" href="../../tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="../../reference/glossary/">术语表</a>
+<a class="nav-link" href="../../reference/faq/">常见问题</a>
+<a class="nav-link" href="../../reference/rules/">规则速查</a>
+<a class="nav-link" href="../../contribute/">贡献指南</a>
+<a class="nav-link" href="../../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../../">首页</a></li><li><a href="../../practice/labs/">实践</a></li></ol></nav></ol></nav>
+<article class="content">
+<h1 id="靶场与练习平台">靶场与练习平台</h1>
+<p>靶场是专门用来练习的漏洞环境，在里面做任何测试都是合法的。本页给出使用的顺序建议，并在后面按分类列出资源目录里收录的全部靶场。</p>
+<h2 id="练习顺序">练习顺序</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>平台</th>
+<th>练什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 周</td>
+<td><a class="ext" href="https://overthewire.org/wargames/" target="_blank" rel="noopener noreferrer">OverTheWire</a> 的 Bandit</td>
+<td>用 SSH 登录，练习命令行</td>
+</tr>
+<tr>
+<td>入门期</td>
+<td><a class="ext" href="https://picoctf.org/" target="_blank" rel="noopener noreferrer">picoCTF</a> 的历年题，或 <a class="ext" href="https://adworld.xctf.org.cn/" target="_blank" rel="noopener noreferrer">攻防世界</a>、<a class="ext" href="https://buuoj.cn/" target="_blank" rel="noopener noreferrer">BUUCTF</a> 的新手区</td>
+<td>熟悉 CTF 的题型和提交方式</td>
+</tr>
+<tr>
+<td>入门期</td>
+<td><a class="ext" href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">PortSwigger Web Security Academy</a></td>
+<td>Web 漏洞的原理与利用，自动判题</td>
+</tr>
+<tr>
+<td>入门期或专项期</td>
+<td><a class="ext" href="https://pwn.college/" target="_blank" rel="noopener noreferrer">pwn.college</a>、<a class="ext" href="https://ropemporium.com/" target="_blank" rel="noopener noreferrer">ROP Emporium</a></td>
+<td>栈、内存与漏洞利用</td>
+</tr>
+<tr>
+<td>专项期</td>
+<td><a class="ext" href="https://www.hackthebox.com/" target="_blank" rel="noopener noreferrer">Hack The Box</a>、<a class="ext" href="https://tryhackme.com/" target="_blank" rel="noopener noreferrer">TryHackMe</a></td>
+<td>从信息收集到提权的完整流程</td>
+</tr>
+<tr>
+<td>专项期</td>
+<td><a class="ext" href="https://cyberdefenders.org/" target="_blank" rel="noopener noreferrer">CyberDefenders</a>、<a class="ext" href="https://blueteamlabs.online/" target="_blank" rel="noopener noreferrer">Blue Team Labs Online</a></td>
+<td>日志分析、流量分析与应急响应</td>
+</tr>
+<tr>
+<td>专项期</td>
+<td><a class="ext" href="https://github.com/madhuakula/kubernetes-goat" target="_blank" rel="noopener noreferrer">Kubernetes Goat</a>、<a class="ext" href="https://github.com/OWASP/wrongsecrets" target="_blank" rel="noopener noreferrer">WrongSecrets</a></td>
+<td>云与容器的配置错误</td>
+</tr>
+</tbody>
+</table>
+<h2 id="使用建议">使用建议</h2>
+<ul>
+<li>先读平台的规则。部分平台要求实名注册，并禁止对平台本身做测试。</li>
+<li>不要照抄网上的题解。先独立尝试足够长的时间，确实卡住再看提示，看完再独立做一遍。</li>
+<li>每做完一个有代表性的题目或靶机，写一篇 writeup，写法见<a href="../../practice/ctf/">CTF 入门</a>。</li>
+<li>涉及恶意样本的练习，例如流量分析、内存镜像，在隔离的虚拟机里做。</li>
+<li>自己搭建的靶机，网卡设为仅主机（Host-only）模式，不要暴露在校园网上。</li>
+</ul>
+<h2 id="全部靶场">全部靶场</h2>
+<h3 id="基础入门">基础入门</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>平台</th><th>内容</th><th>费用</th></tr></thead><tbody>
+<tr><td><a class="ext" href="https://learngitbranching.js.org/?locale=zh_CN" target="_blank" rel="noopener noreferrer">Learn Git Branching</a></td><td>用可视化练习掌握 Git 的分支操作</td><td>免费</td></tr>
+</tbody></table></div>
+<h3 id="攻防与-web">攻防与 Web</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>平台</th><th>内容</th><th>费用</th></tr></thead><tbody>
+<tr><td><a class="ext" href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">PortSwigger Web Security Academy</a></td><td>免费的 Web 安全教程与配套实验室，自动判题</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://owasp.org/projects/juice-shop" target="_blank" rel="noopener noreferrer">OWASP Juice Shop</a></td><td>可自行部署的漏洞练习应用，含上百个挑战</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://github.com/digininja/DVWA" target="_blank" rel="noopener noreferrer">DVWA</a></td><td>经典的 Web 漏洞练习环境，难度可调</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://owasp.org/projects/webgoat" target="_blank" rel="noopener noreferrer">WebGoat</a></td><td>OWASP 的交互式 Web 安全教学应用</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://xss-game.appspot.com/" target="_blank" rel="noopener noreferrer">Google XSS Game</a></td><td>Google 出品的 XSS 入门练习</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://www.hackthebox.com/" target="_blank" rel="noopener noreferrer">Hack The Box</a></td><td>靶机与训练平台，部分内容收费</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://tryhackme.com/" target="_blank" rel="noopener noreferrer">TryHackMe</a></td><td>引导式的安全学习平台，有免费房间</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://pentesterlab.com/" target="_blank" rel="noopener noreferrer">PentesterLab</a></td><td>Web 安全练习，部分内容收费</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://www.vulnhub.com/" target="_blank" rel="noopener noreferrer">VulnHub</a></td><td>可下载的漏洞靶机镜像，在本地虚拟机里练习</td><td>免费</td></tr>
+</tbody></table></div>
+<h3 id="二进制与逆向">二进制与逆向</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>平台</th><th>内容</th><th>费用</th></tr></thead><tbody>
+<tr><td><a class="ext" href="https://pwn.college/" target="_blank" rel="noopener noreferrer">pwn.college</a></td><td>亚利桑那州立大学的系统安全与二进制利用课程及练习</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://ropemporium.com/" target="_blank" rel="noopener noreferrer">ROP Emporium</a></td><td>逐步练习 ROP 链的构造</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://pwnable.kr/" target="_blank" rel="noopener noreferrer">pwnable.kr</a></td><td>经典的 pwn 练习站</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://pwnable.tw/" target="_blank" rel="noopener noreferrer">pwnable.tw</a></td><td>pwn 练习站，题目偏难</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://pwnable.xyz/" target="_blank" rel="noopener noreferrer">pwnable.xyz</a></td><td>带积分系统的二进制利用练习</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://microcorruption.com/" target="_blank" rel="noopener noreferrer">Microcorruption</a></td><td>在浏览器里调试嵌入式设备的汇编代码</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://exploit.education/" target="_blank" rel="noopener noreferrer">Exploit Education</a></td><td>由易到难的漏洞利用练习</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://crackmes.one/" target="_blank" rel="noopener noreferrer">crackmes.one</a></td><td>逆向练习用的程序合集，遵守各题目的说明</td><td>免费</td></tr>
+</tbody></table></div>
+<h3 id="密码学">密码学</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>平台</th><th>内容</th><th>费用</th></tr></thead><tbody>
+<tr><td><a class="ext" href="https://cryptohack.org/" target="_blank" rel="noopener noreferrer">CryptoHack</a></td><td>交互式密码学挑战，配套入门材料</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://cryptopals.com/" target="_blank" rel="noopener noreferrer">Cryptopals</a></td><td>通过写代码实现来理解密码协议的练习集</td><td>免费</td></tr>
+</tbody></table></div>
+<h3 id="安全运营与取证">安全运营与取证</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>平台</th><th>内容</th><th>费用</th></tr></thead><tbody>
+<tr><td><a class="ext" href="https://cyberdefenders.org/" target="_blank" rel="noopener noreferrer">CyberDefenders</a></td><td>蓝队与数字取证的实战练习</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://blueteamlabs.online/" target="_blank" rel="noopener noreferrer">Blue Team Labs Online</a></td><td>蓝队线上练习平台</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://letsdefend.io/" target="_blank" rel="noopener noreferrer">LetsDefend</a></td><td>模拟 SOC 值班的练习平台</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://www.rangeforce.com/" target="_blank" rel="noopener noreferrer">RangeForce</a></td><td>云端的网络靶场与技能训练</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://www.malware-traffic-analysis.net/" target="_blank" rel="noopener noreferrer">Malware Traffic Analysis</a></td><td>恶意流量 PCAP 样本与练习，在隔离环境使用</td><td>免费</td></tr>
+</tbody></table></div>
+<h3 id="云与容器安全">云与容器安全</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>平台</th><th>内容</th><th>费用</th></tr></thead><tbody>
+<tr><td><a class="ext" href="https://github.com/RhinoSecurityLabs/cloudgoat" target="_blank" rel="noopener noreferrer">CloudGoat</a></td><td>AWS 上故意设置错误配置的练习环境，注意云资源费用</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://github.com/madhuakula/kubernetes-goat" target="_blank" rel="noopener noreferrer">Kubernetes Goat</a></td><td>故意设置错误配置的 Kubernetes 练习集群</td><td>开源</td></tr>
+<tr><td><a class="ext" href="https://github.com/OWASP/wrongsecrets" target="_blank" rel="noopener noreferrer">WrongSecrets</a></td><td>演示密钥管理错误做法的练习应用</td><td>开源</td></tr>
+</tbody></table></div>
+<h3 id="赛事与-ctf">赛事与 CTF</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>平台</th><th>内容</th><th>费用</th></tr></thead><tbody>
+<tr><td><a class="ext" href="https://overthewire.org/wargames/" target="_blank" rel="noopener noreferrer">OverTheWire</a></td><td>从命令行开始的闯关练习，Bandit 适合第一周</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://adworld.xctf.org.cn/" target="_blank" rel="noopener noreferrer">攻防世界</a></td><td>XCTF 旗下的中文 CTF 练习平台</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://buuoj.cn/" target="_blank" rel="noopener noreferrer">BUUCTF</a></td><td>收录历年赛事题目的中文练习平台</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://www.ctfhub.com/" target="_blank" rel="noopener noreferrer">CTFHub</a></td><td>按技能树组织的中文练习平台</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://ctf.show/" target="_blank" rel="noopener noreferrer">CTFshow</a></td><td>中文 CTF 练习平台</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://ctf.bugku.com/" target="_blank" rel="noopener noreferrer">Bugku</a></td><td>中文 CTF 练习平台</td><td>部分收费</td></tr>
+<tr><td><a class="ext" href="https://www.root-me.org/" target="_blank" rel="noopener noreferrer">Root-Me</a></td><td>多方向的安全挑战</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://ctflearn.com/" target="_blank" rel="noopener noreferrer">CTFlearn</a></td><td>社区出题的入门练习平台</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://247ctf.com/" target="_blank" rel="noopener noreferrer">247CTF</a></td><td>可长期练习的 CTF 题库</td><td>免费</td></tr>
+<tr><td><a class="ext" href="https://ctf.hacker101.com/" target="_blank" rel="noopener noreferrer">Hacker101 CTF</a></td><td>HackerOne 的练习平台</td><td>免费</td></tr>
+</tbody></table></div>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/content/practice/labs.md" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../../career/f-forensics/"><span>上一页</span><strong>F 电子数据取证 / DFIR</strong></a>
+<a class="pager-link next" href="../../practice/ctf/"><span>下一页</span><strong>CTF 入门</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#练习顺序">练习顺序</a></li><li class="lvl2"><a href="#使用建议">使用建议</a></li><li class="lvl2"><a href="#全部靶场">全部靶场</a></li><li class="lvl3"><a href="#基础入门">基础入门</a></li><li class="lvl3"><a href="#攻防与-web">攻防与 Web</a></li><li class="lvl3"><a href="#二进制与逆向">二进制与逆向</a></li><li class="lvl3"><a href="#密码学">密码学</a></li><li class="lvl3"><a href="#安全运营与取证">安全运营与取证</a></li><li class="lvl3"><a href="#云与容器安全">云与容器安全</a></li><li class="lvl3"><a href="#赛事与-ctf">赛事与 CTF</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

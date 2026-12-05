@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O6 模型与数据安全 · 原点知识库</title>
+<meta name="description" content="对抗样本、梯度泄露、后门——为什么 90% 的「鲁棒防御」其实是无效的。">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-path="/research/o6-model-security/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../../"><img src="../../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../../start/">新手指南</a>
+<a class="nav-link" href="../../start/environment/">环境配置</a>
+<a class="nav-link" href="../../start/skills/">基本功</a>
+<a class="nav-link" href="../../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../../basics/">知识地图</a>
+<a class="nav-link" href="../../basics/cs/">计算机基础</a>
+<a class="nav-link" href="../../basics/programming/">编程语言</a>
+<a class="nav-link" href="../../basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="../../basics/web/">Web 基础</a>
+<a class="nav-link" href="../../basics/crypto/">密码学基础</a>
+<a class="nav-link" href="../../basics/security/">安全基础概念</a>
+<a class="nav-link" href="../../basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../../directions/">方向总览</a>
+<details class="nav-sub" open><summary>科研专题</summary>
+<a class="nav-link sub" href="../../research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="../../research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="../../research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="../../research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub active" href="../../research/o6-model-security/" aria-current="page">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub"><summary>就业方向</summary>
+<a class="nav-link sub" href="../../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub" href="../../career/b-research/">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="../../career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="../../career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="../../career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="../../practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="../../practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="../../practice/contests/">赛事日历</a>
+<a class="nav-link" href="../../practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../../resources/">资源目录</a>
+<a class="nav-link" href="../../tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="../../reference/glossary/">术语表</a>
+<a class="nav-link" href="../../reference/faq/">常见问题</a>
+<a class="nav-link" href="../../reference/rules/">规则速查</a>
+<a class="nav-link" href="../../contribute/">贡献指南</a>
+<a class="nav-link" href="../../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../../">首页</a></li><li><a href="../../directions/">方向</a></li><li>科研专题</li></ol></nav></ol></nav>
+<article class="content">
+<h1>O6 模型与数据安全</h1>
+<p class="lead">对抗样本、梯度泄露、后门——为什么 90% 的「鲁棒防御」其实是无效的。</p>
+<div class="table-wrap"><table class="info">
+<thead><tr><th>类别</th><th>难度</th><th>算力需求</th></tr></thead><tbody>
+<tr><td>sec4AI</td><td>★★★☆☆ 需要基础</td><td>Colab / Kaggle</td></tr>
+</tbody></table></div>
+<h2 id="background">研究背景</h2><p>这是「AI 安全」里学术积累最深的一支，时间线可以从 2013 年 Szegedy 等人发现对抗样本算起，到 2015 年 Goodfellow 的 FGSM 给出一个优雅的解释（线性假设），再到 2017 年 Carlini &amp; Wagner 的攻击成为此后所有防御的「及格线」。</p>
+<p>为什么这个方向值得学：它建立了「AI 安全」的方法学范式——攻击要有威胁模型、防御要在自适应攻击下评估、结论要可复现。这套范式现在被搬到 LLM 安全、agent 安全上。</p>
+<p>三个子方向构成了这个专题的骨架：对抗样本（输入上的微小扰动让人眼无感，但模型判断完全改变）、隐私（Deep Leakage from Gradients 证明，共享梯度就等于共享训练数据——用不到 20 行 PyTorch 就能从梯度里还原出原始图像）、后门（在训练数据里埋入特定触发器，模型平时表现正常，遇到触发器就按攻击者的意图行为）。</p>
+<h2 id="tension">核心张力</h2><p>大量论文声称的「鲁棒性」，在正确评估下消失。这不是学术界丑闻，而是安全研究的常态——因为对手是主动的，而评估往往是静态的。</p>
+<h2 id="significance">为什么值得做</h2><div class="table-wrap"><table>
+<thead><tr><th>角度</th><th>说明</th></tr></thead><tbody>
+<tr><td>科研角度</td><td>方法论成熟、但仍有真问题。最大的真问题是：90% 的防御论文其实是无效的——因为它们只在「静态攻击」下评估，一旦攻击者知道防御的存在，防御就失效。</td></tr>
+<tr><td>教学角度</td><td>训练的是实验设计能力：怎么定义威胁模型（攻击者知道什么、能改什么）、怎么设计对照、怎么判断「防御真的有效」。这些能力迁移到任何安全方向都成立。</td></tr>
+<tr><td>就业角度</td><td>纯「AI 安全研究」岗位在二线城市很少，但技能在两类岗位上有用：做 AI 产品的公司的安全团队，以及做模型/数据合规的岗位。</td></tr>
+</tbody></table></div>
+<h2 id="challenges">核心挑战</h2><ul class="dl">
+<li><strong>防御评估的方法学危机</strong><p>这是本专题最重要的一课。很多防御声称「把攻击成功率降到 1%」，但在自适应攻击下会崩回高位。Athalye 等人攻破了 9 篇 ICLR 2018 防御中的 7 篇；Tramèr 等人（2020）复现并攻破了 13 篇已发表的防御。原因是它们制造了梯度遮蔽：攻击者以为攻击失败了，其实只是找不到梯度。正确做法是：假定攻击者知道你的防御，然后重新设计攻击。</p></li>
+<li><strong>鲁棒性与准确率的权衡</strong><p>对抗训练是目前最可靠的防御，但会让干净数据上的准确率下降几个百分点，训练成本也高几倍。这个权衡的定量刻画仍然是有价值的工作。</p></li>
+<li><strong>隐私与效用的张力</strong><p>差分隐私给出严格的隐私保证，但 ε 越小效用越差。在小模型上量化这个张力（「ε 从 8 降到 1，准确率掉多少」）是可行的实证工作。</p></li>
+<li><strong>后门检测的「军备竞赛」</strong><p>后门检测方法层出不穷，但每种都有对应的绕过。没有一个通用的检测器——这个现实本身就是值得研究的问题。</p></li>
+<li><strong>算力限制</strong><p>对抗训练、大规模后门实验都需要 GPU 小时。Colab 的 12 小时会话上限、Kaggle 的每周 30 小时额度，决定了你只能做「小规模、多配置」的实验。</p></li>
+</ul>
+<h2 id="reading">阅读材料</h2>
+<h3 id="基础">基础</h3><ul>
+<li><strong>A Graduate Course in Applied Cryptography</strong>（Boneh &amp; Shoup, v0.6, 免费 draft）：读第 1–9 章（对称加密、消息完整性、认证加密）。隐私研究必须建立在严格的密码学定义上，否则会把「加密了」当成「安全了」。</li>
+<li><strong>Dan Boneh 在线密码学课</strong>（免费）：如果时间紧，看这个比读 900 页书快。</li>
+<li><strong>PyTorch 官方教程</strong>：能跑通训练循环即可，不需要精通。</li>
+<li><strong>Building Secure and Reliable Systems</strong>（Google，全本免费）：重点读第 5 章（Design for Least Privilege）、第 6 章（Design for Understandability）、第 14 章（Deploying Code）、第 15 章（Investigating Systems）、第 16 章（Disaster Planning）、第 17 章（Crisis Management）。</li>
+</ul>
+<h3 id="入门文献">入门文献</h3><div class="table-wrap"><table>
+<thead><tr><th>文献</th><th>链接</th><th>说明</th></tr></thead><tbody>
+<tr><td>Goodfellow, Shlens, Szegedy, Explaining and Harnessing Adversarial Examples, ICLR 2015 (FGSM)</td><td><a href="https://arxiv.org/abs/1412.6572" target="_blank" rel="noopener noreferrer">arXiv 1412.6572</a></td><td>必读第一篇。20 行代码能复现，且它给出了一个至今仍有解释力的假设（线性）。这是「第一个复现」的最佳选择。</td></tr>
+<tr><td>Carlini &amp; Wagner, Towards Evaluating the Robustness of Neural Networks, IEEE S&amp;P 2017</td><td><a href="https://arxiv.org/abs/1608.04644" target="_blank" rel="noopener noreferrer">arXiv 1608.04644</a></td><td>攻击的「黄金标准」。此后所有防御都必须过它，否则不被承认。</td></tr>
+<tr><td>Zhu et al., Deep Leakage from Gradients, NeurIPS 2019</td><td><a href="https://arxiv.org/abs/1906.08935" target="_blank" rel="noopener noreferrer">arXiv 1906.08935</a> · 代码 mit-han-lab/dlg</td><td>不到 20 行 PyTorch 就能复现，是你最快能跑出「震撼结果」的实验。</td></tr>
+</tbody></table></div>
+<h3 id="进阶文献">进阶文献</h3><div class="table-wrap"><table>
+<thead><tr><th>文献</th><th>链接</th><th>说明</th></tr></thead><tbody>
+<tr><td>一篇后门攻击（backdoor/trojan）综述</td><td>—</td><td>理解触发器设计、投毒比例、以及「后门如何在微调中存活」。这直接连到 O7。</td></tr>
+<tr><td>Model Supply Chain Poisoning: Backdooring Pre-trained Models via Embedding Indistinguishability (TransTroj)</td><td><a href="https://arxiv.org/abs/2401.15883" target="_blank" rel="noopener noreferrer">arXiv 2401.15883</a> · WWW 2025 (Oral)</td><td>展示后门可以通过预训练模型在供应链中传递。这是与 O7 的核心交叉点。</td></tr>
+<tr><td>Athalye et al., Obfuscated Gradients Give a False Sense of Security, ICML 2018</td><td><a href="https://arxiv.org/abs/1802.00420" target="_blank" rel="noopener noreferrer">arXiv 1802.00420</a></td><td>必读。它攻破了 9 篇 ICLR 2018 防御中的 7 篇，并给出了评估防御的正确方法（自适应攻击 + 梯度检查）。后续 Tramèr 等人（2020）又攻破了 13 篇已发表防御。读懂它，你就不会写出无效的防御论文。</td></tr>
+<tr><td>任选一篇 2024–2025 的防御论文，然后用上一条的方法检验它</td><td>—</td><td>这是最容易出成果的选题，因为多数新防御仍不够强。</td></tr>
+<tr><td>一篇成员推断攻击（membership inference）的论文</td><td>—</td><td>隐私泄露的另一种形式，评测简单。</td></tr>
+<tr><td>一篇差分隐私在小模型上效用代价的实证论文</td><td>—</td><td>ε 与准确率的曲线，是可做的实证题目。</td></tr>
+</tbody></table></div>
+<h3 id="工具与数据">工具与数据</h3><div class="table-wrap"><table>
+<thead><tr><th>名称</th><th>类型</th><th>说明</th><th>成本</th></tr></thead><tbody>
+<tr><td>mit-han-lab/dlg</td><td>代码</td><td>Deep Leakage 官方实现，不到 20 行。2022 年后未更新，但代码短到可以自己重写</td><td>极低</td></tr>
+<tr><td>Foolbox / ART</td><td>库</td><td>现成攻击实现（FGSM、C&amp;W、PGD）。CleverHans 已于 2021 年停止维护，不建议新项目使用</td><td>低</td></tr>
+<tr><td>Adversarial Robustness Toolbox (ART)</td><td>库</td><td>同时含攻防两端，适合做对照</td><td>低</td></tr>
+<tr><td>MNIST / CIFAR-10</td><td>数据</td><td>Colab 级别实验的标准选择</td><td>极低</td></tr>
+<tr><td>RobustBench</td><td>基准</td><td>已发表的鲁棒性结果，可对比而不必自己训练</td><td>低（只读）</td></tr>
+<tr><td>BackdoorBench</td><td>基准</td><td>后门攻防的统一评测</td><td>中</td></tr>
+<tr><td>Opacus（PyTorch 差分隐私）</td><td>库</td><td>一行开启 DP-SGD，测 ε-效用曲线</td><td>低</td></tr>
+</tbody></table></div>
+<div class="admonition tip"><p class="admonition-title">提示</p><p>第一个实验用 DLG（Deep Leakage）——它是「20 行代码 + 一张被还原的图像」，能在第 2 周就给你强烈的正反馈，而且完全不需要 GPU 大规模训练。</p></div>
+<h2 id="plan">十周安排</h2><div class="table-wrap"><table>
+<thead><tr><th>阶段</th><th>周次</th><th>内容</th><th>产出</th></tr></thead><tbody>
+<tr><td>读</td><td>W17–W19</td><td>FGSM + C&amp;W + DLG + Obfuscated Gradients</td><td>4 篇笔记 + 一次 FGSM 复现</td></tr>
+<tr><td>复现</td><td>W20–W24</td><td>复现 FGSM 与 C&amp;W（CIFAR-10/MNIST）；复现 Deep Leakage</td><td>复现报告 + 完整曲线（含攻击预算）</td></tr>
+<tr><td>改进</td><td>W25–W26</td><td>选一个已有防御，用自适应攻击去打，看它是否真有效</td><td>攻击结果 + 「为什么失效」的分析</td></tr>
+</tbody></table></div>
+<h2 id="repro">复现目标</h2>
+<h3 id="最低目标">最低目标</h3><ul>
+<li>在 MNIST 或 CIFAR-10 上复现 FGSM：准确率随 ε 变化的曲线</li>
+<li>复现 Deep Leakage：从梯度还原出一张图像（这是最直观的「我做到了」的证明）</li>
+</ul>
+<h3 id="加分项">加分项</h3><ul>
+<li>复现 C&amp;W 攻击，与 FGSM 在同一模型上对比（扰动大小 vs 成功率曲线）</li>
+<li>对一个公开的防御方法做自适应攻击，报告「原论文声称的鲁棒性」vs「你实测的鲁棒性」</li>
+</ul>
+<h2 id="gaps">可以做的切口</h2><div class="table-wrap"><table>
+<thead><tr><th>切口</th><th>难度</th><th>说明</th></tr></thead><tbody>
+<tr><td>防御的失效分析（自适应攻击）</td><td>中</td><td>几乎肯定能出结果，因为多数防御不够强</td></tr>
+<tr><td>差分隐私的效用代价曲线</td><td>低</td><td>纯实证，一张图说清</td></tr>
+<tr><td>梯度压缩/量化是否意外增强隐私</td><td>中</td><td>安全-效率权衡，有意思</td></tr>
+<tr><td>后门在微调中的存活率</td><td>中</td><td>与 O7 交叉，供应链视角</td></tr>
+<tr><td>小模型上的对抗训练性价比</td><td>低</td><td>对资源受限场景有实际价值</td></tr>
+</tbody></table></div>
+<h2 id="pitfalls">常见坑</h2><ul>
+<li>必须做自适应攻击，否则结论无效——这是这个方向最常见的错误（也是最多论文的错误）。</li>
+<li>需要 GPU：Colab/Kaggle 够跑 MNIST/CIFAR，不够跑 ImageNet 或 LLM。立项书里必须写清「我训练什么规模的模型」。</li>
+<li>别碰「通用大模型对齐」：那是几百张 GPU 的活。</li>
+<li>记录随机种子：对抗实验的方差很大，不固定种子无法复现。</li>
+<li>算力预算：对抗训练比普通训练贵 3–10 倍，先算再跑。</li>
+</ul>
+<h2 id="closing">结语</h2><p>这个专题会给你一次「祛魅」的体验：你会看到大量论文声称的「鲁棒性」，在正确评估下消失。希望你在 10 周结束时能理解一句话：「这个方法很鲁棒」这句话，只有在「攻击者知道这个方法」的前提下才成立。</p>
+<p class="muted">本页内容由主站的专题资料生成，原页面见<a href="https://fafu-origin-program.github.io/Origin-Program/research/o6-model-security/" target="_blank" rel="noopener noreferrer">科研专题 O6</a>。</p><h2 id="related">相关资源</h2><ul class="related"><li><a class="ext" href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><span>针对机器学习系统的对抗战术与案例知识库</span></li><li><a class="ext" href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP Gen AI Security Project</a><span>OWASP 的生成式 AI 安全项目，含 LLM Top 10</span></li><li><a class="ext" href="https://owasp.org/projects/machine-learning-security-top-ten" target="_blank" rel="noopener noreferrer">OWASP ML Security Top 10</a><span>机器学习系统的十大安全风险</span></li><li><a class="ext" href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI RMF</a><span>美国 NIST 的 AI 风险管理框架</span></li><li><a class="ext" href="https://airc.nist.gov/" target="_blank" rel="noopener noreferrer">NIST AI 资源中心</a><span>NIST 的 AI 相关标准与工具索引</span></li><li><a class="ext" href="https://huggingface.co/docs/hub/security" target="_blank" rel="noopener noreferrer">Hugging Face 安全文档</a><span>模型仓库与模型文件的安全实践</span></li><li><a class="ext" href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener noreferrer">Garak</a><span>大语言模型的漏洞探测与红队扫描工具</span></li><li><a class="ext" href="https://www.promptfoo.dev/" target="_blank" rel="noopener noreferrer">promptfoo</a><span>提示词与大模型应用的测试评测框架</span></li></ul><p class="muted">以上摘自资源目录，完整分类见：<a href="../../resources/#cat=AI%20%E4%B8%8E%E5%AE%89%E5%85%A8">AI 与安全</a>、<a href="../../resources/#cat=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80">机器学习基础</a>、<a href="../../resources/#cat=%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87">科研与论文</a>。</p>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/data/research.json" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../../research/o5-agent-security/"><span>上一页</span><strong>O5 LLM / Agent 应用安全</strong></a>
+<a class="pager-link next" href="../../research/o7-ai-supply-chain/"><span>下一页</span><strong>O7 AI 供应链与模型制品安全</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#background">研究背景</a></li><li class="lvl2"><a href="#tension">核心张力</a></li><li class="lvl2"><a href="#significance">为什么值得做</a></li><li class="lvl2"><a href="#challenges">核心挑战</a></li><li class="lvl2"><a href="#reading">阅读材料</a></li><li class="lvl3"><a href="#基础">基础</a></li><li class="lvl3"><a href="#入门文献">入门文献</a></li><li class="lvl3"><a href="#进阶文献">进阶文献</a></li><li class="lvl3"><a href="#工具与数据">工具与数据</a></li><li class="lvl2"><a href="#plan">十周安排</a></li><li class="lvl2"><a href="#repro">复现目标</a></li><li class="lvl3"><a href="#最低目标">最低目标</a></li><li class="lvl3"><a href="#加分项">加分项</a></li><li class="lvl2"><a href="#gaps">可以做的切口</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#closing">结语</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

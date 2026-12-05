@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B 安全研究 / 二进制 · 原点知识库</title>
+<meta name="description" content="漏洞挖掘与分析、EXP 编写、样本分析。门槛最高，但差异化最强。">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-path="/career/b-research/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="header-inner">
+<button class="menu-btn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+<a class="brand" href="../../"><img src="../../assets/favicon.ico" alt="" width="24" height="24"><span>原点知识库</span></a>
+<div class="search" id="search">
+<input type="search" id="search-input" placeholder="搜索本站" autocomplete="off" aria-label="搜索本站">
+<div class="search-results" id="search-results" hidden></div>
+</div>
+<nav class="top-links" aria-label="站外链接">
+<a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a>
+<a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav class="nav" aria-label="站点目录">
+<div class="nav-group">
+<a class="nav-link" href="../../">首页</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">入门</p>
+<a class="nav-link" href="../../start/">新手指南</a>
+<a class="nav-link" href="../../start/environment/">环境配置</a>
+<a class="nav-link" href="../../start/skills/">基本功</a>
+<a class="nav-link" href="../../start/method/">学习方法</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">基础知识</p>
+<a class="nav-link" href="../../basics/">知识地图</a>
+<a class="nav-link" href="../../basics/cs/">计算机基础</a>
+<a class="nav-link" href="../../basics/programming/">编程语言</a>
+<a class="nav-link" href="../../basics/linux/">Linux 与命令行</a>
+<a class="nav-link" href="../../basics/web/">Web 基础</a>
+<a class="nav-link" href="../../basics/crypto/">密码学基础</a>
+<a class="nav-link" href="../../basics/security/">安全基础概念</a>
+<a class="nav-link" href="../../basics/law/">法律法规与安全边界</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">方向</p>
+<a class="nav-link" href="../../directions/">方向总览</a>
+<details class="nav-sub"><summary>科研专题</summary>
+<a class="nav-link sub" href="../../research/o1-llm-vuln/">O1 LLM 辅助漏洞发现与自动修复</a>
+<a class="nav-link sub" href="../../research/o2-fuzzing/">O2 智能模糊测试与测试用例生成</a>
+<a class="nav-link sub" href="../../research/o3-bcsd/">O3 二进制代码相似性与机器学习</a>
+<a class="nav-link sub" href="../../research/o4-malware/">O4 恶意代码检测的机器学习化与对抗</a>
+<a class="nav-link sub" href="../../research/o5-agent-security/">O5 LLM / Agent 应用安全</a>
+<a class="nav-link sub" href="../../research/o6-model-security/">O6 模型与数据安全</a>
+<a class="nav-link sub" href="../../research/o7-ai-supply-chain/">O7 AI 供应链与模型制品安全</a>
+</details>
+<details class="nav-sub" open><summary>就业方向</summary>
+<a class="nav-link sub" href="../../career/a-pentest/">A 攻防 / 渗透测试</a>
+<a class="nav-link sub active" href="../../career/b-research/" aria-current="page">B 安全研究 / 二进制</a>
+<a class="nav-link sub" href="../../career/c-soc/">C 安全运营 / 应急响应</a>
+<a class="nav-link sub" href="../../career/d-appsec/">D 应用安全 / 安全开发</a>
+<a class="nav-link sub" href="../../career/e-grc/">E 数据安全 / 合规</a>
+<a class="nav-link sub" href="../../career/f-forensics/">F 电子数据取证 / DFIR</a>
+</details>
+</div>
+<div class="nav-group">
+<p class="nav-title">实践</p>
+<a class="nav-link" href="../../practice/labs/">靶场与练习平台</a>
+<a class="nav-link" href="../../practice/ctf/">CTF 入门</a>
+<a class="nav-link" href="../../practice/contests/">赛事日历</a>
+<a class="nav-link" href="../../practice/portfolio/">作品与项目</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">资源</p>
+<a class="nav-link" href="../../resources/">资源目录</a>
+<a class="nav-link" href="../../tools/">工具清单</a>
+</div>
+<div class="nav-group">
+<p class="nav-title">参考</p>
+<a class="nav-link" href="../../reference/glossary/">术语表</a>
+<a class="nav-link" href="../../reference/faq/">常见问题</a>
+<a class="nav-link" href="../../reference/rules/">规则速查</a>
+<a class="nav-link" href="../../contribute/">贡献指南</a>
+<a class="nav-link" href="../../changelog/">更新日志</a>
+</div>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<main class="main" id="main">
+<nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../../">首页</a></li><li><a href="../../directions/">方向</a></li><li>就业方向</li></ol></nav></ol></nav>
+<article class="content">
+<h1>B 安全研究 / 二进制</h1>
+<p class="lead">漏洞挖掘与分析、EXP 编写、样本分析。门槛最高，但差异化最强。</p>
+<div class="table-wrap"><table class="info">
+<thead><tr><th>英文名</th><th>本科可入门</th><th>最小可投递作品</th></tr></thead><tbody>
+<tr><td>Security Research</td><td>★★★☆☆ 需要基础</td><td>1 份独立 CVE 分析加 pwn.college 进度</td></tr>
+</tbody></table></div>
+<h2 id="daily">日常工作</h2><ul>
+<li>CVE 分析与验证</li>
+<li>漏洞挖掘与利用研究</li>
+<li>恶意样本逆向分析</li>
+<li>漏洞检测与自动化复现</li>
+</ul>
+<h2 id="jd">真实岗位要求</h2><ul class="dl">
+<li><strong>中科院信工所 · 安全研究员（二进制漏洞挖掘）</strong><p>逆向工程、漏洞挖掘、代码审计；要求较高。</p></li>
+<li><strong>深信服 · 漏洞分析方向</strong><p>跟踪分析热点漏洞，编写 POC/EXP 进行验证和利用；分析重要 Web 应用漏洞或操作系统/协议二进制漏洞，编写详细分析报告；具备代码审计能力。</p></li>
+<li><strong>360 · 校招安全专项</strong><p>对 Web 和二进制漏洞有认知，具备逆向分析能力，熟练使用 IDA / WinDbg / GDB；熟练 C/C++/Python。</p></li>
+</ul>
+<h2 id="observation">岗位共同点</h2><p>门槛最高，且二线厂与初创几乎不设纯研究岗（奇安信、深信服、360 的实验室在北上深杭）。所以——本科阶段不要把 B 当就业主路径，把 B 当「差异化能力」。</p>
+<h2 id="stack">能力清单</h2><div class="table-wrap"><table>
+<thead><tr><th>优先级</th><th>技能</th><th>说明</th></tr></thead><tbody>
+<tr><td>P0</td><td>C/C++ 能读能写；汇编（x86-64）能读</td><td>—</td></tr>
+<tr><td>P0</td><td>调试器：GDB + pwndbg、IDA 或 Ghidra（至少一个熟练）</td><td>—</td></tr>
+<tr><td>P0</td><td>内存破坏原理：栈/堆溢出、UAF、类型混淆、整数溢出</td><td>—</td></tr>
+<tr><td>P0</td><td>缓解机制：ASLR / DEP / Canary / RELRO / CFI 及绕过</td><td>—</td></tr>
+<tr><td>P1</td><td>漏洞报告写作（影响评估、复现步骤、修复建议）</td><td>—</td></tr>
+<tr><td>P1</td><td>Python + angr/LibAFL 之一</td><td>—</td></tr>
+<tr><td>P2</td><td>内核 / 虚拟化 / 浏览器（选一个深耕）</td><td>—</td></tr>
+</tbody></table></div>
+<h2 id="reading">建议阅读</h2><div class="table-wrap"><table>
+<thead><tr><th>资料</th><th>说明</th><th>优先级</th><th>费用</th><th>读哪些</th></tr></thead><tbody>
+<tr><td>Practical Binary Analysis</td><td>Dennis Andriesse, No Starch 2018</td><td>必读</td><td>需购买</td><td>第 1–8 章（格式、反汇编、插桩、符号执行）</td></tr>
+<tr><td>pwn.college</td><td>ASU 出品，模块化自动判题</td><td>必做</td><td>免费</td><td>white belt → blue belt 全部模块</td></tr>
+<tr><td>SoK: Eternal War in Memory</td><td>S&amp;P 2013，内存破坏的完整谱系</td><td>必读</td><td>免费</td><td>全文（这是理解「为什么这么难」的入口）</td></tr>
+<tr><td>SoK: (State of) The Art of War</td><td>S&amp;P 2016，二进制分析技术地图</td><td>必读</td><td>免费</td><td>全文</td></tr>
+<tr><td>CSAPP 第 3 章</td><td>机器级编程（配套 15-213 视频免费）</td><td>推荐</td><td>需购买书/视频免费</td><td>第 3 章</td></tr>
+<tr><td>Malware Analysis 相关公开课程</td><td>如 SANS 免费网络研讨会</td><td>选看</td><td>免费</td><td>挑你感兴趣的主题</td></tr>
+<tr><td>Nightmare</td><td>CTF pwn 的系统化教程</td><td>推荐</td><td>免费</td><td>从栈溢出到堆利用，配套题目</td></tr>
+<tr><td>how2heap</td><td>堆利用技术合集</td><td>必做</td><td>免费</td><td>配套 glibc 版本，边看边跑</td></tr>
+<tr><td>pwn.college dojo 全模块</td><td>ASU</td><td>必做</td><td>免费</td><td>白带到蓝带；官方腰带榜累计只有 274 人拿到蓝带——别急</td></tr>
+<tr><td>Ghidra 官方教程 + 自带示例</td><td>NSA</td><td>必做</td><td>免费</td><td>Book 1–4</td></tr>
+<tr><td>MalwareBazaar 公开样本元数据</td><td>abuse.ch</td><td>查阅</td><td>免费</td><td>只看元数据，不下载运行</td></tr>
+<tr><td>Google Project Zero 博客</td><td>真实漏洞研究记录</td><td>推荐</td><td>免费</td><td>读 5–10 篇完整的漏洞分析</td></tr>
+</tbody></table></div>
+<h2 id="books">书籍</h2><div class="table-wrap"><table>
+<thead><tr><th>书名</th><th>费用</th><th>读哪些</th></tr></thead><tbody>
+<tr><td>Practical Binary Analysis（Andriesse, 2018）</td><td>需购买</td><td>第 1–8 章（格式、反汇编、插桩、符号执行）</td></tr>
+<tr><td>Security Engineering（Anderson, 3rd）</td><td>免费</td><td>第 4 章（Protocols）、第 13 章（Physical Protection）</td></tr>
+<tr><td>OSTEP</td><td>免费</td><td>第 15–24 章（内存）、第 36–40 章（I/O 与文件）</td></tr>
+</tbody></table></div>
+<h2 id="courses">课程与练习</h2><ul>
+<li>pwn.college（首选，从 white belt 开始，自动判题）</li>
+<li>CSAPP 15-213 第 3 章（机器级编程）</li>
+<li>CS161 内存安全部分</li>
+</ul>
+<h2 id="stages">阶段路线</h2><div class="table-wrap"><table>
+<thead><tr><th>阶段</th><th>主题</th><th>时长</th><th>目标</th><th>产出</th></tr></thead><tbody>
+<tr><td>阶段 1</td><td>地基</td><td>10 周</td><td>pwn.college 从 white belt 打到 blue belt</td><td>模块完成截图 + 一份「内存破坏类型图谱」</td></tr>
+<tr><td>阶段 2</td><td>分析能力</td><td>10 周</td><td>对 3 个公开 CVE 做独立分析（不抄 writeup）</td><td>3 份独立分析报告</td></tr>
+<tr><td>阶段 3</td><td>产出</td><td>12 周</td><td>选一条：开源项目审计找 bug / CTF pwn 专项 / 漏洞模式测量</td><td>CVE 提交记录 / 赛事成绩 / 测量报告</td></tr>
+</tbody></table></div>
+<h2 id="stage3">阶段 3 的选择</h2><ul>
+<li>CVE 提交（从开源项目代码审计开始，走正规披露）</li>
+<li>CTF pwn 方向，进校队并参赛</li>
+<li>对某类开源软件做系统性的漏洞模式研究（测量型，风险低）</li>
+</ul>
+<h2 id="explore">自己探索</h2><ul>
+<li>在自己写的 C 程序里制造一个栈溢出，然后写出完整利用脚本</li>
+<li>选 1 个公开 CVE，从补丁 commit 反推漏洞成因，写成分析报告</li>
+<li>用 Ghidra 分析一个开源程序，画出关键函数调用图</li>
+<li>把 pwn.college 某个模块的所有题目解法整理成一份笔记</li>
+</ul>
+<h2 id="portfolio">最小可投递作品</h2><ul>
+<li>1 份独立 CVE 分析（不抄 writeup，写出「如果我是发现者会怎么找」）</li>
+<li>pwn.college 进度（模块完成情况，有自动判题，第三方可验证）</li>
+<li>赛事成绩（如果有）</li>
+</ul>
+<h2 id="pitfalls">常见坑</h2><ul>
+<li>本科不要一上来啃浏览器/内核。等打完 pwn.college 全部模块再说。</li>
+<li>别在公开场合发布完整利用链（尤其针对在用产品），走负责任披露。</li>
+<li>别把「逆向破解他人软件」当练习，法律风险明确。</li>
+<li>如果阶段 3 走不通（很正常），转 D 或 A，把 B 的能力当差异化加分项。</li>
+</ul>
+<h2 id="ai">AI 怎么用在研究里</h2><div class="table-wrap"><table>
+<thead><tr><th>场景</th><th>说明</th></tr></thead><tbody>
+<tr><td>用 LLM 解释汇编片段</td><td>把一段看不懂的指令丢给模型，让它逐行说明在做什么</td></tr>
+<tr><td>用 agent 批量分析样本</td><td>对一批二进制做函数摘要、字符串提取、行为归类</td></tr>
+<tr><td>用 AI 生成 IDA/Ghidra 脚本</td><td>反编译插件的脚本可以边问边写，省掉大量查文档时间</td></tr>
+<tr><td>用 LLM 辅助 fuzzing</td><td>生成种子、推断输入格式、对 crash 做初步分类</td></tr>
+<tr><td>注意</td><td>AI 对底层语义的理解不可靠，任何结论必须在调试器里验证</td></tr>
+</tbody></table></div>
+<p class="muted">本页内容由主站的方向资料生成，原页面见<a href="https://fafu-origin-program.github.io/Origin-Program/career/b-research/" target="_blank" rel="noopener noreferrer">就业方向 B</a>。</p><h2 id="related">相关资源</h2><ul class="related"><li><a class="ext" href="https://pwn.college/" target="_blank" rel="noopener noreferrer">pwn.college</a><span>亚利桑那州立大学的系统安全与二进制利用课程及练习</span></li><li><a class="ext" href="https://ropemporium.com/" target="_blank" rel="noopener noreferrer">ROP Emporium</a><span>逐步练习 ROP 链的构造</span></li><li><a class="ext" href="https://ost2.fyi/" target="_blank" rel="noopener noreferrer">OpenSecurityTraining2</a><span>架构、逆向与漏洞利用的视频课程</span></li><li><a class="ext" href="https://www.liveoverflow.com/" target="_blank" rel="noopener noreferrer">LiveOverflow</a><span>二进制安全的视频教程与博客</span></li><li><a class="ext" href="https://pwnable.kr/" target="_blank" rel="noopener noreferrer">pwnable.kr</a><span>经典的 pwn 练习站</span></li><li><a class="ext" href="https://pwnable.tw/" target="_blank" rel="noopener noreferrer">pwnable.tw</a><span>pwn 练习站，题目偏难</span></li><li><a class="ext" href="https://pwnable.xyz/" target="_blank" rel="noopener noreferrer">pwnable.xyz</a><span>带积分系统的二进制利用练习</span></li><li><a class="ext" href="https://microcorruption.com/" target="_blank" rel="noopener noreferrer">Microcorruption</a><span>在浏览器里调试嵌入式设备的汇编代码</span></li></ul><p class="muted">以上摘自资源目录，完整分类见：<a href="../../resources/#cat=%E4%BA%8C%E8%BF%9B%E5%88%B6%E4%B8%8E%E9%80%86%E5%90%91">二进制与逆向</a>。</p>
+</article>
+<p class="page-meta">最后整理：2026-12-05 · <a href="https://github.com/FAFU-Origin-Program/Origin-wiki/edit/main/data/career.json" target="_blank" rel="noopener noreferrer">在 GitHub 上修改本页</a></p>
+<nav class="pager" aria-label="翻页">
+<a class="pager-link prev" href="../../career/a-pentest/"><span>上一页</span><strong>A 攻防 / 渗透测试</strong></a>
+<a class="pager-link next" href="../../career/c-soc/"><span>下一页</span><strong>C 安全运营 / 应急响应</strong></a>
+</nav>
+<footer class="footer">
+<p>© 原点计划 · 本站文字采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，所链接的外部资源归原作者所有。</p>
+<p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+</main>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#daily">日常工作</a></li><li class="lvl2"><a href="#jd">真实岗位要求</a></li><li class="lvl2"><a href="#observation">岗位共同点</a></li><li class="lvl2"><a href="#stack">能力清单</a></li><li class="lvl2"><a href="#reading">建议阅读</a></li><li class="lvl2"><a href="#books">书籍</a></li><li class="lvl2"><a href="#courses">课程与练习</a></li><li class="lvl2"><a href="#stages">阶段路线</a></li><li class="lvl2"><a href="#stage3">阶段 3 的选择</a></li><li class="lvl2"><a href="#explore">自己探索</a></li><li class="lvl2"><a href="#portfolio">最小可投递作品</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#ai">AI 怎么用在研究里</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

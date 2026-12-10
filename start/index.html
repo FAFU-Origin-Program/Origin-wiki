@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>新手指南 · 原点知识库</title>
-<meta name="description" content="本页给出从零基础到入门期结束的一条参考路线。入门期的完整清单（必做三项、检查点、八个动作）在主站的入门期页面，这里只说明顺序和原因。">
+<meta name="description" content="本页给出从零基础到入门期结束的一条参考路线。入门期的完整清单（必做项、检查点、基本功）在主站的入门期页面，这里只说明顺序和原因。">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -98,11 +98,11 @@
 <nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../">首页</a></li><li><a href="../start/">入门</a></li></ol></nav></ol></nav>
 <article class="content">
 <h1 id="新手指南">新手指南</h1>
-<p>本页给出从零基础到入门期结束的一条参考路线。入门期的完整清单（必做三项、检查点、八个动作）在主站的入门期页面，这里只说明顺序和原因。</p>
+<p>本页给出从零基础到入门期结束的一条参考路线。入门期的完整清单（必做项、检查点、基本功）在主站的入门期页面，这里只说明顺序和原因。</p>
 <h2 id="加入之前">加入之前</h2>
 <p>原点计划不设面试和基础门槛。不需要会编程、打过 CTF、有绩点排名或证书，也不需要先读完某门课。需要准备的是：</p>
 <ul>
-<li>一台能安装 WSL2 或虚拟机的笔记本。GPU 不是必需的，7 个科研专题里有 3 个完全不需要 GPU。</li>
+<li>一台能安装 WSL2 或虚拟机的笔记本。GPU 不是必需的：7 个科研专题里只有 2 个需要 GPU，也可以用免费的 Colab 或 Kaggle。</li>
 <li>每周至少 3 小时。入门期按 10 周安排，最长不超过 14 周。</li>
 <li>接受三条底线：只在授权范围内测试，不复制或外传真实数据，发现真实漏洞先私下报告。</li>
 </ul>
@@ -112,10 +112,11 @@
 <li>注册 GitHub 账号并开启两步验证，配置 SSH key。</li>
 <li>开始 <a class="ext" href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener noreferrer">CS50x</a> 第 0 至 1 周，在 edX 上免费旁听，课后题要真做。</li>
 <li>用 <a class="ext" href="https://overthewire.org/wargames/" target="_blank" rel="noopener noreferrer">OverTheWire</a> 的 Bandit 关卡练习命令行，先过前 10 关。</li>
-<li>周六 20:00 前交第一份周志。</li>
+<li>建好 <a class="ext" href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a> 仓库，选一个博客生成器，例如 <a class="ext" href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">Hugo</a> 或 <a class="ext" href="https://hexo.io/zh-cn/" target="_blank" rel="noopener noreferrer">Hexo</a>，第 3 周前发出第一篇博客。写环境踩坑记录就很合适。</li>
+<li>周六 20:00 前交第一份周志，附上这周的笔记或作业。</li>
 </ol>
 <h2 id="入门期的安排">入门期的安排</h2>
-<p>入门期有三项必做内容：</p>
+<p>入门期有四项必做内容：</p>
 <table>
 <thead>
 <tr>
@@ -140,6 +141,11 @@
 <td>约 2 小时，加一次答辩</td>
 <td>三条底线，一票否决</td>
 </tr>
+<tr>
+<td>个人博客</td>
+<td>搭建约半天，之后每篇 1 至 2 小时</td>
+<td>第 3 周前搭好，入门期内至少发 4 篇</td>
+</tr>
 </tbody>
 </table>
 <p>入门期有四个检查点，跨度可以拉到 14 周：</p>
@@ -155,7 +161,7 @@
 <tr>
 <td>第 3 周</td>
 <td>环境跑通</td>
-<td>在空文件夹里从 <code>git init</code> 到 <code>git push</code>，全程不查教程</td>
+<td>在空文件夹里从 <code>git init</code> 到 <code>git push</code>，全程不查教程；博客发出第一篇</td>
 </tr>
 <tr>
 <td>第 6 周</td>
@@ -170,10 +176,47 @@
 <tr>
 <td>第 10 至 14 周</td>
 <td>交付与答辩</td>
-<td>小工具完整，安全边界清单写完，14 周内累计 10 次有效打卡</td>
+<td>小工具完整，安全边界清单写完，博客至少 4 篇，14 周内累计 10 次有效打卡</td>
 </tr>
 </tbody>
 </table>
+<h2 id="什么算产出">什么算产出</h2>
+<p>看课、读文章本身不算产出，只贴课程链接也不算。周志里要附上你自己做出来的东西：</p>
+<table>
+<thead>
+<tr>
+<th>你做了</th>
+<th>周志里交</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>看了一讲课</td>
+<td>一份笔记：讲了什么、哪里没懂、自己动手试了什么</td>
+</tr>
+<tr>
+<td>做了课后作业</td>
+<td>提交记录，再加几句思路和踩过的坑</td>
+</tr>
+<tr>
+<td>读了一篇论文或文章</td>
+<td>一张读书卡片：问题、方法、结论、局限、我的疑问</td>
+</tr>
+<tr>
+<td>配环境、装工具</td>
+<td>踩坑记录：报错原文、原因、解决办法</td>
+</tr>
+<tr>
+<td>做了练习或闯关</td>
+<td>writeup，写每一关的思路，不只写答案</td>
+</tr>
+<tr>
+<td>把一个主题弄懂了</td>
+<td>一篇博客文章</td>
+</tr>
+</tbody>
+</table>
+<p>CS50 这类课程不允许公开完整答案。作业代码放在私有仓库，周志里贴提交记录的截图，或者把仓库共享给导师；博客里只写思路和踩过的坑。</p>
 <p>每个检查点的详细要求见主站的<a class="ext" href="https://fafu-origin-program.github.io/Origin-Program/foundation/" target="_blank" rel="noopener noreferrer">入门期页面</a>。</p>
 <h2 id="入门期之后">入门期之后</h2>
 <p>入门期答辩通过后进入分流期，为期 2 周。这期间在 7 个科研专题和 6 个就业方向里选一个，提交一张方向选择表，不需要答辩。之后是各 10 周的专项期和 4 周的实践期。各方向的介绍见<a href="../directions/">方向总览</a>。</p>
@@ -181,8 +224,8 @@
 <ul>
 <li>周一：定下这周要推进的一件事。</li>
 <li>周中：卡住就问，群里或答疑时段都可以。</li>
-<li>周六 20:00 前：交周志，写做了什么、卡在哪、下周打算、需要什么帮助。</li>
-<li>周末：有组会就去听。</li>
+<li>周六 20:00 前：交周志，写做了什么、卡在哪、下周打算、需要什么帮助，并附上笔记或作业。</li>
+<li>周末：有组会就去听；把这周的笔记整理一下，够一篇就发到博客。</li>
 </ul>
 <h2 id="本站怎么用">本站怎么用</h2>
 <ul>
@@ -202,9 +245,8 @@
 <p><a href="../contribute/">贡献指南</a><a href="../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
 </footer>
 </main>
-<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#加入之前">加入之前</a></li><li class="lvl2"><a href="#第一周做什么">第一周做什么</a></li><li class="lvl2"><a href="#入门期的安排">入门期的安排</a></li><li class="lvl2"><a href="#入门期之后">入门期之后</a></li><li class="lvl2"><a href="#每周节奏">每周节奏</a></li><li class="lvl2"><a href="#本站怎么用">本站怎么用</a></li></ul></aside>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#加入之前">加入之前</a></li><li class="lvl2"><a href="#第一周做什么">第一周做什么</a></li><li class="lvl2"><a href="#入门期的安排">入门期的安排</a></li><li class="lvl2"><a href="#什么算产出">什么算产出</a></li><li class="lvl2"><a href="#入门期之后">入门期之后</a></li><li class="lvl2"><a href="#每周节奏">每周节奏</a></li><li class="lvl2"><a href="#本站怎么用">本站怎么用</a></li></ul></aside>
 </div>
-<script src="../assets/search-index.js"></script>
-<script src="../assets/wiki.js"></script>
+<script src="../assets/wiki.js" data-index="../assets/search-index.js"></script>
 </body>
 </html>

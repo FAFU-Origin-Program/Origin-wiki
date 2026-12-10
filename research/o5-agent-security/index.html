@@ -101,10 +101,10 @@
 <p class="lead">提示注入、工具滥用、记忆污染——当模型变成系统之后，攻击面也变了。</p>
 <div class="table-wrap"><table class="info">
 <thead><tr><th>类别</th><th>难度</th><th>算力需求</th></tr></thead><tbody>
-<tr><td>sec4AI</td><td>★★★★★ 很难</td><td>零（API 或本地小模型）</td></tr>
+<tr><td>sec4AI</td><td>★☆☆☆☆ 最容易上手</td><td>零（API 或本地小模型）</td></tr>
 </tbody></table></div>
 <h2 id="background">研究背景</h2><p>2023 年之前，「AI 安全」主要指对抗样本、模型后门、隐私泄露——研究对象是模型本身。2023 年之后，随着 LLM 被接入工具、被赋予记忆、被做成 agent，「AI 安全」的对象变成了系统：模型 + 工具 + 数据 + 权限 + 用户。</p>
-<p>这个转变的转折点是间接提示注入（Indirect Prompt Injection, IPI）。Greshake 等人 2023 年的工作展示了一件事很朴素但后果严重的事：如果 agent 会读外部内容（网页、邮件、文档），那么这些内容里的文字就可以被当作指令执行。攻击者不需要接触模型，只需要在你 agent 会读到的网页里埋一句话。</p>
+<p>这个转变的转折点是间接提示注入（Indirect Prompt Injection, IPI）。Greshake 等人 2023 年的工作展示了一件很朴素但后果严重的事：如果 agent 会读外部内容（网页、邮件、文档），那么这些内容里的文字就可以被当作指令执行。攻击者不需要接触模型，只需要在你 agent 会读到的网页里埋一句话。</p>
 <p>这带来一个结构性问题：LLM 无法可靠区分「数据」和「指令」。传统软件里，代码和数据在不同的内存区域、有不同的执行权限；而在 LLM 里，它们都是 token。这个根本缺陷至今没有优雅的解决方案——所有防御都是缓解（输入过滤、指令隔离、权限最小化、输出校验），而不是根治。</p>
 <p>2024–2025 年这个领域完成了「从论文到工程」的转变：OWASP 发布了 LLM Top 10（2023 版起步，2025 版已更新，2026 版也已发布），把风险整理成行业共识的分类；AgentDojo（ETH Zurich）提供了动态的攻防评测环境；InjecAgent（UIUC, ACL Findings 2024）提供了 1054 个测试用例、17 个用户工具、62 个攻击工具，并测了 30 个 agent（ReAct 提示的 GPT-4 有 24% 的攻击成功率）。</p>
 <h2 id="tension">核心张力</h2><p>这是一个没有完美解的领域。提示注入是 LLM 架构的固有属性，所以研究本质上是在量化：你能把风险压到多低、代价是什么。</p>
@@ -121,12 +121,103 @@
 <li><strong>多轮与多 agent 场景</strong><p>单轮对话下的防御，在多轮里还成立吗？当 agent A 的输出成为 agent B 的输入时，攻击会不会「传染」？这些场景的评测工具还不成熟。</p></li>
 <li><strong>中文场景的独特性（你的机会）</strong><p>中文的注入手法、中文模型的安全对齐程度、中文应用（微信生态、飞书、钉钉）的 agent 集成方式，与英文场景差异很大。这块几乎没有人系统做过。</p></li>
 </ul>
+<h2 id="learn">要学什么</h2>
+<p>做这个专题需要掌握的内容，按学习顺序排列。不用等全部学完再动手，可以边做边补。每个模块列出的资料只是起点，找到更好的就换，学到哪里觉得有意思，就继续往深处挖。</p>
+<h3 id="01-web-与应用安全基础">01 · Web 与应用安全基础</h3>
+<p>LLM 应用首先是一个 Web 应用。很多“AI 漏洞”，本质上是老问题换了入口。</p>
+<p><strong>知识点</strong></p><ul>
+<li>HTTP、Cookie、会话与认证授权</li>
+<li>注入类问题的共同本质：数据被当成了指令</li>
+<li>SSRF、越权、敏感信息泄露</li>
+<li>OWASP Top 10 的思路：从攻击面出发看系统</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>PortSwigger Web Security Academy</strong>（免费）：先做 SQL 注入、SSRF、访问控制三组实验</li>
+<li><strong>OWASP Top 10</strong></li>
+<li><strong>MDN Web 文档</strong>：HTTP 部分</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>能用“数据与指令混在一起”这一条，解释 SQL 注入、XSS 和提示注入的共同点与不同点。</p></div>
+<h3 id="02-llm-应用的架构">02 · LLM 应用的架构</h3>
+<p>要攻击或防御一个 agent，先得知道它由哪些部件组成、信任边界在哪里。</p>
+<p><strong>知识点</strong></p><ul>
+<li>system prompt、用户输入、外部内容在上下文中的位置</li>
+<li>RAG 的流程：切分、嵌入、检索、拼接</li>
+<li>工具调用（function calling）与 agent 循环</li>
+<li>Model Context Protocol（MCP）：服务端、工具描述、权限</li>
+<li>记忆与多轮状态</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>OpenAI / Anthropic 的工具调用文档</strong></li>
+<li><strong>Model Context Protocol 规范</strong>（modelcontextprotocol.io）</li>
+<li><strong>Building effective agents</strong>（Anthropic 工程博客）</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>不借助框架，手写一个带两个工具（读网页、发邮件）的最小 agent。</p></div>
+<h3 id="03-威胁模型与攻击">03 · 威胁模型与攻击</h3>
+<p>先分清攻击者能控制什么、想达到什么，才能谈评测和防御。</p>
+<p><strong>知识点</strong></p><ul>
+<li>直接提示注入与越狱</li>
+<li>间接提示注入：恶意内容藏在网页、邮件、文档、工具返回值里</li>
+<li>数据外泄：Markdown 图片外链、工具参数夹带</li>
+<li>工具滥用与“困惑的代理人”（confused deputy）</li>
+<li>MCP 工具投毒：恶意的工具描述</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Not what you've signed up for</strong>（Greshake et al., AISec 2023）：间接提示注入的奠基论文</li>
+<li><strong>OWASP Top 10 for LLM Applications</strong></li>
+<li><strong>Simon Willison 博客</strong>的 prompt injection 系列</li>
+<li><strong>MITRE ATLAS</strong></li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>对你自己写的 agent 设计 3 种间接注入用例，并记录每种的成功率。</p></div>
+<h3 id="04-评测基准">04 · 评测基准</h3>
+<p>防御有没有用，要在统一的环境里同时测攻击成功率和正常任务的完成率。</p>
+<p><strong>知识点</strong></p><ul>
+<li>攻击成功率（ASR）与任务效用（utility）两个指标</li>
+<li>评测环境：模拟的邮箱、日历、银行等工具</li>
+<li>自适应攻击：针对防御专门设计的攻击</li>
+<li>误拒：防御把正常请求也挡掉了</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>AgentDojo</strong>（Debenedetti et al., NeurIPS 2024 Datasets &amp; Benchmarks）：必读并跑通</li>
+<li><strong>InjecAgent</strong>（Zhan et al., 2024）</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>在 AgentDojo 上跑通一种攻击和一种防御，同时报告 ASR 和效用。</p></div>
+<h3 id="05-防御方法">05 · 防御方法</h3>
+<p>目前没有一种防御能根治提示注入。研究价值在于讲清楚每种防御的代价和边界。</p>
+<p><strong>知识点</strong></p><ul>
+<li>输入过滤与检测模型</li>
+<li>Spotlighting：给外部内容做标记</li>
+<li>指令层级（instruction hierarchy）</li>
+<li>系统层设计：权限最小化、敏感操作人工确认、数据流隔离</li>
+<li>CaMeL：把控制流和数据流分开（Debenedetti et al., 2025）</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Defeating Prompt Injections by Design</strong>（CaMeL，2025）</li>
+<li><strong>Spotlighting</strong>（Hines et al., 2024）</li>
+<li><strong>The Instruction Hierarchy</strong>（Wallace et al., 2024）</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>实现一种防御，报告它让 ASR 降了多少、效用掉了多少、误拒了多少。</p></div>
+<h3 id="06-红队工具与自动化">06 · 红队工具与自动化</h3>
+<p>手工构造用例只能覆盖少数情况，要学会用工具规模化地测。</p>
+<p><strong>知识点</strong></p><ul>
+<li>自动化扫描：garak</li>
+<li>编排红队流程：PyRIT</li>
+<li>用例管理与回归测试：promptfoo</li>
+<li>结果分析：按攻击类型、按工具分类统计</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>garak</strong> 文档</li>
+<li><strong>PyRIT</strong>（Microsoft）文档</li>
+<li><strong>promptfoo</strong> 的 red teaming 指南</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>用一个工具对你的 agent 跑一轮扫描，挑出 3 个真实问题并人工复核。</p></div>
 <h2 id="reading">阅读材料</h2>
 <h3 id="基础">基础</h3><ul>
 <li><strong>OWASP Top 10 for LLM Applications</strong>（以最新版为准，2025 与 2026 版条目有变动）：必读，全部 10 条。这是行业共识的风险地图，你后面所有的选题都能挂在上面。<strong>注意查一下你读到的是哪一版</strong>。</li>
 <li><strong>AgentDojo 官方文档与 benchmark 脚本</strong>：这是你实际要动手的地方。它的设计（动态攻击 + 安全/效用双指标）是现代评测的范本。</li>
 <li><strong>Security Engineering</strong>（Ross Anderson, 3rd ed., 全本免费）：这本不分「系统安全/网络安全」，而是按领域分章。入门先读第 1–3 章（安全工程是什么 / 对手是谁 / 心理学），这是理解一切安全问题的起点。</li>
 <li>前置补课：<strong>MIT 6.1600</strong> 的公开 slides（补认证、访问控制、隔离的基本概念）。</li>
+<li><strong>CS224N</strong>（Stanford）：Transformer 与语言模型基础。</li>
+<li><strong>Anthropic《Building Effective Agents》</strong>：3 小时，讲清 workflow 与 agent 的区别。做实验前必读。</li>
 </ul>
 <h3 id="入门文献">入门文献</h3><div class="table-wrap"><table>
 <thead><tr><th>文献</th><th>链接</th><th>说明</th></tr></thead><tbody>
@@ -177,6 +268,12 @@
 <tr><td>工具调用的权限最小化参考实现</td><td>中</td><td>工程价值高，可开源</td></tr>
 <tr><td>agent memory 污染的攻击与检测</td><td>中高</td><td>2025 年的新方向</td></tr>
 </tbody></table></div>
+<h2 id="explore">自己往下挖</h2><p>不计入考核，只是一些值得试试的方向。做着做着冒出来的问题，往往比这里列的更好。</p><ul>
+<li>把你每天用的一个 AI 工具（浏览器插件、编程助手）的权限和数据流画出来，找出可能被注入的入口。</li>
+<li>收集 20 个公开的提示注入案例，按“攻击者控制什么、造成什么后果”分类。</li>
+<li>比较同一种防御在不同模型上的效果差异。</li>
+<li>读一份 MCP 服务器的源码，评估它的工具描述能否被利用。</li>
+</ul>
 <h2 id="pitfalls">常见坑</h2><ul>
 <li>只在自己的环境和自己的数据上做。不要对线上服务做注入测试——这是明确的法律边界。</li>
 <li>不要发布可直接利用的完整攻击链（尤其针对在用产品）。研究报告里给出原理与缓解即可。</li>
@@ -197,9 +294,8 @@
 <p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
 </footer>
 </main>
-<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#background">研究背景</a></li><li class="lvl2"><a href="#tension">核心张力</a></li><li class="lvl2"><a href="#significance">为什么值得做</a></li><li class="lvl2"><a href="#challenges">核心挑战</a></li><li class="lvl2"><a href="#reading">阅读材料</a></li><li class="lvl3"><a href="#基础">基础</a></li><li class="lvl3"><a href="#入门文献">入门文献</a></li><li class="lvl3"><a href="#进阶文献">进阶文献</a></li><li class="lvl3"><a href="#工具与数据">工具与数据</a></li><li class="lvl2"><a href="#plan">十周安排</a></li><li class="lvl2"><a href="#repro">复现目标</a></li><li class="lvl3"><a href="#最低目标">最低目标</a></li><li class="lvl3"><a href="#加分项">加分项</a></li><li class="lvl2"><a href="#gaps">可以做的切口</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#closing">结语</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#background">研究背景</a></li><li class="lvl2"><a href="#tension">核心张力</a></li><li class="lvl2"><a href="#significance">为什么值得做</a></li><li class="lvl2"><a href="#challenges">核心挑战</a></li><li class="lvl2"><a href="#learn">要学什么</a></li><li class="lvl3"><a href="#01-web-与应用安全基础">01 · Web 与应用安全基础</a></li><li class="lvl3"><a href="#02-llm-应用的架构">02 · LLM 应用的架构</a></li><li class="lvl3"><a href="#03-威胁模型与攻击">03 · 威胁模型与攻击</a></li><li class="lvl3"><a href="#04-评测基准">04 · 评测基准</a></li><li class="lvl3"><a href="#05-防御方法">05 · 防御方法</a></li><li class="lvl3"><a href="#06-红队工具与自动化">06 · 红队工具与自动化</a></li><li class="lvl2"><a href="#reading">阅读材料</a></li><li class="lvl3"><a href="#基础">基础</a></li><li class="lvl3"><a href="#入门文献">入门文献</a></li><li class="lvl3"><a href="#进阶文献">进阶文献</a></li><li class="lvl3"><a href="#工具与数据">工具与数据</a></li><li class="lvl2"><a href="#plan">十周安排</a></li><li class="lvl2"><a href="#repro">复现目标</a></li><li class="lvl3"><a href="#最低目标">最低目标</a></li><li class="lvl3"><a href="#加分项">加分项</a></li><li class="lvl2"><a href="#gaps">可以做的切口</a></li><li class="lvl2"><a href="#explore">自己往下挖</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#closing">结语</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
 </div>
-<script src="../../assets/search-index.js"></script>
-<script src="../../assets/wiki.js"></script>
+<script src="../../assets/wiki.js" data-index="../../assets/search-index.js"></script>
 </body>
 </html>

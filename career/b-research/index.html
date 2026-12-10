@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>B 安全研究 / 二进制 · 原点知识库</title>
-<meta name="description" content="漏洞挖掘与分析、EXP 编写、样本分析。门槛最高，但差异化最强。">
+<meta name="description" content="漏洞挖掘与分析、EXP 编写、样本分析。入门曲线最陡，但差异化最强。">
 <link rel="icon" href="../../assets/favicon.ico">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
@@ -98,10 +98,10 @@
 <nav class="crumbs" aria-label="位置"><ol><nav class="crumbs" aria-label="位置"><ol><li><a href="../../">首页</a></li><li><a href="../../directions/">方向</a></li><li>就业方向</li></ol></nav></ol></nav>
 <article class="content">
 <h1>B 安全研究 / 二进制</h1>
-<p class="lead">漏洞挖掘与分析、EXP 编写、样本分析。门槛最高，但差异化最强。</p>
+<p class="lead">漏洞挖掘与分析、EXP 编写、样本分析。入门曲线最陡，但差异化最强。</p>
 <div class="table-wrap"><table class="info">
-<thead><tr><th>英文名</th><th>本科可入门</th><th>最小可投递作品</th></tr></thead><tbody>
-<tr><td>Security Research</td><td>★★★☆☆ 需要基础</td><td>1 份独立 CVE 分析加 pwn.college 进度</td></tr>
+<thead><tr><th>英文名</th><th>上手难度</th><th>最小可投递作品</th></tr></thead><tbody>
+<tr><td>Security Research</td><td>★★★☆☆ 需要一些基础</td><td>1 份独立 CVE 分析加 pwn.college 进度</td></tr>
 </tbody></table></div>
 <h2 id="daily">日常工作</h2><ul>
 <li>CVE 分析与验证</li>
@@ -114,7 +114,7 @@
 <li><strong>深信服 · 漏洞分析方向</strong><p>跟踪分析热点漏洞，编写 POC/EXP 进行验证和利用；分析重要 Web 应用漏洞或操作系统/协议二进制漏洞，编写详细分析报告；具备代码审计能力。</p></li>
 <li><strong>360 · 校招安全专项</strong><p>对 Web 和二进制漏洞有认知，具备逆向分析能力，熟练使用 IDA / WinDbg / GDB；熟练 C/C++/Python。</p></li>
 </ul>
-<h2 id="observation">岗位共同点</h2><p>门槛最高，且二线厂与初创几乎不设纯研究岗（奇安信、深信服、360 的实验室在北上深杭）。所以——本科阶段不要把 B 当就业主路径，把 B 当「差异化能力」。</p>
+<h2 id="observation">岗位共同点</h2><p>入门曲线最陡，而且二线城市的厂商和初创公司很少设纯研究岗（奇安信、深信服、360 的实验室主要在北上深杭）。想走这条路，就按清晰的路径一步步来：先把用户态利用打扎实，再往漏洞挖掘和进阶方向走。即使最后做的是别的方向，这里练出来的底子也是很强的差异化能力。</p>
 <h2 id="stack">能力清单</h2><div class="table-wrap"><table>
 <thead><tr><th>优先级</th><th>技能</th><th>说明</th></tr></thead><tbody>
 <tr><td>P0</td><td>C/C++ 能读能写；汇编（x86-64）能读</td><td>—</td></tr>
@@ -125,10 +125,105 @@
 <tr><td>P1</td><td>Python + angr/LibAFL 之一</td><td>—</td></tr>
 <tr><td>P2</td><td>内核 / 虚拟化 / 浏览器（选一个深耕）</td><td>—</td></tr>
 </tbody></table></div>
+<h2 id="learn">要学什么</h2>
+<p>这个方向要掌握的内容，按学习顺序排列。每个模块写了为什么要学、学哪些知识点、看什么资料，以及学完应该能做到什么。路径是清楚的，一步步走就能学会；资料只是起点，鼓励你在这之外自己找、自己试。</p>
+<h3 id="01-c-语言与操作系统">01 · C 语言与操作系统</h3>
+<p>二进制安全研究的对象是程序在内存里的真实样子。</p>
+<p><strong>知识点</strong></p><ul>
+<li>C 语言：指针、内存布局、结构体、函数指针</li>
+<li>进程与虚拟内存、系统调用</li>
+<li>动态链接：PLT / GOT、加载器</li>
+<li>glibc 的内存分配器（ptmalloc）</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>CS:APP</strong>：第 3、7、9 章</li>
+<li><strong>CS:APP 配套 lab</strong>：bomb lab、attack lab</li>
+<li><strong>Operating Systems: Three Easy Pieces</strong>（免费）</li>
+<li><strong>MIT 6.S081</strong></li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>独立完成 bomb lab 和 attack lab，能画出一次函数调用的栈帧。</p></div>
+<h3 id="02-汇编与逆向">02 · 汇编与逆向</h3>
+<p>没有源码时，只能从机器码里读出程序逻辑。</p>
+<p><strong>知识点</strong></p><ul>
+<li>x86-64 与 ARM 汇编基础</li>
+<li>调用约定、栈帧、常见编译器模式</li>
+<li>静态逆向：Ghidra、IDA</li>
+<li>动态调试：GDB（配 pwndbg / GEF）、x64dbg</li>
+<li>识别常见数据结构与加密算法</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>pwn.college</strong>：Assembly Crash Course、Reverse Engineering 模块</li>
+<li><strong>Ghidra 官方教程</strong></li>
+<li><strong>crackmes.one</strong>：从低难度开始练</li>
+<li><strong>Compiler Explorer</strong></li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>不看 writeup，逆向出 5 个 crackme 的验证逻辑并写出注册机。</p></div>
+<h3 id="03-漏洞利用">03 · 漏洞利用</h3>
+<p>理解漏洞怎样从“崩溃”变成“控制”，才能评估它的真实危害。</p>
+<p><strong>知识点</strong></p><ul>
+<li>栈溢出与 ROP</li>
+<li>格式化字符串</li>
+<li>堆利用：UAF、double free、tcache、各种 house of</li>
+<li>缓解机制：NX、ASLR、Canary、PIE、RELRO，以及绕过思路</li>
+<li>pwntools 编写 EXP</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>pwn.college</strong>：white belt → blue belt</li>
+<li><strong>Nightmare</strong>：系统化的 pwn 教程</li>
+<li><strong>how2heap</strong>：配合对应 glibc 版本边看边跑</li>
+<li><strong>ROP Emporium</strong></li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>在开启全部缓解机制的条件下，独立完成一道堆利用题并写出完整的分析。</p></div>
+<h3 id="04-漏洞挖掘">04 · 漏洞挖掘</h3>
+<p>研究岗的核心工作是找到新的漏洞。</p>
+<p><strong>知识点</strong></p><ul>
+<li>代码审计：危险函数、数据流、边界条件</li>
+<li>模糊测试：AFL++、libFuzzer、harness 编写</li>
+<li>补丁分析（patch diffing）：从补丁反推漏洞</li>
+<li>变种分析：一个漏洞修了，类似的地方修了吗</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>The Fuzzing Book</strong></li>
+<li><strong>AFL++ 文档</strong></li>
+<li><strong>Google Project Zero 博客</strong>：读 10 篇完整的漏洞分析</li>
+<li><strong>SoK: Eternal War in Memory</strong>（S&amp;P 2013）</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>对一个开源项目做一次 fuzzing 或审计，找到并提交至少一个真实问题。</p></div>
+<h3 id="05-恶意代码分析">05 · 恶意代码分析</h3>
+<p>安全研究岗的另一块日常工作，二线厂商更常见。</p>
+<p><strong>知识点</strong></p><ul>
+<li>静态分析：PE 结构、字符串、导入表、加壳识别</li>
+<li>动态分析：沙箱、行为监控、网络流量</li>
+<li>脱壳与反混淆的基本方法</li>
+<li>写 YARA 规则</li>
+<li>分析报告的写法</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Practical Malware Analysis</strong></li>
+<li><strong>MalwareBazaar</strong>：查看公开样本的元数据与分析报告</li>
+<li><strong>YARA 文档</strong></li>
+<li><strong>ANY.RUN</strong> 等在线沙箱的公开报告</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>基于一份公开分析报告，写出能命中该家族、又不误报常见软件的 YARA 规则。</p></div>
+<h3 id="06-进阶方向">06 · 进阶方向</h3>
+<p>用户态打扎实之后，可以按兴趣往更深处走，每条路都有公开的学习路径。</p>
+<p><strong>知识点</strong></p><ul>
+<li>Linux 内核利用：内核模块、kROP、常见缓解</li>
+<li>浏览器：JavaScript 引擎、JIT 漏洞</li>
+<li>IoT 与固件：提取、仿真、MIPS / ARM</li>
+<li>移动端：Android 应用逆向与 Native 层分析</li>
+<li>Windows 内核与驱动</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>pwn.college</strong>：Kernel 模块</li>
+<li><strong>V8 官方文档</strong>与公开的 n-day 分析</li>
+<li><strong>OWASP MASTG</strong>（移动应用安全测试指南）</li>
+<li><strong>Firmadyne / FirmAE</strong>：固件仿真</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>选一个进阶方向，复现一个公开的 n-day，并写出从补丁到利用的完整过程。</p></div>
 <h2 id="reading">建议阅读</h2><div class="table-wrap"><table>
 <thead><tr><th>资料</th><th>说明</th><th>优先级</th><th>费用</th><th>读哪些</th></tr></thead><tbody>
 <tr><td>Practical Binary Analysis</td><td>Dennis Andriesse, No Starch 2018</td><td>必读</td><td>需购买</td><td>第 1–8 章（格式、反汇编、插桩、符号执行）</td></tr>
-<tr><td>pwn.college</td><td>ASU 出品，模块化自动判题</td><td>必做</td><td>免费</td><td>white belt → blue belt 全部模块</td></tr>
 <tr><td>SoK: Eternal War in Memory</td><td>S&amp;P 2013，内存破坏的完整谱系</td><td>必读</td><td>免费</td><td>全文（这是理解「为什么这么难」的入口）</td></tr>
 <tr><td>SoK: (State of) The Art of War</td><td>S&amp;P 2016，二进制分析技术地图</td><td>必读</td><td>免费</td><td>全文</td></tr>
 <tr><td>CSAPP 第 3 章</td><td>机器级编程（配套 15-213 视频免费）</td><td>推荐</td><td>需购买书/视频免费</td><td>第 3 章</td></tr>
@@ -139,6 +234,8 @@
 <tr><td>Ghidra 官方教程 + 自带示例</td><td>NSA</td><td>必做</td><td>免费</td><td>Book 1–4</td></tr>
 <tr><td>MalwareBazaar 公开样本元数据</td><td>abuse.ch</td><td>查阅</td><td>免费</td><td>只看元数据，不下载运行</td></tr>
 <tr><td>Google Project Zero 博客</td><td>真实漏洞研究记录</td><td>推荐</td><td>免费</td><td>读 5–10 篇完整的漏洞分析</td></tr>
+<tr><td>MIT 6.858</td><td>MIT · 计算机系统安全</td><td>必读</td><td>免费</td><td>前 15 讲论文 + Labs</td></tr>
+<tr><td>CSAPP 15-213</td><td>CMU · 深入理解计算机系统</td><td>推荐</td><td>免费</td><td>第 3/6/9 章 + Bomb/Attack/Malloc</td></tr>
 </tbody></table></div>
 <h2 id="books">书籍</h2><div class="table-wrap"><table>
 <thead><tr><th>书名</th><th>费用</th><th>读哪些</th></tr></thead><tbody>
@@ -174,7 +271,7 @@
 <li>赛事成绩（如果有）</li>
 </ul>
 <h2 id="pitfalls">常见坑</h2><ul>
-<li>本科不要一上来啃浏览器/内核。等打完 pwn.college 全部模块再说。</li>
+<li>浏览器和内核不是不能碰，但要按顺序来：先把 pwn.college 的用户态模块打完，再往深处走。</li>
 <li>别在公开场合发布完整利用链（尤其针对在用产品），走负责任披露。</li>
 <li>别把「逆向破解他人软件」当练习，法律风险明确。</li>
 <li>如果阶段 3 走不通（很正常），转 D 或 A，把 B 的能力当差异化加分项。</li>
@@ -199,9 +296,8 @@
 <p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
 </footer>
 </main>
-<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#daily">日常工作</a></li><li class="lvl2"><a href="#jd">真实岗位要求</a></li><li class="lvl2"><a href="#observation">岗位共同点</a></li><li class="lvl2"><a href="#stack">能力清单</a></li><li class="lvl2"><a href="#reading">建议阅读</a></li><li class="lvl2"><a href="#books">书籍</a></li><li class="lvl2"><a href="#courses">课程与练习</a></li><li class="lvl2"><a href="#stages">阶段路线</a></li><li class="lvl2"><a href="#stage3">阶段 3 的选择</a></li><li class="lvl2"><a href="#explore">自己探索</a></li><li class="lvl2"><a href="#portfolio">最小可投递作品</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#ai">AI 怎么用在研究里</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#daily">日常工作</a></li><li class="lvl2"><a href="#jd">真实岗位要求</a></li><li class="lvl2"><a href="#observation">岗位共同点</a></li><li class="lvl2"><a href="#stack">能力清单</a></li><li class="lvl2"><a href="#learn">要学什么</a></li><li class="lvl3"><a href="#01-c-语言与操作系统">01 · C 语言与操作系统</a></li><li class="lvl3"><a href="#02-汇编与逆向">02 · 汇编与逆向</a></li><li class="lvl3"><a href="#03-漏洞利用">03 · 漏洞利用</a></li><li class="lvl3"><a href="#04-漏洞挖掘">04 · 漏洞挖掘</a></li><li class="lvl3"><a href="#05-恶意代码分析">05 · 恶意代码分析</a></li><li class="lvl3"><a href="#06-进阶方向">06 · 进阶方向</a></li><li class="lvl2"><a href="#reading">建议阅读</a></li><li class="lvl2"><a href="#books">书籍</a></li><li class="lvl2"><a href="#courses">课程与练习</a></li><li class="lvl2"><a href="#stages">阶段路线</a></li><li class="lvl2"><a href="#stage3">阶段 3 的选择</a></li><li class="lvl2"><a href="#explore">自己探索</a></li><li class="lvl2"><a href="#portfolio">最小可投递作品</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#ai">AI 怎么用在研究里</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
 </div>
-<script src="../../assets/search-index.js"></script>
-<script src="../../assets/wiki.js"></script>
+<script src="../../assets/wiki.js" data-index="../../assets/search-index.js"></script>
 </body>
 </html>

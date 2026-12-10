@@ -100,8 +100,8 @@
 <h1>D 应用安全 / 安全开发</h1>
 <p class="lead">能发现漏洞，也能写出修复代码，还能把它接进 CI。</p>
 <div class="table-wrap"><table class="info">
-<thead><tr><th>英文名</th><th>本科可入门</th><th>最小可投递作品</th></tr></thead><tbody>
-<tr><td>Application Security / DevSecOps</td><td>★★★★☆ 较易入门</td><td>1 条 CI 流水线加 1 个已合并的安全修复 PR</td></tr>
+<thead><tr><th>英文名</th><th>上手难度</th><th>最小可投递作品</th></tr></thead><tbody>
+<tr><td>Application Security / DevSecOps</td><td>★★☆☆☆ 较易上手</td><td>1 条 CI 流水线加 1 个已合并的安全修复 PR</td></tr>
 </tbody></table></div>
 <h2 id="daily">日常工作</h2><ul>
 <li>代码审计与白盒扫描运营</li>
@@ -127,6 +127,110 @@
 <tr><td>P2</td><td>DAST / IAST / RASP</td><td>—</td></tr>
 <tr><td>P2</td><td>K8s 安全基线、镜像扫描、供应链签名（cosign/SLSA）</td><td>—</td></tr>
 </tbody></table></div>
+<h2 id="learn">要学什么</h2>
+<p>这个方向要掌握的内容，按学习顺序排列。每个模块写了为什么要学、学哪些知识点、看什么资料，以及学完应该能做到什么。路径是清楚的，一步步走就能学会；资料只是起点，鼓励你在这之外自己找、自己试。</p>
+<h3 id="01-扎实的开发能力">01 · 扎实的开发能力</h3>
+<p>应用安全工程师首先要能写代码、读代码，开发团队才会采纳你的建议。</p>
+<p><strong>知识点</strong></p><ul>
+<li>至少一门主力后端语言：Java、Go 或 Python</li>
+<li>一个主流 Web 框架：Spring Boot、Gin、Django / Flask</li>
+<li>数据库与 ORM、缓存、消息队列的基本用法</li>
+<li>Git 协作：分支、PR、代码评审</li>
+<li>单元测试与集成测试</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>CS50 Web</strong>（Web 开发入门）</li>
+<li>各框架官方教程</li>
+<li><strong>Pro Git</strong>（免费）</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>独立写一个带登录、权限和数据库的小型 Web 应用，部署上线。</p></div>
+<h3 id="02-web-漏洞与安全编码">02 · Web 漏洞与安全编码</h3>
+<p>要能在代码里指出问题，并给出开发能直接用的修复方案。</p>
+<p><strong>知识点</strong></p><ul>
+<li>OWASP Top 10 每一类在代码里的样子</li>
+<li>输入校验、输出编码、参数化查询</li>
+<li>认证与会话：密码存储、JWT、OAuth 2.0 / OIDC</li>
+<li>访问控制：越权的成因与统一鉴权</li>
+<li>常见框架的安全配置</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>PortSwigger Web Security Academy</strong></li>
+<li><strong>OWASP Cheat Sheet Series</strong></li>
+<li><strong>OWASP ASVS</strong>（应用安全验证标准）</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>在自己写的应用里故意埋 5 个漏洞，让同学来找，再逐个修复并说明修法。</p></div>
+<h3 id="03-代码审计与-sast">03 · 代码审计与 SAST</h3>
+<p>大规模地在代码里找问题，要靠工具加人工。</p>
+<p><strong>知识点</strong></p><ul>
+<li>手工审计的路径：从入口到危险函数</li>
+<li>SAST 工具：Semgrep、CodeQL、SonarQube</li>
+<li>写自定义规则，处理误报</li>
+<li>把扫描接入 CI，设置合理的阻断策略</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Semgrep 规则教程</strong></li>
+<li><strong>CodeQL 官方文档</strong></li>
+<li><strong>OWASP Code Review Guide</strong></li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>为一个开源项目配好 Semgrep 扫描，写 3 条自定义规则，并整理出一份误报分析。</p></div>
+<h3 id="04-依赖与供应链安全">04 · 依赖与供应链安全</h3>
+<p>现代应用的大部分代码来自第三方依赖。</p>
+<p><strong>知识点</strong></p><ul>
+<li>SCA：依赖漏洞扫描（Dependabot、OSV-Scanner、Trivy）</li>
+<li>SBOM 的生成与使用</li>
+<li>依赖混淆、typosquatting 等攻击</li>
+<li>签名与来源：Sigstore、SLSA</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>OSV.dev</strong> 与 <strong>OSV-Scanner</strong></li>
+<li><strong>SLSA 规范</strong></li>
+<li><strong>OpenSSF Scorecard</strong></li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>给一个项目接入依赖扫描，评估扫描出的漏洞是否真的可达，并给出升级方案。</p></div>
+<h3 id="05-devsecops-与云原生">05 · DevSecOps 与云原生</h3>
+<p>安全要融入开发流程，而不是上线前查一次。</p>
+<p><strong>知识点</strong></p><ul>
+<li>CI/CD 流水线：GitHub Actions、GitLab CI</li>
+<li>密钥管理：不把密钥写进代码，用密钥扫描工具</li>
+<li>容器安全：Dockerfile 最佳实践、镜像扫描</li>
+<li>Kubernetes 基础与常见错误配置</li>
+<li>IaC 扫描：Checkov、tfsec</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>OWASP DevSecOps Guideline</strong></li>
+<li><strong>Kubernetes 官方文档</strong>：安全部分</li>
+<li><strong>Kubernetes Goat</strong>（漏洞练习环境）</li>
+<li><strong>gitleaks</strong>、<strong>Trivy</strong> 文档</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>为一个项目搭一条流水线，包含 SAST、SCA、密钥扫描和镜像扫描。</p></div>
+<h3 id="06-威胁建模与安全设计">06 · 威胁建模与安全设计</h3>
+<p>在设计阶段发现问题，比上线后修便宜得多。</p>
+<p><strong>知识点</strong></p><ul>
+<li>STRIDE 威胁建模</li>
+<li>数据流图与信任边界</li>
+<li>安全需求与安全评审</li>
+<li>把威胁模型转化为测试用例</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Threat Modeling: Designing for Security</strong>（Shostack）</li>
+<li><strong>OWASP Threat Modeling Cheat Sheet</strong></li>
+<li><strong>OWASP Threat Dragon</strong></li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>对一个真实系统（比如社团的报名系统）做一次威胁建模，输出数据流图和威胁清单。</p></div>
+<h3 id="07-llm-应用安全">07 · LLM 应用安全</h3>
+<p>越来越多的应用接入了大模型，这是需求增长最快的新领域。</p>
+<p><strong>知识点</strong></p><ul>
+<li>提示注入与间接提示注入</li>
+<li>工具调用与 agent 的权限控制</li>
+<li>RAG 中的数据泄露与越权</li>
+<li>输出处理：模型输出也是不可信输入</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>OWASP Top 10 for LLM Applications</strong></li>
+<li><strong>AgentDojo</strong></li>
+<li><strong>garak</strong>、<strong>promptfoo</strong></li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>对一个接入了大模型的应用做安全评审，至少找出一个问题并给出修复方案。</p></div>
 <h2 id="reading">建议阅读</h2><div class="table-wrap"><table>
 <thead><tr><th>资料</th><th>说明</th><th>优先级</th><th>费用</th><th>读哪些</th></tr></thead><tbody>
 <tr><td>OWASP Top 10</td><td>应用安全的共识清单</td><td>必做</td><td>免费</td><td>全部 10 条</td></tr>
@@ -142,6 +246,8 @@
 <tr><td>GitHub Security Lab 的 CodeQL 查询</td><td>真实 CVE 对应的查询</td><td>推荐</td><td>免费</td><td>跟着官方案例学 CodeQL</td></tr>
 <tr><td>sigstore/cosign 文档</td><td>制品签名</td><td>选看</td><td>免费</td><td>做一次真实的镜像签名与验签</td></tr>
 <tr><td>OpenSSF Scorecard</td><td>项目安全实践评分</td><td>推荐</td><td>免费</td><td>跑一遍你们自己的仓库</td></tr>
+<tr><td>MIT 6.031</td><td>MIT · 软件构造</td><td>推荐</td><td>免费</td><td>抽象、规格、测试、并发</td></tr>
+<tr><td>MIT 6.858</td><td>MIT · 计算机系统安全</td><td>必读</td><td>免费</td><td>威胁模型与隔离</td></tr>
 </tbody></table></div>
 <h2 id="books">书籍</h2><div class="table-wrap"><table>
 <thead><tr><th>书名</th><th>费用</th><th>读哪些</th></tr></thead><tbody>
@@ -196,9 +302,8 @@
 <p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
 </footer>
 </main>
-<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#daily">日常工作</a></li><li class="lvl2"><a href="#jd">真实岗位要求</a></li><li class="lvl2"><a href="#observation">岗位共同点</a></li><li class="lvl2"><a href="#stack">能力清单</a></li><li class="lvl2"><a href="#reading">建议阅读</a></li><li class="lvl2"><a href="#books">书籍</a></li><li class="lvl2"><a href="#courses">课程与练习</a></li><li class="lvl2"><a href="#stages">阶段路线</a></li><li class="lvl2"><a href="#explore">自己探索</a></li><li class="lvl2"><a href="#portfolio">最小可投递作品</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#ai">AI 怎么用在应用安全里</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#daily">日常工作</a></li><li class="lvl2"><a href="#jd">真实岗位要求</a></li><li class="lvl2"><a href="#observation">岗位共同点</a></li><li class="lvl2"><a href="#stack">能力清单</a></li><li class="lvl2"><a href="#learn">要学什么</a></li><li class="lvl3"><a href="#01-扎实的开发能力">01 · 扎实的开发能力</a></li><li class="lvl3"><a href="#02-web-漏洞与安全编码">02 · Web 漏洞与安全编码</a></li><li class="lvl3"><a href="#03-代码审计与-sast">03 · 代码审计与 SAST</a></li><li class="lvl3"><a href="#04-依赖与供应链安全">04 · 依赖与供应链安全</a></li><li class="lvl3"><a href="#05-devsecops-与云原生">05 · DevSecOps 与云原生</a></li><li class="lvl3"><a href="#06-威胁建模与安全设计">06 · 威胁建模与安全设计</a></li><li class="lvl3"><a href="#07-llm-应用安全">07 · LLM 应用安全</a></li><li class="lvl2"><a href="#reading">建议阅读</a></li><li class="lvl2"><a href="#books">书籍</a></li><li class="lvl2"><a href="#courses">课程与练习</a></li><li class="lvl2"><a href="#stages">阶段路线</a></li><li class="lvl2"><a href="#explore">自己探索</a></li><li class="lvl2"><a href="#portfolio">最小可投递作品</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#ai">AI 怎么用在应用安全里</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
 </div>
-<script src="../../assets/search-index.js"></script>
-<script src="../../assets/wiki.js"></script>
+<script src="../../assets/wiki.js" data-index="../../assets/search-index.js"></script>
 </body>
 </html>

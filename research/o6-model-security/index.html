@@ -101,7 +101,7 @@
 <p class="lead">对抗样本、梯度泄露、后门——为什么 90% 的「鲁棒防御」其实是无效的。</p>
 <div class="table-wrap"><table class="info">
 <thead><tr><th>类别</th><th>难度</th><th>算力需求</th></tr></thead><tbody>
-<tr><td>sec4AI</td><td>★★★☆☆ 需要基础</td><td>Colab / Kaggle</td></tr>
+<tr><td>sec4AI</td><td>★★★☆☆ 需要一些基础</td><td>Colab / Kaggle</td></tr>
 </tbody></table></div>
 <h2 id="background">研究背景</h2><p>这是「AI 安全」里学术积累最深的一支，时间线可以从 2013 年 Szegedy 等人发现对抗样本算起，到 2015 年 Goodfellow 的 FGSM 给出一个优雅的解释（线性假设），再到 2017 年 Carlini &amp; Wagner 的攻击成为此后所有防御的「及格线」。</p>
 <p>为什么这个方向值得学：它建立了「AI 安全」的方法学范式——攻击要有威胁模型、防御要在自适应攻击下评估、结论要可复现。这套范式现在被搬到 LLM 安全、agent 安全上。</p>
@@ -120,12 +120,104 @@
 <li><strong>后门检测的「军备竞赛」</strong><p>后门检测方法层出不穷，但每种都有对应的绕过。没有一个通用的检测器——这个现实本身就是值得研究的问题。</p></li>
 <li><strong>算力限制</strong><p>对抗训练、大规模后门实验都需要 GPU 小时。Colab 的 12 小时会话上限、Kaggle 的每周 30 小时额度，决定了你只能做「小规模、多配置」的实验。</p></li>
 </ul>
+<h2 id="learn">要学什么</h2>
+<p>做这个专题需要掌握的内容，按学习顺序排列。不用等全部学完再动手，可以边做边补。每个模块列出的资料只是起点，找到更好的就换，学到哪里觉得有意思，就继续往深处挖。</p>
+<h3 id="01-数学基础">01 · 数学基础</h3>
+<p>对抗样本、隐私攻击都建立在梯度和概率上。公式看不懂，论文就只能读个大概。</p>
+<p><strong>知识点</strong></p><ul>
+<li>线性代数：向量、矩阵、范数（L0 / L2 / L∞）</li>
+<li>微积分：梯度、链式法则、雅可比</li>
+<li>概率与统计：条件概率、似然、假设检验</li>
+<li>优化：梯度下降、约束优化、投影</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>3Blue1Brown · 线性代数的本质</strong></li>
+<li><strong>MIT 18.06</strong>（Gilbert Strang，线性代数）</li>
+<li><strong>Mathematics for Machine Learning</strong>（Deisenroth 等，免费 PDF）：第 2–6 章</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>能手推一个两层网络的反向传播，并解释 L∞ 约束下的投影是什么操作。</p></div>
+<h3 id="02-深度学习基础">02 · 深度学习基础</h3>
+<p>要攻击和防御模型，先得能自己训练模型，并知道训练里哪些环节会出问题。</p>
+<p><strong>知识点</strong></p><ul>
+<li>反向传播、优化器、学习率调度</li>
+<li>CNN 与 ResNet</li>
+<li>数据增强、正则化、过拟合</li>
+<li>在 Kaggle / Colab 上训练：checkpoint、断点续训、显存管理</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>动手学深度学习</strong>（d2l.ai）</li>
+<li><strong>Stanford CS231n</strong></li>
+<li><strong>PyTorch 官方教程</strong></li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>在 Kaggle 上从零训练一个 CIFAR-10 的 ResNet-18，测试精度达到 90% 左右。</p></div>
+<h3 id="03-对抗样本与鲁棒性">03 · 对抗样本与鲁棒性</h3>
+<p>这是模型安全里最成熟的一块，评测规范也最清楚。</p>
+<p><strong>知识点</strong></p><ul>
+<li>威胁模型：白盒与黑盒，Lp 范数约束</li>
+<li>FGSM、PGD、C&amp;W 攻击</li>
+<li>对抗训练</li>
+<li>迁移攻击与查询攻击</li>
+<li>鲁棒性评测：AutoAttack、RobustBench</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Explaining and Harnessing Adversarial Examples</strong>（Goodfellow et al., 2015）</li>
+<li><strong>Towards Deep Learning Models Resistant to Adversarial Attacks</strong>（Madry et al., 2018）</li>
+<li><strong>On Evaluating Adversarial Robustness</strong>（Carlini et al., 2019）</li>
+<li><strong>RobustBench</strong> 排行榜与模型库</li>
+<li>工具：<strong>torchattacks</strong>、<strong>Adversarial Robustness Toolbox</strong></li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>复现 PGD 攻击和对抗训练，同时报告干净精度和鲁棒精度。</p></div>
+<h3 id="04-数据投毒与后门">04 · 数据投毒与后门</h3>
+<p>训练数据和预训练模型都可能被动手脚，而且很难察觉。</p>
+<p><strong>知识点</strong></p><ul>
+<li>BadNets 式后门：触发器 + 目标标签</li>
+<li>干净标签攻击</li>
+<li>投毒比例与攻击成功率的关系</li>
+<li>防御：Neural Cleanse、谱特征（Spectral Signatures）、微调与剪枝</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>BadNets</strong>（Gu et al., 2017）</li>
+<li><strong>Neural Cleanse</strong>（Wang et al., S&amp;P 2019）</li>
+<li><strong>BackdoorBench</strong> 基准与代码</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>在 CIFAR-10 上植入一个后门，再用一种防御检测或去除它，报告两边的数字。</p></div>
+<h3 id="05-隐私攻击与防御">05 · 隐私攻击与防御</h3>
+<p>模型会记住训练数据。能否推断、能否提取，是可以量化的问题。</p>
+<p><strong>知识点</strong></p><ul>
+<li>成员推断攻击：影子模型、LiRA</li>
+<li>模型反演与属性推断</li>
+<li>训练数据提取（针对语言模型）</li>
+<li>差分隐私与 DP-SGD，隐私预算 ε 的含义</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Membership Inference Attacks Against Machine Learning Models</strong>（Shokri et al., S&amp;P 2017）</li>
+<li><strong>Membership Inference Attacks From First Principles</strong>（Carlini et al., S&amp;P 2022）</li>
+<li><strong>Extracting Training Data from Large Language Models</strong>（Carlini et al., USENIX Security 2021）</li>
+<li><strong>Opacus</strong>（PyTorch 差分隐私库）</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>对一个自己训练的模型做成员推断，并用 DP-SGD 训练一个对照模型比较效果。</p></div>
+<h3 id="06-评测的严谨性">06 · 评测的严谨性</h3>
+<p>模型安全领域有大量“防御被很快攻破”的例子，原因多半是评测不充分。</p>
+<p><strong>知识点</strong></p><ul>
+<li>梯度遮蔽：防御看起来有效，其实只是让梯度失效</li>
+<li>自适应攻击：攻击者知道防御细节</li>
+<li>多次运行、报告方差和置信区间</li>
+<li>公平比较：相同的模型、数据和扰动预算</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Obfuscated Gradients Give a False Sense of Security</strong>（Athalye et al., ICML 2018）</li>
+<li><strong>On Adaptive Attacks to Adversarial Example Defenses</strong>（Tramèr et al., NeurIPS 2020）</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>对自己实现的防御设计一次自适应攻击，说明防御在什么条件下会失效。</p></div>
 <h2 id="reading">阅读材料</h2>
 <h3 id="基础">基础</h3><ul>
 <li><strong>A Graduate Course in Applied Cryptography</strong>（Boneh &amp; Shoup, v0.6, 免费 draft）：读第 1–9 章（对称加密、消息完整性、认证加密）。隐私研究必须建立在严格的密码学定义上，否则会把「加密了」当成「安全了」。</li>
 <li><strong>Dan Boneh 在线密码学课</strong>（免费）：如果时间紧，看这个比读 900 页书快。</li>
 <li><strong>PyTorch 官方教程</strong>：能跑通训练循环即可，不需要精通。</li>
 <li><strong>Building Secure and Reliable Systems</strong>（Google，全本免费）：重点读第 5 章（Design for Least Privilege）、第 6 章（Design for Understandability）、第 14 章（Deploying Code）、第 15 章（Investigating Systems）、第 16 章（Disaster Planning）、第 17 章（Crisis Management）。</li>
+<li><strong>CS229</strong>（Stanford）：机器学习理论，对抗样本需要理解模型内部。</li>
+<li><strong>CS231n</strong>（Stanford）：视觉模型的攻防大多在这类模型上做。</li>
+<li><strong>MIT 6.1600</strong>：密码学与安全理论基础，隐私部分需要。</li>
 </ul>
 <h3 id="入门文献">入门文献</h3><div class="table-wrap"><table>
 <thead><tr><th>文献</th><th>链接</th><th>说明</th></tr></thead><tbody>
@@ -176,6 +268,11 @@
 <tr><td>后门在微调中的存活率</td><td>中</td><td>与 O7 交叉，供应链视角</td></tr>
 <tr><td>小模型上的对抗训练性价比</td><td>低</td><td>对资源受限场景有实际价值</td></tr>
 </tbody></table></div>
+<h2 id="explore">自己往下挖</h2><p>不计入考核，只是一些值得试试的方向。做着做着冒出来的问题，往往比这里列的更好。</p><ul>
+<li>挑一个 RobustBench 上的模型，看它在你自己拍的照片上还鲁棒吗。</li>
+<li>换不同的触发器形状和位置，观察后门成功率怎么变。</li>
+<li>比较同一个模型在不同训练轮数下的成员推断风险。</li>
+</ul>
 <h2 id="pitfalls">常见坑</h2><ul>
 <li>必须做自适应攻击，否则结论无效——这是这个方向最常见的错误（也是最多论文的错误）。</li>
 <li>需要 GPU：Colab/Kaggle 够跑 MNIST/CIFAR，不够跑 ImageNet 或 LLM。立项书里必须写清「我训练什么规模的模型」。</li>
@@ -196,9 +293,8 @@
 <p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
 </footer>
 </main>
-<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#background">研究背景</a></li><li class="lvl2"><a href="#tension">核心张力</a></li><li class="lvl2"><a href="#significance">为什么值得做</a></li><li class="lvl2"><a href="#challenges">核心挑战</a></li><li class="lvl2"><a href="#reading">阅读材料</a></li><li class="lvl3"><a href="#基础">基础</a></li><li class="lvl3"><a href="#入门文献">入门文献</a></li><li class="lvl3"><a href="#进阶文献">进阶文献</a></li><li class="lvl3"><a href="#工具与数据">工具与数据</a></li><li class="lvl2"><a href="#plan">十周安排</a></li><li class="lvl2"><a href="#repro">复现目标</a></li><li class="lvl3"><a href="#最低目标">最低目标</a></li><li class="lvl3"><a href="#加分项">加分项</a></li><li class="lvl2"><a href="#gaps">可以做的切口</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#closing">结语</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#background">研究背景</a></li><li class="lvl2"><a href="#tension">核心张力</a></li><li class="lvl2"><a href="#significance">为什么值得做</a></li><li class="lvl2"><a href="#challenges">核心挑战</a></li><li class="lvl2"><a href="#learn">要学什么</a></li><li class="lvl3"><a href="#01-数学基础">01 · 数学基础</a></li><li class="lvl3"><a href="#02-深度学习基础">02 · 深度学习基础</a></li><li class="lvl3"><a href="#03-对抗样本与鲁棒性">03 · 对抗样本与鲁棒性</a></li><li class="lvl3"><a href="#04-数据投毒与后门">04 · 数据投毒与后门</a></li><li class="lvl3"><a href="#05-隐私攻击与防御">05 · 隐私攻击与防御</a></li><li class="lvl3"><a href="#06-评测的严谨性">06 · 评测的严谨性</a></li><li class="lvl2"><a href="#reading">阅读材料</a></li><li class="lvl3"><a href="#基础">基础</a></li><li class="lvl3"><a href="#入门文献">入门文献</a></li><li class="lvl3"><a href="#进阶文献">进阶文献</a></li><li class="lvl3"><a href="#工具与数据">工具与数据</a></li><li class="lvl2"><a href="#plan">十周安排</a></li><li class="lvl2"><a href="#repro">复现目标</a></li><li class="lvl3"><a href="#最低目标">最低目标</a></li><li class="lvl3"><a href="#加分项">加分项</a></li><li class="lvl2"><a href="#gaps">可以做的切口</a></li><li class="lvl2"><a href="#explore">自己往下挖</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#closing">结语</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
 </div>
-<script src="../../assets/search-index.js"></script>
-<script src="../../assets/wiki.js"></script>
+<script src="../../assets/wiki.js" data-index="../../assets/search-index.js"></script>
 </body>
 </html>

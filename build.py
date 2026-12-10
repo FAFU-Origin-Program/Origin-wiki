@@ -113,7 +113,7 @@ RELATED = {
 }
 RELATED_MAX = 8
 
-EASE = {1: '最容易入门', 2: '较易入门', 3: '需要基础', 4: '较难', 5: '很难'}
+EASE = {1: '最容易上手', 2: '较易上手', 3: '需要一些基础', 4: '较难', 5: '很难'}
 
 # 各就业方向的一句话作品要求，取自主站 data.ts（career.json 里的是详细清单）
 PORTFOLIO_SHORT = {
@@ -333,7 +333,7 @@ def expand_block(name, path):
             href = rel(path, '/research/%s/' % t['slug'])
             rows.append(['<a href="%s">%s</a>' % (href, e(t['id'])),
                          '<a href="%s">%s</a>' % (href, e(t['title'])), e(t['kind']),
-                         stars(t['difficultyLabel']), e(t['compute']), e(t['tagline'])])
+                         stars(t['difficulty']), e(t['compute']), e(t['tagline'])])
         return table(['编号', '专题', '类别', '难度', '算力需求', '主要内容'], rows, 'index')
     if name == 'career-table':
         rows = []
@@ -341,8 +341,8 @@ def expand_block(name, path):
             href = rel(path, '/career/%s/' % d['slug'])
             rows.append(['<a href="%s">%s</a>' % (href, e(d['id'])),
                          '<a href="%s">%s</a>' % (href, e(d['title'])), e(d['enTitle']),
-                         stars(d['level']), e(PORTFOLIO_SHORT.get(d['slug'], '；'.join(d['portfolio']))), e(d['tagline'])])
-        return table(['编号', '方向', '英文名', '本科可入门', '最小可投递作品', '主要内容'], rows, 'index')
+                         stars(6 - d['level']), e(PORTFOLIO_SHORT.get(d['slug'], '；'.join(d['portfolio']))), e(d['tagline'])])
+        return table(['编号', '方向', '英文名', '上手难度', '最小可投递作品', '主要内容'], rows, 'index')
     if name == 'rules':
         out = ['<p>%s</p>' % e(RULES['intro'])]
         for section in RULES['sections']:
@@ -406,8 +406,25 @@ def related_block(key, path):
 # 方向页（由主站的 research.json / career.json 生成）
 # ---------------------------------------------------------------------------
 
+def learn_block(modules, intro):
+    out = ['<h2 id="learn">要学什么</h2>', '<p>%s</p>' % e(intro)]
+    for i, m in enumerate(modules, 1):
+        out.append('<h3>%02d · %s</h3>' % (i, e(m['name'])))
+        out.append('<p>%s</p>' % inline(m['why']))
+        out.append('<p><strong>知识点</strong></p>' + ul(inline(x) for x in m['points']))
+        out.append('<p><strong>学习资料</strong></p>' + ul(inline(x) for x in m['res']))
+        out.append('<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>%s</p></div>' % inline(m['check']))
+    return '\n'.join(out)
+
+
+LEARN_INTRO_RESEARCH = ('做这个专题需要掌握的内容，按学习顺序排列。不用等全部学完再动手，可以边做边补。'
+                        '每个模块列出的资料只是起点，找到更好的就换，学到哪里觉得有意思，就继续往深处挖。')
+LEARN_INTRO_CAREER = ('这个方向要掌握的内容，按学习顺序排列。每个模块写了为什么要学、学哪些知识点、看什么资料，'
+                      '以及学完应该能做到什么。路径是清楚的，一步步走就能学会；资料只是起点，鼓励你在这之外自己找、自己试。')
+
+
 def research_page(t):
-    n, m = t['difficultyLabel'], t['materials']
+    n, m = t['difficulty'], t['materials']
     parts = [
         '<p class="lead">%s</p>' % e(t['tagline']),
         table(['类别', '难度', '算力需求'], [[e(t['kind']), '%s %s' % (stars(n), EASE.get(n, '')), e(t['compute'])]], 'info'),
@@ -416,6 +433,8 @@ def research_page(t):
         '<h2 id="significance">为什么值得做</h2>' + table(['角度', '说明'], [[e(a), inline(b)] for a, b in t['significance']]),
         '<h2 id="challenges">核心挑战</h2>' + dl_list(t['challenges']),
     ]
+    if t.get('learn'):
+        parts.append(learn_block(t['learn'], LEARN_INTRO_RESEARCH))
     reading = ['<h2 id="reading">阅读材料</h2>', '<h3>基础</h3>' + ul(inline(x) for x in m['basics'])]
     if m.get('intro'):
         reading.append('<h3>入门文献</h3>' + table(['文献', '链接', '说明'], [[inline(c) for c in x] for x in m['intro']]))
@@ -438,6 +457,9 @@ def research_page(t):
         parts.append('\n'.join(block))
     if t.get('gaps'):
         parts.append('<h2 id="gaps">可以做的切口</h2>' + table(['切口', '难度', '说明'], [[inline(c) for c in x] for x in t['gaps']]))
+    if t.get('explore'):
+        parts.append('<h2 id="explore">自己往下挖</h2><p>不计入考核，只是一些值得试试的方向。做着做着冒出来的问题，往往比这里列的更好。</p>'
+                     + ul(inline(x) for x in t['explore']))
     if t.get('pitfalls'):
         parts.append('<h2 id="pitfalls">常见坑</h2>' + ul(inline(x) for x in t['pitfalls']))
     if t.get('closing'):
@@ -455,8 +477,8 @@ def career_page(d):
     parts = [
         '<h1>%s</h1>' % e(title),
         '<p class="lead">%s</p>' % e(d['tagline']),
-        table(['英文名', '本科可入门', '最小可投递作品'],
-              [[e(d['enTitle']), '%s %s' % (stars(d['level']), EASE.get(level, '')), e(PORTFOLIO_SHORT.get(d['slug'], ''))]], 'info'),
+        table(['英文名', '上手难度', '最小可投递作品'],
+              [[e(d['enTitle']), '%s %s' % (stars(level), EASE.get(level, '')), e(PORTFOLIO_SHORT.get(d['slug'], ''))]], 'info'),
         '<h2 id="daily">日常工作</h2>' + ul(e(x) for x in d['daily']),
     ]
     if d.get('jd'):
@@ -465,6 +487,8 @@ def career_page(d):
         parts.append('<h2 id="observation">岗位共同点</h2><p>%s</p>' % inline(d['observation']))
     if d.get('stack'):
         parts.append('<h2 id="stack">能力清单</h2>' + table(['优先级', '技能', '说明'], [[e(a), e(b), inline(c)] for a, b, c in d['stack']]))
+    if d.get('learn'):
+        parts.append(learn_block(d['learn'], LEARN_INTRO_CAREER))
     if d.get('reading'):
         parts.append('<h2 id="reading">建议阅读</h2>' + table(
             ['资料', '说明', '优先级', '费用', '读哪些'], [[inline(c) for c in x] for x in d['reading']]))
@@ -623,8 +647,7 @@ LAYOUT = '''<!doctype html>
 </main>
 {toc}
 </div>
-<script src="{search_index}"></script>
-<script src="{js}"></script>
+<script src="{js}" data-index="{search_index}"></script>
 </body>
 </html>
 '''

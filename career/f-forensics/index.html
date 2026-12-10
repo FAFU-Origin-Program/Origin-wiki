@@ -100,8 +100,8 @@
 <h1>F 电子数据取证 / DFIR</h1>
 <p class="lead">从设备里取出证据，并让它在法庭上站得住。</p>
 <div class="table-wrap"><table class="info">
-<thead><tr><th>英文名</th><th>本科可入门</th><th>最小可投递作品</th></tr></thead><tbody>
-<tr><td>Digital Forensics</td><td>★★★★☆ 较易入门</td><td>1 份完整取证报告，含证据链记录</td></tr>
+<thead><tr><th>英文名</th><th>上手难度</th><th>最小可投递作品</th></tr></thead><tbody>
+<tr><td>Digital Forensics</td><td>★★☆☆☆ 较易上手</td><td>1 份完整取证报告，含证据链记录</td></tr>
 </tbody></table></div>
 <h2 id="daily">日常工作</h2><ul>
 <li>镜像提取与数据恢复</li>
@@ -129,6 +129,108 @@
 <tr><td>P2</td><td>内存取证、网络取证、云取证</td><td>—</td></tr>
 <tr><td>P2</td><td>反取证（anti-forensics）与对抗</td><td>—</td></tr>
 </tbody></table></div>
+<h2 id="learn">要学什么</h2>
+<p>这个方向要掌握的内容，按学习顺序排列。每个模块写了为什么要学、学哪些知识点、看什么资料，以及学完应该能做到什么。路径是清楚的，一步步走就能学会；资料只是起点，鼓励你在这之外自己找、自己试。</p>
+<h3 id="01-计算机系统基础">01 · 计算机系统基础</h3>
+<p>取证的对象是存储、内存和系统里留下的痕迹，要先知道它们正常的样子。</p>
+<p><strong>知识点</strong></p><ul>
+<li>磁盘与分区：MBR、GPT</li>
+<li>文件系统：NTFS（MFT、日志）、ext4、FAT、APFS</li>
+<li>已删除文件为什么还能恢复</li>
+<li>操作系统启动流程、进程与内存</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>File System Forensic Analysis</strong>（Carrier）</li>
+<li><strong>CS:APP</strong>：第 6、9 章</li>
+<li><strong>The Sleuth Kit 文档</strong></li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>对一个 U 盘镜像，手工解析分区表，并恢复一个已删除的文件。</p></div>
+<h3 id="02-windows-取证">02 · Windows 取证</h3>
+<p>国内案件和企业事件里，Windows 主机最常见。</p>
+<p><strong>知识点</strong></p><ul>
+<li>注册表中的痕迹：用户活动、USB 设备、程序执行</li>
+<li>事件日志</li>
+<li>Prefetch、Amcache、ShimCache、LNK、Jump List</li>
+<li>浏览器痕迹</li>
+<li>时间线的构建</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Eric Zimmerman 工具集</strong>及其文档</li>
+<li><strong>SANS DFIR 海报</strong>（Windows Forensic Analysis）</li>
+<li><strong>Autopsy</strong> 文档</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>对一个公开的 Windows 镜像，还原用户在某一天做了什么，并写成时间线。</p></div>
+<h3 id="03-内存取证">03 · 内存取证</h3>
+<p>很多恶意代码只在内存里，关机就没了。</p>
+<p><strong>知识点</strong></p><ul>
+<li>内存获取的方法与注意事项</li>
+<li>Volatility 3 的常用插件</li>
+<li>进程、网络连接、注入代码的识别</li>
+<li>从内存中提取凭据与密钥</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Volatility 3 文档</strong></li>
+<li><strong>The Art of Memory Forensics</strong></li>
+<li><strong>MemLabs</strong>（内存取证练习）</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>用 Volatility 分析一份公开内存镜像，找出恶意进程及其网络连接。</p></div>
+<h3 id="04-移动端与新型设备">04 · 移动端与新型设备</h3>
+<p>手机是很多案件的核心证据来源。</p>
+<p><strong>知识点</strong></p><ul>
+<li>Android 与 iOS 的数据存储结构</li>
+<li>SQLite 数据库分析：聊天、通话、定位</li>
+<li>应用数据的解析</li>
+<li>备份文件的分析</li>
+<li>物联网、车机等新型设备</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>ALEAPP / iLEAPP</strong>（开源移动取证解析工具）</li>
+<li><strong>DB Browser for SQLite</strong></li>
+<li><strong>OWASP MASTG</strong>：了解应用数据存储方式</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>对一份公开的 Android 镜像，提取聊天记录和定位信息并整理成报告。</p></div>
+<h3 id="05-网络与云取证">05 · 网络与云取证</h3>
+<p>证据越来越多地在网络流量、服务器和云端。</p>
+<p><strong>知识点</strong></p><ul>
+<li>流量分析：Wireshark、Zeek、NetworkMiner</li>
+<li>Web 服务器日志分析</li>
+<li>云平台日志：操作审计、访问日志</li>
+<li>电子邮件头分析</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Malware-Traffic-Analysis.net</strong></li>
+<li><strong>CyberDefenders</strong>：网络取证题</li>
+<li>各云平台的审计日志文档</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>从一份流量包中还原出被传输的文件，并说明传输双方和时间。</p></div>
+<h3 id="06-证据规范与报告">06 · 证据规范与报告</h3>
+<p>取证结果要经得起质疑。程序不规范，证据就可能无效。</p>
+<p><strong>知识点</strong></p><ul>
+<li>证据获取与保全：写保护、哈希校验</li>
+<li>证据链（chain of custody）</li>
+<li>电子数据取证的相关规定与国家标准</li>
+<li>鉴定意见书与取证报告的写法</li>
+<li>出庭与质证的基本要求</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>《关于办理刑事案件收集提取和审查判断电子数据若干问题的规定》</strong></li>
+<li><strong>NIST SP 800-86</strong>（取证技术整合指南）</li>
+<li><strong>司法鉴定技术规范</strong>中电子数据部分</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>为一次模拟取证写一份完整报告，包含证据清单、哈希值、分析过程和结论。</p></div>
+<h3 id="07-比赛与练习">07 · 比赛与练习</h3>
+<p>取证比赛题目贴近实战，是检验能力最直接的方式。</p>
+<p><strong>知识点</strong></p><ul>
+<li>美亚杯、盘古石杯、长安杯等取证赛事</li>
+<li>CTF 中的取证与隐写题</li>
+<li>公开的取证挑战与镜像</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>CyberDefenders</strong></li>
+<li><strong>DFIR Madness</strong></li>
+<li><strong>Digital Corpora</strong>（公开取证镜像）</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>完整做完一套往年取证赛题，并写出每道题的解题思路。</p></div>
 <h2 id="reading">建议阅读</h2><div class="table-wrap"><table>
 <thead><tr><th>资料</th><th>说明</th><th>优先级</th><th>费用</th><th>读哪些</th></tr></thead><tbody>
 <tr><td>NIST SP 800-86</td><td>取证流程标准</td><td>必读</td><td>免费</td><td>全文（不长）</td></tr>
@@ -144,6 +246,8 @@
 <tr><td>DFIR 报告公开样例</td><td>真实报告</td><td>推荐</td><td>免费</td><td>读 5 份，学证据链怎么写</td></tr>
 <tr><td>SANS DFIR 免费白皮书</td><td>官方</td><td>选看</td><td>免费</td><td>挑你关心的设备类型</td></tr>
 <tr><td>Mobile Forensic 相关公开论文</td><td>综述</td><td>选看</td><td>免费</td><td>了解 Android / iOS 提取方法</td></tr>
+<tr><td>MIT 6.858</td><td>MIT · 计算机系统安全</td><td>选看</td><td>免费</td><td>系统与隔离讲次</td></tr>
+<tr><td>CSAPP 15-213</td><td>CMU · 深入理解计算机系统</td><td>推荐</td><td>免费</td><td>第 9 章（虚拟内存）对内存取证有用</td></tr>
 </tbody></table></div>
 <h2 id="books">书籍</h2><div class="table-wrap"><table>
 <thead><tr><th>书名</th><th>费用</th><th>读哪些</th></tr></thead><tbody>
@@ -197,9 +301,8 @@
 <p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
 </footer>
 </main>
-<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#daily">日常工作</a></li><li class="lvl2"><a href="#jd">真实岗位要求</a></li><li class="lvl2"><a href="#observation">岗位共同点</a></li><li class="lvl2"><a href="#stack">能力清单</a></li><li class="lvl2"><a href="#reading">建议阅读</a></li><li class="lvl2"><a href="#books">书籍</a></li><li class="lvl2"><a href="#courses">课程与练习</a></li><li class="lvl2"><a href="#stages">阶段路线</a></li><li class="lvl2"><a href="#explore">自己探索</a></li><li class="lvl2"><a href="#portfolio">最小可投递作品</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#ai">AI 怎么用在取证里</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#daily">日常工作</a></li><li class="lvl2"><a href="#jd">真实岗位要求</a></li><li class="lvl2"><a href="#observation">岗位共同点</a></li><li class="lvl2"><a href="#stack">能力清单</a></li><li class="lvl2"><a href="#learn">要学什么</a></li><li class="lvl3"><a href="#01-计算机系统基础">01 · 计算机系统基础</a></li><li class="lvl3"><a href="#02-windows-取证">02 · Windows 取证</a></li><li class="lvl3"><a href="#03-内存取证">03 · 内存取证</a></li><li class="lvl3"><a href="#04-移动端与新型设备">04 · 移动端与新型设备</a></li><li class="lvl3"><a href="#05-网络与云取证">05 · 网络与云取证</a></li><li class="lvl3"><a href="#06-证据规范与报告">06 · 证据规范与报告</a></li><li class="lvl3"><a href="#07-比赛与练习">07 · 比赛与练习</a></li><li class="lvl2"><a href="#reading">建议阅读</a></li><li class="lvl2"><a href="#books">书籍</a></li><li class="lvl2"><a href="#courses">课程与练习</a></li><li class="lvl2"><a href="#stages">阶段路线</a></li><li class="lvl2"><a href="#explore">自己探索</a></li><li class="lvl2"><a href="#portfolio">最小可投递作品</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#ai">AI 怎么用在取证里</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
 </div>
-<script src="../../assets/search-index.js"></script>
-<script src="../../assets/wiki.js"></script>
+<script src="../../assets/wiki.js" data-index="../../assets/search-index.js"></script>
 </body>
 </html>

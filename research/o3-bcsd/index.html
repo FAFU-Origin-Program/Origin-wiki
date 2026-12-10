@@ -101,7 +101,7 @@
 <p class="lead">判断两段机器码是不是同一个东西，并量化换编译器后还剩多少能力。</p>
 <div class="table-wrap"><table class="info">
 <thead><tr><th>类别</th><th>难度</th><th>算力需求</th></tr></thead><tbody>
-<tr><td>AI4Sec</td><td>★★★☆☆ 需要基础</td><td>Colab / Kaggle</td></tr>
+<tr><td>AI4Sec</td><td>★★★☆☆ 需要一些基础</td><td>Colab / Kaggle</td></tr>
 </tbody></table></div>
 <h2 id="background">研究背景</h2><p>二进制代码相似性检测（BCSD）回答一个问题：两段机器码是不是「同一个东西」？这个看似简单的问题支撑着很多安全任务：漏洞搜索（某个 CVE 的补丁已发布，但大量 IoT 固件还带旧版本）、恶意代码家族归因、软件成分分析、补丁差分。</p>
 <p>为什么难：同一份源码，换个编译器（GCC / Clang / MSVC）、换个优化级别（-O0 / -O2 / -O3 / LTO）、换个架构（x86 / ARM / MIPS），生成的机器码差异极大——指令重排、内联展开、向量化、寄存器分配全都变了。传统的图匹配方法又慢又不准。</p>
@@ -120,12 +120,99 @@
 <li><strong>跨架构迁移</strong><p>x86 上训练的模型，在 ARM 固件上表现如何？这个问题对 IoT 安全至关重要，但跨架构的标注数据稀缺。</p></li>
 <li><strong>算力（你们的现实）</strong><p>训练一个 Transformer 级模型需要 GPU 小时数。Colab/Kaggle 的免费额度够做「小规模、单任务、可复现」的实验，不够做「从头预训练」。所以选题要绕开「训练大模型」，转向「测量与分析」。</p></li>
 </ul>
+<h2 id="learn">要学什么</h2>
+<p>做这个专题需要掌握的内容，按学习顺序排列。不用等全部学完再动手，可以边做边补。每个模块列出的资料只是起点，找到更好的就换，学到哪里觉得有意思，就继续往深处挖。</p>
+<h3 id="01-汇编与可执行文件">01 · 汇编与可执行文件</h3>
+<p>二进制相似性研究的输入是机器码。读不懂汇编，就看不出模型学到的是语义还是表面特征。</p>
+<p><strong>知识点</strong></p><ul>
+<li>x86-64 常用指令、寄存器、调用约定（System V）</li>
+<li>ELF 结构：节、段、符号表、重定位</li>
+<li>编译优化等级（O0–O3）对代码形态的影响：内联、循环展开、尾调用</li>
+<li>不同编译器（gcc / clang）、不同架构（x86 / ARM）生成代码的差异</li>
+<li>函数边界识别为什么难</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>CS:APP</strong>：第 3 章（机器级表示）、第 7 章（链接）</li>
+<li><strong>Compiler Explorer</strong>（godbolt.org）：同一段代码切换编译器和优化等级对照着看</li>
+<li><strong>pwn.college</strong>：Assembly Crash Course 模块</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>对同一个函数，能把 gcc -O0 与 clang -O2 的汇编逐段对应回源码。</p></div>
+<h3 id="02-逆向工具与特征提取">02 · 逆向工具与特征提取</h3>
+<p>所有方法都从“把二进制变成结构化数据”开始，这一步的质量决定上限。</p>
+<p><strong>知识点</strong></p><ul>
+<li>Ghidra、IDA Free、radare2 的基本使用</li>
+<li>反汇编、CFG 提取、调用图</li>
+<li>用脚本批量导出：Ghidra headless、IDAPython 或 angr</li>
+<li>指令归一化：立即数、地址、寄存器怎么处理</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Ghidra 官方教程</strong>与自带的 GhidraClass 课程</li>
+<li><strong>angr 文档</strong>：CFG 与 knowledge base 部分</li>
+<li><strong>BinKit</strong>（Kim et al., TSE 2022）：看它如何批量生成跨编译器的数据集</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>写一个脚本，从一个二进制中批量导出所有函数的指令序列和 CFG。</p></div>
+<h3 id="03-机器学习基础">03 · 机器学习基础</h3>
+<p>要会训练模型、调试训练，也要能判断指标是不是可信。</p>
+<p><strong>知识点</strong></p><ul>
+<li>监督学习、损失函数、过拟合与正则化</li>
+<li>训练集 / 验证集 / 测试集划分</li>
+<li>嵌入、相似度（余弦、欧氏）</li>
+<li>对比学习与孪生网络，难负样本</li>
+<li>检索指标：Recall@K、MRR、AUC</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>动手学深度学习</strong>（d2l.ai，免费）：前 10 章</li>
+<li><strong>PyTorch 官方教程</strong></li>
+<li><strong>Stanford CS231n</strong> 讲义：训练技巧部分</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>用 PyTorch 实现一个孪生网络，在玩具数据上跑通对比损失并画出训练曲线。</p></div>
+<h3 id="04-序列模型与图神经网络">04 · 序列模型与图神经网络</h3>
+<p>主流 BCSD 方法要么把指令当序列，要么把 CFG 当图。</p>
+<p><strong>知识点</strong></p><ul>
+<li>Transformer 编码器与预训练（掩码语言模型）</li>
+<li>汇编的分词方式</li>
+<li>图神经网络：消息传递、GCN、GAT、图级读出</li>
+<li>序列和图两种表示各自擅长什么</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Stanford CS224W</strong>（图机器学习，讲义与视频公开）</li>
+<li><strong>PyTorch Geometric 文档</strong>与示例</li>
+<li><strong>The Illustrated Transformer</strong>（Jay Alammar）</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>用 GNN 为 CFG 生成函数嵌入，并在一个小数据集上算出 Recall@1。</p></div>
+<h3 id="05-代表方法与基准">05 · 代表方法与基准</h3>
+<p>先站在已有工作的肩膀上，知道各方法的设定差异，再谈改进。</p>
+<p><strong>知识点</strong></p><ul>
+<li>Gemini（Xu et al., CCS 2017）：CFG + 图嵌入</li>
+<li>Asm2Vec（Ding et al., S&amp;P 2019）：无监督的汇编表示</li>
+<li>SAFE、jTrans（ISSTA 2022）等基于序列的方法</li>
+<li>统一基准：How Machine Learning Is Solving the Binary Function Similarity Problem（Marcelli et al., USENIX Security 2022）</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Marcelli et al. 2022</strong> 论文与开源基准仓库：必读</li>
+<li>上面各方法的原论文与开源实现</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>在 Marcelli 基准的一个子集上复现一个方法，结果与论文的差距能解释清楚。</p></div>
+<h3 id="06-实验设计">06 · 实验设计</h3>
+<p>这个方向很多“提升”来自数据划分和池大小的变化，而不是方法本身。</p>
+<p><strong>知识点</strong></p><ul>
+<li>去重：同一函数的不同编译产物不能同时出现在训练集和测试集</li>
+<li>跨编译器、跨优化等级、跨架构分别划分</li>
+<li>候选池大小如何影响 Recall@K</li>
+<li>控制变量：一次只改一个因素</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Dos and Don'ts of Machine Learning in Computer Security</strong>（Arp et al., USENIX Security 2022）</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>设计一组控制变量实验，只改变一个编译选项，量化它对指标的影响。</p></div>
 <h2 id="reading">阅读材料</h2>
 <h3 id="基础">基础</h3><ul>
 <li><strong>Practical Binary Analysis</strong>（Dennis Andriesse, 2018，全书 13 章）：读第 1–6 章建立 ELF 格式、反汇编与基本分析；插桩在第 9 章、符号执行在第 12–13 章，按需再读。这是唯一一本「从格式讲到插桩」的实操手册。注意：需购买或借阅。</li>
 <li><strong>OSTEP</strong>（免费）：读第 15–24 章（内存）、第 36–40 章（I/O 与文件）。理解二进制在内存里的布局，才理解为什么某些漏洞模式在不同优化级别下表现不同。</li>
 <li><strong>angr 官方文档与示例</strong>：符号执行是「理解二进制语义」的另一条路，与 ML 路线互补。</li>
 <li>前置补课：<strong>CSAPP (15-213)</strong> 第 3 章（机器级编程），配套视频免费（每学期约 27–28 讲）；<strong>pwn.college</strong> 建立程序/内存直觉。</li>
+<li><strong>CSAPP 15-213</strong>（CMU）第 3 章：机器级编程，二进制分析的前提。</li>
+<li><strong>CS143</strong>（Stanford）：编译原理。理解源码怎么变成机器码，才知道为什么难比对。</li>
 </ul>
 <h3 id="入门文献">入门文献</h3><div class="table-wrap"><table>
 <thead><tr><th>文献</th><th>链接</th><th>说明</th></tr></thead><tbody>
@@ -177,6 +264,11 @@
 <tr><td>函数边界识别误差的传导</td><td>中高</td><td>上游误差分析，很少有人做</td></tr>
 <tr><td>小模型 vs 大模型在低算力下的性价比</td><td>中</td><td>对工业部署有直接价值</td></tr>
 </tbody></table></div>
+<h2 id="explore">自己往下挖</h2><p>不计入考核，只是一些值得试试的方向。做着做着冒出来的问题，往往比这里列的更好。</p><ul>
+<li>把同一个函数的十几种编译产物放在一起，看看模型给出的相似度排序是否符合直觉。</li>
+<li>故意在测试集中混入“只改了常量”的函数，检验模型是否只记住了表面特征。</li>
+<li>找一个真实的漏洞函数，试着在不同固件里把它搜出来。</li>
+</ul>
 <h2 id="pitfalls">常见坑</h2><ul>
 <li>只分析你自己编译的程序、开源软件、或公开数据集。逆向他人商业软件并发布结果有法律风险，明确禁止。</li>
 <li>必须说明数据切分方式，否则你的高分会被人怀疑是泄漏。</li>
@@ -197,9 +289,8 @@
 <p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
 </footer>
 </main>
-<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#background">研究背景</a></li><li class="lvl2"><a href="#tension">核心张力</a></li><li class="lvl2"><a href="#significance">为什么值得做</a></li><li class="lvl2"><a href="#challenges">核心挑战</a></li><li class="lvl2"><a href="#reading">阅读材料</a></li><li class="lvl3"><a href="#基础">基础</a></li><li class="lvl3"><a href="#入门文献">入门文献</a></li><li class="lvl3"><a href="#进阶文献">进阶文献</a></li><li class="lvl3"><a href="#工具与数据">工具与数据</a></li><li class="lvl2"><a href="#plan">十周安排</a></li><li class="lvl2"><a href="#repro">复现目标</a></li><li class="lvl3"><a href="#最低目标">最低目标</a></li><li class="lvl3"><a href="#加分项">加分项</a></li><li class="lvl2"><a href="#gaps">可以做的切口</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#closing">结语</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#background">研究背景</a></li><li class="lvl2"><a href="#tension">核心张力</a></li><li class="lvl2"><a href="#significance">为什么值得做</a></li><li class="lvl2"><a href="#challenges">核心挑战</a></li><li class="lvl2"><a href="#learn">要学什么</a></li><li class="lvl3"><a href="#01-汇编与可执行文件">01 · 汇编与可执行文件</a></li><li class="lvl3"><a href="#02-逆向工具与特征提取">02 · 逆向工具与特征提取</a></li><li class="lvl3"><a href="#03-机器学习基础">03 · 机器学习基础</a></li><li class="lvl3"><a href="#04-序列模型与图神经网络">04 · 序列模型与图神经网络</a></li><li class="lvl3"><a href="#05-代表方法与基准">05 · 代表方法与基准</a></li><li class="lvl3"><a href="#06-实验设计">06 · 实验设计</a></li><li class="lvl2"><a href="#reading">阅读材料</a></li><li class="lvl3"><a href="#基础">基础</a></li><li class="lvl3"><a href="#入门文献">入门文献</a></li><li class="lvl3"><a href="#进阶文献">进阶文献</a></li><li class="lvl3"><a href="#工具与数据">工具与数据</a></li><li class="lvl2"><a href="#plan">十周安排</a></li><li class="lvl2"><a href="#repro">复现目标</a></li><li class="lvl3"><a href="#最低目标">最低目标</a></li><li class="lvl3"><a href="#加分项">加分项</a></li><li class="lvl2"><a href="#gaps">可以做的切口</a></li><li class="lvl2"><a href="#explore">自己往下挖</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#closing">结语</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
 </div>
-<script src="../../assets/search-index.js"></script>
-<script src="../../assets/wiki.js"></script>
+<script src="../../assets/wiki.js" data-index="../../assets/search-index.js"></script>
 </body>
 </html>

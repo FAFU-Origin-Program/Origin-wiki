@@ -101,7 +101,7 @@
 <p class="lead">你下载的模型，怎么证明它没被动过？</p>
 <div class="table-wrap"><table class="info">
 <thead><tr><th>类别</th><th>难度</th><th>算力需求</th></tr></thead><tbody>
-<tr><td>sec4AI</td><td>★★★★☆ 较难</td><td>零</td></tr>
+<tr><td>sec4AI</td><td>★★☆☆☆ 较易上手</td><td>零</td></tr>
 </tbody></table></div>
 <h2 id="background">研究背景</h2><p>软件供应链安全的思想源头，是 Ken Thompson 1984 年的图灵奖演讲《Reflections on Trusting Trust》：他演示了如何在编译器里植入后门，使得即使你审计了所有源码、重新编译，后门依然存在——因为后门在编译器里，而编译器是你信任的。</p>
 <p>四十年后，这个问题以更大的规模重现：现代软件项目平均依赖几百个开源包，AI 项目还要额外依赖预训练模型、数据集、Tokenizer、推理框架。你下载一个 HuggingFace 模型，本质上是信任了一串你无法验证的东西：这个模型是用什么数据训练的？它有没有被植入后门？它的权重文件有没有被改过？它的许可证允许你这么用吗？</p>
@@ -121,12 +121,101 @@
 <li><strong>恶意模型的检测</strong><p>一个被植入后门的模型，在正常输入上表现完全正常。你无法通过「跑一遍看看」来判断。目前的检测方法都有局限。</p></li>
 <li><strong>生态测量的伦理与合规</strong><p>大规模抓取 HuggingFace 元数据是允许的（公开信息），但发布「某某模型缺许可证」这类结论要谨慎——可能对具体维护者造成负面影响。聚合统计 + 不点名是安全边界。</p></li>
 </ul>
+<h2 id="learn">要学什么</h2>
+<p>做这个专题需要掌握的内容，按学习顺序排列。不用等全部学完再动手，可以边做边补。每个模块列出的资料只是起点，找到更好的就换，学到哪里觉得有意思，就继续往深处挖。</p>
+<h3 id="01-软件供应链基础">01 · 软件供应链基础</h3>
+<p>模型供应链的很多问题，在软件供应链里早就出现过，也有现成的应对框架。</p>
+<p><strong>知识点</strong></p><ul>
+<li>依赖管理与依赖树</li>
+<li>常见攻击：typosquatting、依赖混淆、维护者账号被盗</li>
+<li>SBOM：组件清单</li>
+<li>签名与来源证明：Sigstore、SLSA</li>
+<li>安全评分：OpenSSF Scorecard</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>SLSA 规范</strong>（slsa.dev）</li>
+<li><strong>Sigstore 文档</strong></li>
+<li><strong>OpenSSF Scorecard</strong></li>
+<li><strong>Backstabber's Knife Collection</strong>（Ohm et al., DIMVA 2020）：开源包供应链攻击的综述</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>给一个 Python 项目生成 SBOM，跑一次 Scorecard，并解读评分低的几项。</p></div>
+<h3 id="02-模型序列化格式">02 · 模型序列化格式</h3>
+<p>加载模型就可能执行代码，问题出在序列化格式上。</p>
+<p><strong>知识点</strong></p><ul>
+<li>pickle 的原理：opcode、__reduce__ 为什么能执行任意代码</li>
+<li>PyTorch 的 .pt / .bin 格式，torch.load 的 weights_only 参数</li>
+<li>safetensors 的设计：只存张量，不存代码</li>
+<li>GGUF、ONNX、Keras（Lambda 层）各自的风险</li>
+<li>trust_remote_code 意味着什么</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Python pickle 官方文档</strong>：开头的安全警告和 pickletools 模块</li>
+<li><strong>safetensors 文档</strong></li>
+<li><strong>Hugging Face Hub 文档</strong>：Pickle Scanning 一节</li>
+<li><strong>fickling</strong>（Trail of Bits）</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>在本机写一个只会打印一行字的 pickle 演示，用 pickletools 反汇编，逐条读懂 opcode。</p></div>
+<h3 id="03-模型仓库生态">03 · 模型仓库生态</h3>
+<p>研究对象是真实的模型仓库，要能规模化地获取和整理数据。</p>
+<p><strong>知识点</strong></p><ul>
+<li>Hugging Face Hub 的组织方式：模型、数据集、Space</li>
+<li>model card、许可证、下载量、点赞数</li>
+<li>用 huggingface_hub API 批量获取元数据</li>
+<li>只下载元数据和文件列表，避免下载大文件</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>huggingface_hub 文档</strong>：HfApi 部分</li>
+<li><strong>Model Cards for Model Reporting</strong>（Mitchell et al., 2019）</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>用 API 抓取 1000 个模型的元数据，统计各种文件格式的占比。</p></div>
+<h3 id="04-扫描工具与检测">04 · 扫描工具与检测</h3>
+<p>现有扫描器能挡住多少、会漏掉什么，本身就是一个可测量的问题。</p>
+<p><strong>知识点</strong></p><ul>
+<li>基于黑名单的扫描：picklescan</li>
+<li>ModelScan（Protect AI）</li>
+<li>静态分析 pickle：fickling</li>
+<li>已知的绕过方式与扫描器的局限</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>picklescan</strong>、<strong>ModelScan</strong>、<strong>fickling</strong> 的文档与源码</li>
+<li>Hugging Face 与各安全厂商公开的恶意模型分析文章</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>用 3 个扫描器检查同一批样本，列出它们结论不一致的地方并解释原因。</p></div>
+<h3 id="05-测量研究方法">05 · 测量研究方法</h3>
+<p>这个专题的主要产出是一份可信的测量，方法上的严谨比新算法更重要。</p>
+<p><strong>知识点</strong></p><ul>
+<li>抽样：怎样选样本才有代表性</li>
+<li>时间快照：记录采集时间，便于复查</li>
+<li>去重与归一化</li>
+<li>统计口径要写清楚</li>
+<li>伦理：不上传恶意模型，发现问题走负责任披露</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Dos and Don'ts of Machine Learning in Computer Security</strong>（Arp et al., USENIX Security 2022）</li>
+<li>安全顶会上的大规模测量论文：读它们的“数据采集”与“伦理”章节</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>写一份采集方案：样本来源、抽样方法、采集时间、统计口径，以及发现问题时的处理流程。</p></div>
+<h3 id="06-模型层面的风险">06 · 模型层面的风险</h3>
+<p>即使文件格式安全，模型本身也可能被植入后门或被篡改。</p>
+<p><strong>知识点</strong></p><ul>
+<li>预训练模型中的后门，以及它在微调后能否存活</li>
+<li>权重篡改与完整性校验</li>
+<li>量化、转换格式后行为是否一致</li>
+<li>模型签名：Sigstore model-transparency、OpenSSF 模型签名规范</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>sigstore/model-transparency</strong></li>
+<li><strong>BadNets</strong>（Gu et al., 2017）：后门的基本概念</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>对同一个模型的原版和量化版，设计一组测试检查它们的行为是否一致。</p></div>
 <h2 id="reading">阅读材料</h2>
 <h3 id="基础">基础</h3><ul>
 <li><strong>SLSA 规范</strong> 与 <strong>in-toto 证明框架</strong>：必读。这是工业界正在执行的标准。理解「provenance 到底证明什么、不证明什么」，是本方向的认知地基。</li>
 <li><strong>CycloneDX ML-BOM 权威指南</strong>：必读。它定义了「一个模型的 BOM 应该包含哪些字段」——这就是你测量的字段表。</li>
 <li><strong>OWASP AIBOM Generator</strong>：现成的工具，能对 HuggingFace 模型生成 AIBOM 并给出完整性评分。你的实验可以基于它。</li>
 <li><strong>Building Secure and Reliable Systems</strong>（Google，全本免费）：重点读第 5 章（Design for Least Privilege）、第 6 章（Design for Understandability）、第 14 章（Deploying Code）、第 15 章（Investigating Systems）、第 16 章（Disaster Planning）、第 17 章（Crisis Management）。</li>
+<li><strong>CS336</strong>（Stanford）数据部分：理解训练数据从哪来。</li>
+<li><strong>MIT 6.858</strong>（MIT）：供应链与隔离，选相关讲次。</li>
 </ul>
 <h3 id="入门文献">入门文献</h3><div class="table-wrap"><table>
 <thead><tr><th>文献</th><th>链接</th><th>说明</th></tr></thead><tbody>
@@ -176,6 +265,11 @@
 <tr><td>你们协会工具链的依赖风险画像</td><td>低</td><td>真实、可用、能直接落地</td></tr>
 <tr><td>后门在微调中的存活率测量</td><td>中高</td><td>与 O6 交叉，需要 GPU</td></tr>
 </tbody></table></div>
+<h2 id="explore">自己往下挖</h2><p>不计入考核，只是一些值得试试的方向。做着做着冒出来的问题，往往比这里列的更好。</p><ul>
+<li>挑 50 个下载量很高的模型，看看有多少还在用 pickle 格式，作者有没有提供 safetensors 版本。</li>
+<li>追踪一个热门模型的衍生版本（微调、量化、合并），画出它的“家谱”。</li>
+<li>比较 Hugging Face 与其他模型平台在安全机制上的差异。</li>
+</ul>
 <h2 id="pitfalls">常见坑</h2><ul>
 <li>不要下载/运行来路不明的恶意包或恶意模型。只做元数据分析，或在隔离容器里做且不联网。</li>
 <li>不发布可定位到具体维护者的负面结论。用聚合统计，不点名。</li>
@@ -196,9 +290,8 @@
 <p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
 </footer>
 </main>
-<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#background">研究背景</a></li><li class="lvl2"><a href="#tension">核心张力</a></li><li class="lvl2"><a href="#significance">为什么值得做</a></li><li class="lvl2"><a href="#challenges">核心挑战</a></li><li class="lvl2"><a href="#reading">阅读材料</a></li><li class="lvl3"><a href="#基础">基础</a></li><li class="lvl3"><a href="#入门文献">入门文献</a></li><li class="lvl3"><a href="#进阶文献">进阶文献</a></li><li class="lvl3"><a href="#工具与数据">工具与数据</a></li><li class="lvl2"><a href="#plan">十周安排</a></li><li class="lvl2"><a href="#repro">复现目标</a></li><li class="lvl3"><a href="#最低目标">最低目标</a></li><li class="lvl3"><a href="#加分项">加分项</a></li><li class="lvl2"><a href="#gaps">可以做的切口</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#closing">结语</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#background">研究背景</a></li><li class="lvl2"><a href="#tension">核心张力</a></li><li class="lvl2"><a href="#significance">为什么值得做</a></li><li class="lvl2"><a href="#challenges">核心挑战</a></li><li class="lvl2"><a href="#learn">要学什么</a></li><li class="lvl3"><a href="#01-软件供应链基础">01 · 软件供应链基础</a></li><li class="lvl3"><a href="#02-模型序列化格式">02 · 模型序列化格式</a></li><li class="lvl3"><a href="#03-模型仓库生态">03 · 模型仓库生态</a></li><li class="lvl3"><a href="#04-扫描工具与检测">04 · 扫描工具与检测</a></li><li class="lvl3"><a href="#05-测量研究方法">05 · 测量研究方法</a></li><li class="lvl3"><a href="#06-模型层面的风险">06 · 模型层面的风险</a></li><li class="lvl2"><a href="#reading">阅读材料</a></li><li class="lvl3"><a href="#基础">基础</a></li><li class="lvl3"><a href="#入门文献">入门文献</a></li><li class="lvl3"><a href="#进阶文献">进阶文献</a></li><li class="lvl3"><a href="#工具与数据">工具与数据</a></li><li class="lvl2"><a href="#plan">十周安排</a></li><li class="lvl2"><a href="#repro">复现目标</a></li><li class="lvl3"><a href="#最低目标">最低目标</a></li><li class="lvl3"><a href="#加分项">加分项</a></li><li class="lvl2"><a href="#gaps">可以做的切口</a></li><li class="lvl2"><a href="#explore">自己往下挖</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#closing">结语</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
 </div>
-<script src="../../assets/search-index.js"></script>
-<script src="../../assets/wiki.js"></script>
+<script src="../../assets/wiki.js" data-index="../../assets/search-index.js"></script>
 </body>
 </html>

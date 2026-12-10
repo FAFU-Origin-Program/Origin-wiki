@@ -101,7 +101,7 @@
 <p class="lead">让模型生成能打进程序深处的输入，而不是从空种子开始乱变异。</p>
 <div class="table-wrap"><table class="info">
 <thead><tr><th>类别</th><th>难度</th><th>算力需求</th></tr></thead><tbody>
-<tr><td>AI4Sec</td><td>★★★★☆ 较难</td><td>本地 CPU</td></tr>
+<tr><td>AI4Sec</td><td>★★☆☆☆ 较易上手</td><td>本地 CPU</td></tr>
 </tbody></table></div>
 <h2 id="background">研究背景</h2><p>模糊测试（fuzzing）是过去十年最成功的漏洞发现技术：它不需要理解程序语义，只需要不停地喂输入、看有没有崩。AFL 在 2013 年之后把「覆盖率引导」做成了工程标准，随后十年学术界沿着几个方向不断加码：能量调度、变异策略、语法与结构感知、定向模糊测试。</p>
 <p>到 2020 年前后，这个方向似乎已经「卷到头」了：AFL++ 把散落各处的改进打包成可用工具（WOOT'20），LibAFL 把模糊测试拆成可复用的模块（CCS'22），工程上已经足够成熟。</p>
@@ -121,12 +121,101 @@
 <li><strong>crash 去重与根因归因</strong><p>同一个 bug 可能产生上千个 crash。去重靠栈回溯哈希，但栈回溯会受 ASLR、编译器优化、调用路径影响。更深的问题是：这个 crash 属于已知 CVE 还是新的？</p></li>
 <li><strong>算力与时间（你们特有）</strong><p>模糊测试是「时间换成果」的技术。一次有意义的对照实验至少需要 24 小时 × 若干配置。你们没有服务器，只能在本地跑——这需要更聪明的实验设计（缩短时间预算、减少目标数、用公开的 FuzzBench 数据做交叉验证）。</p></li>
 </ul>
+<h2 id="learn">要学什么</h2>
+<p>做这个专题需要掌握的内容，按学习顺序排列。不用等全部学完再动手，可以边做边补。每个模块列出的资料只是起点，找到更好的就换，学到哪里觉得有意思，就继续往深处挖。</p>
+<h3 id="01-模糊测试原理">01 · 模糊测试原理</h3>
+<p>先理解传统 fuzzer 为什么有效、卡在哪里，才知道 LLM 能帮上什么忙。</p>
+<p><strong>知识点</strong></p><ul>
+<li>覆盖率引导：边覆盖、位图、新路径的判定</li>
+<li>种子队列、能量调度、变异算子（位翻转、算术、拼接、字典）</li>
+<li>crash 与 hang 的判定，sanitizer 的作用</li>
+<li>为什么覆盖率曲线会变平：校验和、魔数、深层状态</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>The Fuzzing Book</strong>（fuzzingbook.org，免费）：第 1–3 部分</li>
+<li><strong>The Art, Science, and Engineering of Fuzzing: A Survey</strong>（Manès et al., TSE 2019）</li>
+<li><strong>AFL++ 官方文档</strong>：fuzzing_in_depth 一节</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>用 AFL++ 对一个小型解析库跑 24 小时，能解释覆盖率曲线每个阶段为什么是那个形状。</p></div>
+<h3 id="02-编译插桩与-harness">02 · 编译、插桩与 harness</h3>
+<p>fuzzer 只能测到 harness 覆盖到的代码。写 harness 是这个方向最实在的基本功。</p>
+<p><strong>知识点</strong></p><ul>
+<li>编译与链接流程，静态库与动态库</li>
+<li>LLVM 插桩：SanitizerCoverage 在做什么</li>
+<li>libFuzzer harness 的写法：LLVMFuzzerTestOneInput、避免全局状态、持久模式</li>
+<li>ASan、UBSan、MSan 分别抓什么问题</li>
+<li>OSS-Fuzz 的项目结构：Dockerfile、build.sh、harness</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>libFuzzer 文档</strong>（llvm.org/docs/LibFuzzer.html）</li>
+<li><strong>google/fuzzing 教程仓库</strong>：libFuzzer 入门练习</li>
+<li><strong>OSS-Fuzz 文档</strong>：New project guide</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>为一个还没有 harness 的库函数写出 libFuzzer harness，接入 ASan 并跑出覆盖率报告。</p></div>
+<h3 id="03-输入结构与语法">03 · 输入结构与语法</h3>
+<p>很多程序的输入有严格结构，纯随机变异很难越过第一层解析。</p>
+<p><strong>知识点</strong></p><ul>
+<li>上下文无关文法与生成式 fuzz</li>
+<li>结构感知变异：字典、语法树变异、protobuf 描述</li>
+<li>校验和、长度字段、压缩等“卡点”的处理办法</li>
+<li>对比：基于变异、基于生成、两者混合</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>The Fuzzing Book</strong>：Syntactic Fuzzing 部分</li>
+<li><strong>libprotobuf-mutator</strong></li>
+<li><strong>Grammarinator</strong>（基于 ANTLR 文法的生成器）</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>给 JSON 或 INI 写一个文法，比较文法生成与纯变异在相同时间内的覆盖率。</p></div>
+<h3 id="04-用-llm-生成种子与-harness">04 · 用 LLM 生成种子与 harness</h3>
+<p>这是专题的核心：模型在哪一步介入、带来多少收益、花多少钱。</p>
+<p><strong>知识点</strong></p><ul>
+<li>让模型根据格式说明或源码生成种子</li>
+<li>让模型生成 harness，再用编译和覆盖率筛选</li>
+<li>把覆盖率反馈给模型，引导它生成“没覆盖到的”输入</li>
+<li>成本估算：每千条种子、每个 harness 要花多少钱</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>OSS-Fuzz-gen</strong>（google/oss-fuzz-gen）：读它的流程和评测报告</li>
+<li><strong>Fuzz4All</strong>（Xia et al., ICSE 2024）</li>
+<li><strong>TitanFuzz / FuzzGPT</strong> 等用 LLM 测深度学习库的工作</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>用模型生成 100 个种子，与随机种子、语料库种子分别跑 24 小时，比较覆盖率。</p></div>
+<h3 id="05-实验评测">05 · 实验评测</h3>
+<p>fuzzing 结果的随机性很大。跑一次就下结论，是这个方向最常见的错误。</p>
+<p><strong>知识点</strong></p><ul>
+<li>每个配置重复多次，报告中位数和分布</li>
+<li>统计检验：Mann-Whitney U、效应量</li>
+<li>覆盖率和发现 bug 不是一回事</li>
+<li>公开基准：FuzzBench（覆盖率）、Magma（已知 bug）</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Evaluating Fuzz Testing</strong>（Klees et al., CCS 2018）：必读</li>
+<li><strong>FuzzBench</strong> 文档与公开报告</li>
+<li><strong>Magma</strong> 基准论文</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>每组配置至少重复 10 次，报告中位数、四分位数和显著性检验结果。</p></div>
+<h3 id="06-crash-分诊与上报">06 · crash 分诊与上报</h3>
+<p>找到 crash 只是开始。能去重、定位、写清楚报告，结果才有价值。</p>
+<p><strong>知识点</strong></p><ul>
+<li>用栈哈希去重，以及它会漏掉什么</li>
+<li>最小化输入：afl-tmin、afl-cmin</li>
+<li>用 GDB 和 sanitizer 报告定位根因</li>
+<li>初步判断可利用性与严重程度</li>
+<li>怎样给上游写 issue，怎样负责任地披露</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>AFL++ 文档</strong>：afl-tmin、afl-cmin 用法</li>
+<li><strong>OSS-Fuzz</strong> 公开的 bug 报告：看别人怎么写</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>把一个 crash 最小化，定位到源码行，写出一份可以直接提交给上游的 issue。</p></div>
 <h2 id="reading">阅读材料</h2>
 <h3 id="基础">基础</h3><ul>
 <li><strong>The Fuzzing Book</strong>（fuzzingbook.org，全本免费，MIT 代码许可）：这本书不分 Part，是约 37 章平铺。推荐先读第 1–14 章（输入生成、变异、覆盖率、搜索式测试），后面的语法与符号执行部分按需读。</li>
 <li><strong>AFL 技术白皮书</strong>（Zalewski）：20 页讲清了 AFL 的每一个设计取舍（fork server、覆盖率位图、能量调度）。读懂它，你才知道后来的改进都在改什么。</li>
 <li><strong>LibAFL 官方文档与 book</strong>：你要动手就从这开始——它把 fuzzer 拆成可组合的模块，改一个组件比改 AFL 容易十倍。</li>
 <li>前置补课：<strong>pwn.college</strong> 的 program 相关模块，建立「程序在内存里怎么跑」的直觉。</li>
+<li><strong>CSAPP 15-213</strong>（CMU）第 3 章：机器级编程，理解程序在内存里怎么跑。</li>
+<li><strong>CS161</strong>（Berkeley）内存安全章节：缓冲区溢出为什么危险。</li>
 </ul>
 <h3 id="入门文献">入门文献</h3><div class="table-wrap"><table>
 <thead><tr><th>文献</th><th>链接</th><th>说明</th></tr></thead><tbody>
@@ -178,6 +267,12 @@
 <tr><td>crash 去重与 LLM 辅助分类</td><td>中</td><td>直击工业痛点</td></tr>
 <tr><td>针对 Protocol / 文件格式的 LLM grammar 生成</td><td>中高</td><td>与 NDSS'24 那条线对接</td></tr>
 </tbody></table></div>
+<h2 id="explore">自己往下挖</h2><p>不计入考核，只是一些值得试试的方向。做着做着冒出来的问题，往往比这里列的更好。</p><ul>
+<li>找一个 OSS-Fuzz 还没有接入的小项目，试着为它写 harness。</li>
+<li>把不同模型生成的种子画成分布图，看它们偏向输入空间的哪一块。</li>
+<li>盯住 fuzzer 一直过不去的那个分支，手工分析原因，再想想模型能不能帮忙。</li>
+<li>比较“让模型直接写输入”和“让模型写生成器程序”两种做法的效果与成本。</li>
+</ul>
 <h2 id="pitfalls">常见坑</h2><ul>
 <li>别一开始选大目标（浏览器、内核）：crash 太多且难归因，你的 10 周会全花在分诊上。</li>
 <li>必须去重：不报 unique crash 数，只报 crash 数，结论无意义。</li>
@@ -198,9 +293,8 @@
 <p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
 </footer>
 </main>
-<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#background">研究背景</a></li><li class="lvl2"><a href="#tension">核心张力</a></li><li class="lvl2"><a href="#significance">为什么值得做</a></li><li class="lvl2"><a href="#challenges">核心挑战</a></li><li class="lvl2"><a href="#reading">阅读材料</a></li><li class="lvl3"><a href="#基础">基础</a></li><li class="lvl3"><a href="#入门文献">入门文献</a></li><li class="lvl3"><a href="#进阶文献">进阶文献</a></li><li class="lvl3"><a href="#工具与数据">工具与数据</a></li><li class="lvl2"><a href="#plan">十周安排</a></li><li class="lvl2"><a href="#repro">复现目标</a></li><li class="lvl3"><a href="#最低目标">最低目标</a></li><li class="lvl3"><a href="#加分项">加分项</a></li><li class="lvl2"><a href="#gaps">可以做的切口</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#closing">结语</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#background">研究背景</a></li><li class="lvl2"><a href="#tension">核心张力</a></li><li class="lvl2"><a href="#significance">为什么值得做</a></li><li class="lvl2"><a href="#challenges">核心挑战</a></li><li class="lvl2"><a href="#learn">要学什么</a></li><li class="lvl3"><a href="#01-模糊测试原理">01 · 模糊测试原理</a></li><li class="lvl3"><a href="#02-编译插桩与-harness">02 · 编译、插桩与 harness</a></li><li class="lvl3"><a href="#03-输入结构与语法">03 · 输入结构与语法</a></li><li class="lvl3"><a href="#04-用-llm-生成种子与-harness">04 · 用 LLM 生成种子与 harness</a></li><li class="lvl3"><a href="#05-实验评测">05 · 实验评测</a></li><li class="lvl3"><a href="#06-crash-分诊与上报">06 · crash 分诊与上报</a></li><li class="lvl2"><a href="#reading">阅读材料</a></li><li class="lvl3"><a href="#基础">基础</a></li><li class="lvl3"><a href="#入门文献">入门文献</a></li><li class="lvl3"><a href="#进阶文献">进阶文献</a></li><li class="lvl3"><a href="#工具与数据">工具与数据</a></li><li class="lvl2"><a href="#plan">十周安排</a></li><li class="lvl2"><a href="#repro">复现目标</a></li><li class="lvl3"><a href="#最低目标">最低目标</a></li><li class="lvl3"><a href="#加分项">加分项</a></li><li class="lvl2"><a href="#gaps">可以做的切口</a></li><li class="lvl2"><a href="#explore">自己往下挖</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#closing">结语</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
 </div>
-<script src="../../assets/search-index.js"></script>
-<script src="../../assets/wiki.js"></script>
+<script src="../../assets/wiki.js" data-index="../../assets/search-index.js"></script>
 </body>
 </html>

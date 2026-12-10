@@ -57,12 +57,123 @@
           "中文注释、中文变量名、拼音命名的代码，模型表现如何？国内常见框架里的漏洞模式，与论文里的样本有多大差异？这类问题几乎没人做过，而它天然是你的优势。"
         ]
       ],
+      "learn": [
+        {
+          "name": "C/C++ 与内存安全漏洞",
+          "why": "模型给出的每一条“疑似漏洞”，最后都要由你判断真假。看不懂漏洞成因，就没法评估模型。",
+          "points": [
+            "指针、数组越界、栈帧布局、堆分配与释放",
+            "CWE Top 25 里最常见的内存类问题：越界写（CWE-787）、越界读（CWE-125）、释放后使用（CWE-416）、空指针解引用（CWE-476）、整数溢出（CWE-190）",
+            "读懂 AddressSanitizer / UBSan 的报错：哪一行、什么操作、内存从哪里来",
+            "对照 CVE 条目和修复 commit 的 diff，还原“漏洞是什么、补丁修了什么”",
+            "常见的不完整修复：只修了一个调用点、边界条件差一"
+          ],
+          "res": [
+            "**CS:APP**：第 3 章（机器级表示）、第 9 章（虚拟内存与动态内存分配）",
+            "**SEI CERT C Coding Standard**（免费在线）：按规则查，每条都有错误示例和正确写法",
+            "**MITRE CWE Top 25**：每条都读“Demonstrative Examples”",
+            "**NVD / GitHub Security Advisories**：按项目查 CVE，顺着链接找到修复 commit"
+          ],
+          "check": "拿到一个公开 CVE 的补丁 diff，能讲清成因、触发条件，以及补丁为什么有效。"
+        },
+        {
+          "name": "程序分析基础",
+          "why": "LLM 不是唯一的漏洞发现手段。知道静态分析能做什么、为什么会误报，才知道模型应该补在哪里。",
+          "points": [
+            "抽象语法树（AST）、控制流图（CFG）、调用图",
+            "数据流分析与污点分析：source、sink、sanitizer",
+            "过程内与过程间分析，路径敏感与路径不敏感",
+            "误报和漏报从哪里来：别名、间接调用、宏、未建模的库函数",
+            "用查询语言写规则：CodeQL、Semgrep"
+          ],
+          "res": [
+            "**南京大学《软件分析》**（李樾、谭添，课程视频与讲义公开）：前 8 讲",
+            "**CodeQL 官方教程**：先做 C/C++ 的入门示例",
+            "**Semgrep 规则教程**（semgrep.dev/learn）",
+            "**Lessons from Building Static Analysis Tools at Google**（CACM 2018）"
+          ],
+          "check": "写一条 CodeQL 或 Semgrep 规则，在一个小项目上找出某类问题，并统计其中多少是误报。"
+        },
+        {
+          "name": "大模型的原理与使用",
+          "why": "要设计实验，就得知道模型的输出受哪些因素影响，哪些是噪声，哪些是能力。",
+          "points": [
+            "Transformer 的直觉理解：注意力、上下文窗口、token",
+            "采样参数（temperature、top-p）对结果稳定性的影响",
+            "提示设计：few-shot、思维链、角色与约束、结构化输出（JSON Schema）",
+            "长代码怎么喂给模型：切分、检索（RAG）、只给相关函数",
+            "API 计费、速率限制、批量调用与缓存"
+          ],
+          "res": [
+            "**Andrej Karpathy · Neural Networks: Zero to Hero**：至少看到 “Let's build GPT”",
+            "**3Blue1Brown 深度学习系列**：Transformer 与注意力那几集",
+            "**OpenAI / Anthropic 官方 prompt 与结构化输出文档**"
+          ],
+          "check": "写一个脚本：批量把函数交给模型，拿回结构化的判断，并记录每次调用的 token 数和费用。"
+        },
+        {
+          "name": "Agent 与工具编排",
+          "why": "真正有效的系统不是“问一次模型”，而是让模型调用编译器、测试和分析器，再根据结果修正自己。",
+          "points": [
+            "工具调用循环：模型提出动作 → 执行 → 把结果回灌给模型",
+            "把编译错误、测试失败、sanitizer 报告作为反馈",
+            "自我验证与多轮修正，什么时候该停",
+            "AIxCC 决赛队伍的系统架构（CRS）：怎样把 fuzzing、静态分析和 LLM 串在一起"
+          ],
+          "res": [
+            "**AIxCC 决赛队伍公开的 CRS 仓库与技术报告**",
+            "**SWE-agent**（Yang et al., 2024）：读它对“agent 与环境交互界面”的设计",
+            "**SWE-bench**：理解“用真实 issue 评测修复能力”的做法"
+          ],
+          "check": "搭出“候选补丁 → 编译 → 跑测试 → 把错误回灌”的循环，并在 3 个已知 CVE 上跑通。"
+        },
+        {
+          "name": "评测与实验方法",
+          "why": "这个方向最大的问题不是方法不够新，而是评测不可信。",
+          "points": [
+            "数据集怎么构造：从修复 commit 中抽取“漏洞版本 / 修复版本”对",
+            "数据泄漏：模型可能在训练时见过这些 CVE，怎么检查、怎么规避",
+            "precision、recall、F1，以及为什么误报率要单独报告",
+            "谁来判定真阳性、判定标准写在哪里",
+            "可复现：固定模型版本、保存全部 prompt 和原始输出"
+          ],
+          "res": [
+            "**PrimeVul**（Ding et al., ICSE 2025, “Vulnerability Detection with Code Language Models: How Far Are We?”）：重点读它对旧数据集标注问题的分析",
+            "**CVEfixes**、**Big-Vul** 数据集论文：看数据是怎么来的",
+            "**Dos and Don'ts of Machine Learning in Computer Security**（Arp et al., USENIX Security 2022）"
+          ],
+          "check": "给自己的结果画出混淆矩阵，别人照你的文档能跑出同样的数字。"
+        },
+        {
+          "name": "自动修复与补丁验证",
+          "why": "“测试通过”不等于“修对了”。修复方向的研究，大半功夫花在验证上。",
+          "points": [
+            "补丁过拟合：只让测试通过，却没修好真正的问题",
+            "回归测试、差分测试、用 PoC 重新验证",
+            "人工复核清单：语义是否等价、是否引入新问题、是否符合项目风格",
+            "自动修复的经典思路：基于模板、基于搜索、基于学习"
+          ],
+          "res": [
+            "**Automated Program Repair**（Le Goues, Pradel, Roychoudhury, CACM 2019）",
+            "**Defects4J**：看真实 bug 基准是怎么组织的"
+          ],
+          "check": "把模型生成的 10 个补丁人工分成三类：正确、只是通过了测试、错误，并写出判断理由。"
+        }
+      ],
+      "explore": [
+        "挑一个你常用的开源库，找出它近三年的安全修复 commit，看看模型能认出几个。",
+        "同一个实验换一个模型、换一种提示再跑一遍，看结论是否稳定。",
+        "让模型解释它为什么认为有漏洞，再逐条核对解释和代码事实是否一致。",
+        "读一份 AIxCC 决赛队伍的技术报告，画出系统架构图，标出你认为最薄弱的一环。"
+      ],
       "materials": {
         "basics": [
           "**The Fuzzing Book**（fuzzingbook.org，全本免费，20,000+ 行可运行代码）：读第 1–3 部分。理解「自动发现 bug」的全貌，LLM 只是众多输入生成器中的一种。",
           "**Lessons from Building Static Analysis Tools at Google**（CACM 2018）：这是「为什么准确率高的工具没人用」的经典分析。LLM 工具会踩完全一样的坑。",
           "**CodeQL 官方教程**：AI 辅助发现通常需要接静态分析做过滤或补充。",
-          "前置补课：**UCB CS161**（textbook.cs161.org）第 1–3 章，补内存安全与漏洞分类的基础术语。"
+          "前置补课：**UCB CS161**（textbook.cs161.org）第 1–3 章，补内存安全与漏洞分类的基础术语。",
+          "**CS224N**（Stanford）：讲 Transformer 与注意力，理解 LLM 在做什么。B 站有中字。",
+          "**CS336**（Stanford）：从零构建语言模型。想深入理解「模型能读多少代码」就学这门。"
         ],
         "intro": [
           [
@@ -268,12 +379,119 @@
           "模糊测试是「时间换成果」的技术。一次有意义的对照实验至少需要 24 小时 × 若干配置。你们没有服务器，只能在本地跑——这需要更聪明的实验设计（缩短时间预算、减少目标数、用公开的 FuzzBench 数据做交叉验证）。"
         ]
       ],
+      "learn": [
+        {
+          "name": "模糊测试原理",
+          "why": "先理解传统 fuzzer 为什么有效、卡在哪里，才知道 LLM 能帮上什么忙。",
+          "points": [
+            "覆盖率引导：边覆盖、位图、新路径的判定",
+            "种子队列、能量调度、变异算子（位翻转、算术、拼接、字典）",
+            "crash 与 hang 的判定，sanitizer 的作用",
+            "为什么覆盖率曲线会变平：校验和、魔数、深层状态"
+          ],
+          "res": [
+            "**The Fuzzing Book**（fuzzingbook.org，免费）：第 1–3 部分",
+            "**The Art, Science, and Engineering of Fuzzing: A Survey**（Manès et al., TSE 2019）",
+            "**AFL++ 官方文档**：fuzzing_in_depth 一节"
+          ],
+          "check": "用 AFL++ 对一个小型解析库跑 24 小时，能解释覆盖率曲线每个阶段为什么是那个形状。"
+        },
+        {
+          "name": "编译、插桩与 harness",
+          "why": "fuzzer 只能测到 harness 覆盖到的代码。写 harness 是这个方向最实在的基本功。",
+          "points": [
+            "编译与链接流程，静态库与动态库",
+            "LLVM 插桩：SanitizerCoverage 在做什么",
+            "libFuzzer harness 的写法：LLVMFuzzerTestOneInput、避免全局状态、持久模式",
+            "ASan、UBSan、MSan 分别抓什么问题",
+            "OSS-Fuzz 的项目结构：Dockerfile、build.sh、harness"
+          ],
+          "res": [
+            "**libFuzzer 文档**（llvm.org/docs/LibFuzzer.html）",
+            "**google/fuzzing 教程仓库**：libFuzzer 入门练习",
+            "**OSS-Fuzz 文档**：New project guide"
+          ],
+          "check": "为一个还没有 harness 的库函数写出 libFuzzer harness，接入 ASan 并跑出覆盖率报告。"
+        },
+        {
+          "name": "输入结构与语法",
+          "why": "很多程序的输入有严格结构，纯随机变异很难越过第一层解析。",
+          "points": [
+            "上下文无关文法与生成式 fuzz",
+            "结构感知变异：字典、语法树变异、protobuf 描述",
+            "校验和、长度字段、压缩等“卡点”的处理办法",
+            "对比：基于变异、基于生成、两者混合"
+          ],
+          "res": [
+            "**The Fuzzing Book**：Syntactic Fuzzing 部分",
+            "**libprotobuf-mutator**",
+            "**Grammarinator**（基于 ANTLR 文法的生成器）"
+          ],
+          "check": "给 JSON 或 INI 写一个文法，比较文法生成与纯变异在相同时间内的覆盖率。"
+        },
+        {
+          "name": "用 LLM 生成种子与 harness",
+          "why": "这是专题的核心：模型在哪一步介入、带来多少收益、花多少钱。",
+          "points": [
+            "让模型根据格式说明或源码生成种子",
+            "让模型生成 harness，再用编译和覆盖率筛选",
+            "把覆盖率反馈给模型，引导它生成“没覆盖到的”输入",
+            "成本估算：每千条种子、每个 harness 要花多少钱"
+          ],
+          "res": [
+            "**OSS-Fuzz-gen**（google/oss-fuzz-gen）：读它的流程和评测报告",
+            "**Fuzz4All**（Xia et al., ICSE 2024）",
+            "**TitanFuzz / FuzzGPT** 等用 LLM 测深度学习库的工作"
+          ],
+          "check": "用模型生成 100 个种子，与随机种子、语料库种子分别跑 24 小时，比较覆盖率。"
+        },
+        {
+          "name": "实验评测",
+          "why": "fuzzing 结果的随机性很大。跑一次就下结论，是这个方向最常见的错误。",
+          "points": [
+            "每个配置重复多次，报告中位数和分布",
+            "统计检验：Mann-Whitney U、效应量",
+            "覆盖率和发现 bug 不是一回事",
+            "公开基准：FuzzBench（覆盖率）、Magma（已知 bug）"
+          ],
+          "res": [
+            "**Evaluating Fuzz Testing**（Klees et al., CCS 2018）：必读",
+            "**FuzzBench** 文档与公开报告",
+            "**Magma** 基准论文"
+          ],
+          "check": "每组配置至少重复 10 次，报告中位数、四分位数和显著性检验结果。"
+        },
+        {
+          "name": "crash 分诊与上报",
+          "why": "找到 crash 只是开始。能去重、定位、写清楚报告，结果才有价值。",
+          "points": [
+            "用栈哈希去重，以及它会漏掉什么",
+            "最小化输入：afl-tmin、afl-cmin",
+            "用 GDB 和 sanitizer 报告定位根因",
+            "初步判断可利用性与严重程度",
+            "怎样给上游写 issue，怎样负责任地披露"
+          ],
+          "res": [
+            "**AFL++ 文档**：afl-tmin、afl-cmin 用法",
+            "**OSS-Fuzz** 公开的 bug 报告：看别人怎么写"
+          ],
+          "check": "把一个 crash 最小化，定位到源码行，写出一份可以直接提交给上游的 issue。"
+        }
+      ],
+      "explore": [
+        "找一个 OSS-Fuzz 还没有接入的小项目，试着为它写 harness。",
+        "把不同模型生成的种子画成分布图，看它们偏向输入空间的哪一块。",
+        "盯住 fuzzer 一直过不去的那个分支，手工分析原因，再想想模型能不能帮忙。",
+        "比较“让模型直接写输入”和“让模型写生成器程序”两种做法的效果与成本。"
+      ],
       "materials": {
         "basics": [
           "**The Fuzzing Book**（fuzzingbook.org，全本免费，MIT 代码许可）：这本书不分 Part，是约 37 章平铺。推荐先读第 1–14 章（输入生成、变异、覆盖率、搜索式测试），后面的语法与符号执行部分按需读。",
           "**AFL 技术白皮书**（Zalewski）：20 页讲清了 AFL 的每一个设计取舍（fork server、覆盖率位图、能量调度）。读懂它，你才知道后来的改进都在改什么。",
           "**LibAFL 官方文档与 book**：你要动手就从这开始——它把 fuzzer 拆成可组合的模块，改一个组件比改 AFL 容易十倍。",
-          "前置补课：**pwn.college** 的 program 相关模块，建立「程序在内存里怎么跑」的直觉。"
+          "前置补课：**pwn.college** 的 program 相关模块，建立「程序在内存里怎么跑」的直觉。",
+          "**CSAPP 15-213**（CMU）第 3 章：机器级编程，理解程序在内存里怎么跑。",
+          "**CS161**（Berkeley）内存安全章节：缓冲区溢出为什么危险。"
         ],
         "intro": [
           [
@@ -493,12 +711,116 @@
           "训练一个 Transformer 级模型需要 GPU 小时数。Colab/Kaggle 的免费额度够做「小规模、单任务、可复现」的实验，不够做「从头预训练」。所以选题要绕开「训练大模型」，转向「测量与分析」。"
         ]
       ],
+      "learn": [
+        {
+          "name": "汇编与可执行文件",
+          "why": "二进制相似性研究的输入是机器码。读不懂汇编，就看不出模型学到的是语义还是表面特征。",
+          "points": [
+            "x86-64 常用指令、寄存器、调用约定（System V）",
+            "ELF 结构：节、段、符号表、重定位",
+            "编译优化等级（O0–O3）对代码形态的影响：内联、循环展开、尾调用",
+            "不同编译器（gcc / clang）、不同架构（x86 / ARM）生成代码的差异",
+            "函数边界识别为什么难"
+          ],
+          "res": [
+            "**CS:APP**：第 3 章（机器级表示）、第 7 章（链接）",
+            "**Compiler Explorer**（godbolt.org）：同一段代码切换编译器和优化等级对照着看",
+            "**pwn.college**：Assembly Crash Course 模块"
+          ],
+          "check": "对同一个函数，能把 gcc -O0 与 clang -O2 的汇编逐段对应回源码。"
+        },
+        {
+          "name": "逆向工具与特征提取",
+          "why": "所有方法都从“把二进制变成结构化数据”开始，这一步的质量决定上限。",
+          "points": [
+            "Ghidra、IDA Free、radare2 的基本使用",
+            "反汇编、CFG 提取、调用图",
+            "用脚本批量导出：Ghidra headless、IDAPython 或 angr",
+            "指令归一化：立即数、地址、寄存器怎么处理"
+          ],
+          "res": [
+            "**Ghidra 官方教程**与自带的 GhidraClass 课程",
+            "**angr 文档**：CFG 与 knowledge base 部分",
+            "**BinKit**（Kim et al., TSE 2022）：看它如何批量生成跨编译器的数据集"
+          ],
+          "check": "写一个脚本，从一个二进制中批量导出所有函数的指令序列和 CFG。"
+        },
+        {
+          "name": "机器学习基础",
+          "why": "要会训练模型、调试训练，也要能判断指标是不是可信。",
+          "points": [
+            "监督学习、损失函数、过拟合与正则化",
+            "训练集 / 验证集 / 测试集划分",
+            "嵌入、相似度（余弦、欧氏）",
+            "对比学习与孪生网络，难负样本",
+            "检索指标：Recall@K、MRR、AUC"
+          ],
+          "res": [
+            "**动手学深度学习**（d2l.ai，免费）：前 10 章",
+            "**PyTorch 官方教程**",
+            "**Stanford CS231n** 讲义：训练技巧部分"
+          ],
+          "check": "用 PyTorch 实现一个孪生网络，在玩具数据上跑通对比损失并画出训练曲线。"
+        },
+        {
+          "name": "序列模型与图神经网络",
+          "why": "主流 BCSD 方法要么把指令当序列，要么把 CFG 当图。",
+          "points": [
+            "Transformer 编码器与预训练（掩码语言模型）",
+            "汇编的分词方式",
+            "图神经网络：消息传递、GCN、GAT、图级读出",
+            "序列和图两种表示各自擅长什么"
+          ],
+          "res": [
+            "**Stanford CS224W**（图机器学习，讲义与视频公开）",
+            "**PyTorch Geometric 文档**与示例",
+            "**The Illustrated Transformer**（Jay Alammar）"
+          ],
+          "check": "用 GNN 为 CFG 生成函数嵌入，并在一个小数据集上算出 Recall@1。"
+        },
+        {
+          "name": "代表方法与基准",
+          "why": "先站在已有工作的肩膀上，知道各方法的设定差异，再谈改进。",
+          "points": [
+            "Gemini（Xu et al., CCS 2017）：CFG + 图嵌入",
+            "Asm2Vec（Ding et al., S&P 2019）：无监督的汇编表示",
+            "SAFE、jTrans（ISSTA 2022）等基于序列的方法",
+            "统一基准：How Machine Learning Is Solving the Binary Function Similarity Problem（Marcelli et al., USENIX Security 2022）"
+          ],
+          "res": [
+            "**Marcelli et al. 2022** 论文与开源基准仓库：必读",
+            "上面各方法的原论文与开源实现"
+          ],
+          "check": "在 Marcelli 基准的一个子集上复现一个方法，结果与论文的差距能解释清楚。"
+        },
+        {
+          "name": "实验设计",
+          "why": "这个方向很多“提升”来自数据划分和池大小的变化，而不是方法本身。",
+          "points": [
+            "去重：同一函数的不同编译产物不能同时出现在训练集和测试集",
+            "跨编译器、跨优化等级、跨架构分别划分",
+            "候选池大小如何影响 Recall@K",
+            "控制变量：一次只改一个因素"
+          ],
+          "res": [
+            "**Dos and Don'ts of Machine Learning in Computer Security**（Arp et al., USENIX Security 2022）"
+          ],
+          "check": "设计一组控制变量实验，只改变一个编译选项，量化它对指标的影响。"
+        }
+      ],
+      "explore": [
+        "把同一个函数的十几种编译产物放在一起，看看模型给出的相似度排序是否符合直觉。",
+        "故意在测试集中混入“只改了常量”的函数，检验模型是否只记住了表面特征。",
+        "找一个真实的漏洞函数，试着在不同固件里把它搜出来。"
+      ],
       "materials": {
         "basics": [
           "**Practical Binary Analysis**（Dennis Andriesse, 2018，全书 13 章）：读第 1–6 章建立 ELF 格式、反汇编与基本分析；插桩在第 9 章、符号执行在第 12–13 章，按需再读。这是唯一一本「从格式讲到插桩」的实操手册。注意：需购买或借阅。",
           "**OSTEP**（免费）：读第 15–24 章（内存）、第 36–40 章（I/O 与文件）。理解二进制在内存里的布局，才理解为什么某些漏洞模式在不同优化级别下表现不同。",
           "**angr 官方文档与示例**：符号执行是「理解二进制语义」的另一条路，与 ML 路线互补。",
-          "前置补课：**CSAPP (15-213)** 第 3 章（机器级编程），配套视频免费（每学期约 27–28 讲）；**pwn.college** 建立程序/内存直觉。"
+          "前置补课：**CSAPP (15-213)** 第 3 章（机器级编程），配套视频免费（每学期约 27–28 讲）；**pwn.college** 建立程序/内存直觉。",
+          "**CSAPP 15-213**（CMU）第 3 章：机器级编程，二进制分析的前提。",
+          "**CS143**（Stanford）：编译原理。理解源码怎么变成机器码，才知道为什么难比对。"
         ],
         "intro": [
           [
@@ -715,12 +1037,112 @@
           "恶意样本的获取、存储、运行都有法律风险。EMBER 的价值就在于它只提供特征，不提供样本本体——这也是你们应该坚持的边界。"
         ]
       ],
+      "learn": [
+        {
+          "name": "PE 文件与恶意代码基础",
+          "why": "特征从文件结构中来。不了解 PE 结构，就不知道特征代表什么，也看不出模型在“作弊”。",
+          "points": [
+            "PE 格式：头、节表、导入表、导出表、资源",
+            "熵与加壳，常见壳的特征",
+            "常见恶意行为类别：下载器、勒索、窃密、远控",
+            "静态分析与动态分析的区别"
+          ],
+          "res": [
+            "**pefile** 与 **LIEF** 文档：边读边解析一个良性程序",
+            "**Practical Malware Analysis**：第 1–3 章（概念部分）",
+            "**Microsoft PE Format** 官方文档"
+          ],
+          "check": "用 pefile 解析一个良性程序，手工提取 20 个特征，并解释每个特征的含义。"
+        },
+        {
+          "name": "安全的样本处理",
+          "why": "这个专题用公开特征集就能完成。先定好规范，再动手。",
+          "points": [
+            "只使用公开特征与元数据，不下载、不运行活样本",
+            "如果确实需要接触样本：隔离虚拟机、断网、快照",
+            "相关法律边界与学校规定",
+            "公开数据集的来源、标注方式与许可"
+          ],
+          "res": [
+            "**EMBER** 数据集（Anderson & Roth, 2018）",
+            "**BODMAS**（Yang et al., 2021）：带时间戳与家族标签",
+            "**SOREL-20M**：大规模特征集"
+          ],
+          "check": "写一份一页纸的样本处理规范，说明你用什么数据、在哪里处理、不做什么。"
+        },
+        {
+          "name": "经典机器学习",
+          "why": "在恶意代码检测里，树模型仍是很强的基线。先把基线做扎实。",
+          "points": [
+            "特征工程：数值、类别、哈希特征",
+            "树模型：随机森林、LightGBM、XGBoost",
+            "类别不平衡与采样",
+            "ROC、PR 曲线，低误报率下的检出率"
+          ],
+          "res": [
+            "**scikit-learn 用户指南**：模型评估一章",
+            "**LightGBM 文档**",
+            "**EMBER** 官方基线代码"
+          ],
+          "check": "在 EMBER 上训练 LightGBM，报告误报率 0.1% 时的检出率。"
+        },
+        {
+          "name": "概念漂移与时间划分",
+          "why": "恶意代码一直在变。随机划分会严重高估效果。",
+          "points": [
+            "随机划分与按时间划分的差别",
+            "模型老化：效果随时间下降的速度",
+            "漂移检测与再训练策略"
+          ],
+          "res": [
+            "**TESSERACT**（Pendlebury et al., USENIX Security 2019）：必读",
+            "**BODMAS** 论文中的时间分析部分"
+          ],
+          "check": "同一个模型，分别按随机和按时间切分训练集，比较两种结果的差距。"
+        },
+        {
+          "name": "对抗样本与规避",
+          "why": "攻击者会主动绕过检测。要区分“特征空间里能改”和“真实文件里能改”。",
+          "points": [
+            "特征空间攻击与问题空间攻击",
+            "对 PE 文件可行的修改：追加数据、新增节、修改头字段",
+            "可行性约束：改完之后程序还能运行吗",
+            "防御：对抗训练、单调特征、集成"
+          ],
+          "res": [
+            "**Intriguing Properties of Adversarial ML Attacks in the Problem Space**（Pierazzi et al., S&P 2020）",
+            "**secml-malware** 工具库"
+          ],
+          "check": "在特征空间实现一次攻击，并讨论这种修改在真实文件里能否实现。"
+        },
+        {
+          "name": "可解释性与虚假相关",
+          "why": "模型分得准，可能只是因为学到了数据集里的偶然规律。",
+          "points": [
+            "特征重要性与 SHAP",
+            "虚假相关：时间戳、编译器、某个打包工具",
+            "怎样设计实验验证模型真正依赖的是什么"
+          ],
+          "res": [
+            "**SHAP 文档**",
+            "**Dos and Don'ts of Machine Learning in Computer Security**（Arp et al., USENIX Security 2022）：数据偏差部分"
+          ],
+          "check": "用 SHAP 列出模型最依赖的 10 个特征，至少找出一个可疑的虚假相关并验证它。"
+        }
+      ],
+      "explore": [
+        "把检出率按恶意家族拆开，看看哪些家族最容易漏检，再想想为什么。",
+        "只用导入表特征训练一个模型，看它和完整特征模型差多少。",
+        "找一份公开的厂商年度报告，对比你的数据集和真实世界的家族分布。"
+      ],
       "materials": {
         "basics": [
           "**MITRE ATT&CK 框架**：必读，但不是从头读到尾。挑 10 个常见技术理解「攻击者的行为如何被观测到」。这是威胁检测的通用语言。",
           "**Security Engineering**（Ross Anderson, 3rd ed., 全本免费）：这本不分「系统安全/网络安全」，而是按领域分章。入门先读第 1–3 章（安全工程是什么 / 对手是谁 / 心理学），这是理解一切安全问题的起点。",
           "**EMBER 的官方文档与 baseline 代码**：你的实验从它开始。它的特征定义（2381 维）本身就是一份「文件里什么信息有用」的清单。",
-          "前置补课：**Wazuh 或 Elastic 官方文档**（搭一个本地 SIEM），理解真实检测流水线长什么样。"
+          "前置补课：**Wazuh 或 Elastic 官方文档**（搭一个本地 SIEM），理解真实检测流水线长什么样。",
+          "**CS161**（Berkeley）：安全基础全景，先建立术语。",
+          "**CS229**（Stanford）或 **CS231n**：想读懂 ML 部分的理论，这两门够用。"
         ],
         "intro": [
           [
@@ -895,7 +1317,7 @@
       "tagline": "提示注入、工具滥用、记忆污染——当模型变成系统之后，攻击面也变了。",
       "background": [
         "2023 年之前，「AI 安全」主要指对抗样本、模型后门、隐私泄露——研究对象是模型本身。2023 年之后，随着 LLM 被接入工具、被赋予记忆、被做成 agent，「AI 安全」的对象变成了系统：模型 + 工具 + 数据 + 权限 + 用户。",
-        "这个转变的转折点是间接提示注入（Indirect Prompt Injection, IPI）。Greshake 等人 2023 年的工作展示了一件事很朴素但后果严重的事：如果 agent 会读外部内容（网页、邮件、文档），那么这些内容里的文字就可以被当作指令执行。攻击者不需要接触模型，只需要在你 agent 会读到的网页里埋一句话。",
+        "这个转变的转折点是间接提示注入（Indirect Prompt Injection, IPI）。Greshake 等人 2023 年的工作展示了一件很朴素但后果严重的事：如果 agent 会读外部内容（网页、邮件、文档），那么这些内容里的文字就可以被当作指令执行。攻击者不需要接触模型，只需要在你 agent 会读到的网页里埋一句话。",
         "这带来一个结构性问题：LLM 无法可靠区分「数据」和「指令」。传统软件里，代码和数据在不同的内存区域、有不同的执行权限；而在 LLM 里，它们都是 token。这个根本缺陷至今没有优雅的解决方案——所有防御都是缓解（输入过滤、指令隔离、权限最小化、输出校验），而不是根治。",
         "2024–2025 年这个领域完成了「从论文到工程」的转变：OWASP 发布了 LLM Top 10（2023 版起步，2025 版已更新，2026 版也已发布），把风险整理成行业共识的分类；AgentDojo（ETH Zurich）提供了动态的攻防评测环境；InjecAgent（UIUC, ACL Findings 2024）提供了 1054 个测试用例、17 个用户工具、62 个攻击工具，并测了 30 个 agent（ReAct 提示的 GPT-4 有 24% 的攻击成功率）。"
       ],
@@ -936,12 +1358,121 @@
           "中文的注入手法、中文模型的安全对齐程度、中文应用（微信生态、飞书、钉钉）的 agent 集成方式，与英文场景差异很大。这块几乎没有人系统做过。"
         ]
       ],
+      "learn": [
+        {
+          "name": "Web 与应用安全基础",
+          "why": "LLM 应用首先是一个 Web 应用。很多“AI 漏洞”，本质上是老问题换了入口。",
+          "points": [
+            "HTTP、Cookie、会话与认证授权",
+            "注入类问题的共同本质：数据被当成了指令",
+            "SSRF、越权、敏感信息泄露",
+            "OWASP Top 10 的思路：从攻击面出发看系统"
+          ],
+          "res": [
+            "**PortSwigger Web Security Academy**（免费）：先做 SQL 注入、SSRF、访问控制三组实验",
+            "**OWASP Top 10**",
+            "**MDN Web 文档**：HTTP 部分"
+          ],
+          "check": "能用“数据与指令混在一起”这一条，解释 SQL 注入、XSS 和提示注入的共同点与不同点。"
+        },
+        {
+          "name": "LLM 应用的架构",
+          "why": "要攻击或防御一个 agent，先得知道它由哪些部件组成、信任边界在哪里。",
+          "points": [
+            "system prompt、用户输入、外部内容在上下文中的位置",
+            "RAG 的流程：切分、嵌入、检索、拼接",
+            "工具调用（function calling）与 agent 循环",
+            "Model Context Protocol（MCP）：服务端、工具描述、权限",
+            "记忆与多轮状态"
+          ],
+          "res": [
+            "**OpenAI / Anthropic 的工具调用文档**",
+            "**Model Context Protocol 规范**（modelcontextprotocol.io）",
+            "**Building effective agents**（Anthropic 工程博客）"
+          ],
+          "check": "不借助框架，手写一个带两个工具（读网页、发邮件）的最小 agent。"
+        },
+        {
+          "name": "威胁模型与攻击",
+          "why": "先分清攻击者能控制什么、想达到什么，才能谈评测和防御。",
+          "points": [
+            "直接提示注入与越狱",
+            "间接提示注入：恶意内容藏在网页、邮件、文档、工具返回值里",
+            "数据外泄：Markdown 图片外链、工具参数夹带",
+            "工具滥用与“困惑的代理人”（confused deputy）",
+            "MCP 工具投毒：恶意的工具描述"
+          ],
+          "res": [
+            "**Not what you've signed up for**（Greshake et al., AISec 2023）：间接提示注入的奠基论文",
+            "**OWASP Top 10 for LLM Applications**",
+            "**Simon Willison 博客**的 prompt injection 系列",
+            "**MITRE ATLAS**"
+          ],
+          "check": "对你自己写的 agent 设计 3 种间接注入用例，并记录每种的成功率。"
+        },
+        {
+          "name": "评测基准",
+          "why": "防御有没有用，要在统一的环境里同时测攻击成功率和正常任务的完成率。",
+          "points": [
+            "攻击成功率（ASR）与任务效用（utility）两个指标",
+            "评测环境：模拟的邮箱、日历、银行等工具",
+            "自适应攻击：针对防御专门设计的攻击",
+            "误拒：防御把正常请求也挡掉了"
+          ],
+          "res": [
+            "**AgentDojo**（Debenedetti et al., NeurIPS 2024 Datasets & Benchmarks）：必读并跑通",
+            "**InjecAgent**（Zhan et al., 2024）"
+          ],
+          "check": "在 AgentDojo 上跑通一种攻击和一种防御，同时报告 ASR 和效用。"
+        },
+        {
+          "name": "防御方法",
+          "why": "目前没有一种防御能根治提示注入。研究价值在于讲清楚每种防御的代价和边界。",
+          "points": [
+            "输入过滤与检测模型",
+            "Spotlighting：给外部内容做标记",
+            "指令层级（instruction hierarchy）",
+            "系统层设计：权限最小化、敏感操作人工确认、数据流隔离",
+            "CaMeL：把控制流和数据流分开（Debenedetti et al., 2025）"
+          ],
+          "res": [
+            "**Defeating Prompt Injections by Design**（CaMeL，2025）",
+            "**Spotlighting**（Hines et al., 2024）",
+            "**The Instruction Hierarchy**（Wallace et al., 2024）"
+          ],
+          "check": "实现一种防御，报告它让 ASR 降了多少、效用掉了多少、误拒了多少。"
+        },
+        {
+          "name": "红队工具与自动化",
+          "why": "手工构造用例只能覆盖少数情况，要学会用工具规模化地测。",
+          "points": [
+            "自动化扫描：garak",
+            "编排红队流程：PyRIT",
+            "用例管理与回归测试：promptfoo",
+            "结果分析：按攻击类型、按工具分类统计"
+          ],
+          "res": [
+            "**garak** 文档",
+            "**PyRIT**（Microsoft）文档",
+            "**promptfoo** 的 red teaming 指南"
+          ],
+          "check": "用一个工具对你的 agent 跑一轮扫描，挑出 3 个真实问题并人工复核。"
+        }
+      ],
+      "explore": [
+        "把你每天用的一个 AI 工具（浏览器插件、编程助手）的权限和数据流画出来，找出可能被注入的入口。",
+        "收集 20 个公开的提示注入案例，按“攻击者控制什么、造成什么后果”分类。",
+        "比较同一种防御在不同模型上的效果差异。",
+        "读一份 MCP 服务器的源码，评估它的工具描述能否被利用。"
+      ],
       "materials": {
         "basics": [
           "**OWASP Top 10 for LLM Applications**（以最新版为准，2025 与 2026 版条目有变动）：必读，全部 10 条。这是行业共识的风险地图，你后面所有的选题都能挂在上面。**注意查一下你读到的是哪一版**。",
           "**AgentDojo 官方文档与 benchmark 脚本**：这是你实际要动手的地方。它的设计（动态攻击 + 安全/效用双指标）是现代评测的范本。",
           "**Security Engineering**（Ross Anderson, 3rd ed., 全本免费）：这本不分「系统安全/网络安全」，而是按领域分章。入门先读第 1–3 章（安全工程是什么 / 对手是谁 / 心理学），这是理解一切安全问题的起点。",
-          "前置补课：**MIT 6.1600** 的公开 slides（补认证、访问控制、隔离的基本概念）。"
+          "前置补课：**MIT 6.1600** 的公开 slides（补认证、访问控制、隔离的基本概念）。",
+          "**CS224N**（Stanford）：Transformer 与语言模型基础。",
+          "**Anthropic《Building Effective Agents》**：3 小时，讲清 workflow 与 agent 的区别。做实验前必读。"
         ],
         "intro": [
           [
@@ -1156,12 +1687,121 @@
           "对抗训练、大规模后门实验都需要 GPU 小时。Colab 的 12 小时会话上限、Kaggle 的每周 30 小时额度，决定了你只能做「小规模、多配置」的实验。"
         ]
       ],
+      "learn": [
+        {
+          "name": "数学基础",
+          "why": "对抗样本、隐私攻击都建立在梯度和概率上。公式看不懂，论文就只能读个大概。",
+          "points": [
+            "线性代数：向量、矩阵、范数（L0 / L2 / L∞）",
+            "微积分：梯度、链式法则、雅可比",
+            "概率与统计：条件概率、似然、假设检验",
+            "优化：梯度下降、约束优化、投影"
+          ],
+          "res": [
+            "**3Blue1Brown · 线性代数的本质**",
+            "**MIT 18.06**（Gilbert Strang，线性代数）",
+            "**Mathematics for Machine Learning**（Deisenroth 等，免费 PDF）：第 2–6 章"
+          ],
+          "check": "能手推一个两层网络的反向传播，并解释 L∞ 约束下的投影是什么操作。"
+        },
+        {
+          "name": "深度学习基础",
+          "why": "要攻击和防御模型，先得能自己训练模型，并知道训练里哪些环节会出问题。",
+          "points": [
+            "反向传播、优化器、学习率调度",
+            "CNN 与 ResNet",
+            "数据增强、正则化、过拟合",
+            "在 Kaggle / Colab 上训练：checkpoint、断点续训、显存管理"
+          ],
+          "res": [
+            "**动手学深度学习**（d2l.ai）",
+            "**Stanford CS231n**",
+            "**PyTorch 官方教程**"
+          ],
+          "check": "在 Kaggle 上从零训练一个 CIFAR-10 的 ResNet-18，测试精度达到 90% 左右。"
+        },
+        {
+          "name": "对抗样本与鲁棒性",
+          "why": "这是模型安全里最成熟的一块，评测规范也最清楚。",
+          "points": [
+            "威胁模型：白盒与黑盒，Lp 范数约束",
+            "FGSM、PGD、C&W 攻击",
+            "对抗训练",
+            "迁移攻击与查询攻击",
+            "鲁棒性评测：AutoAttack、RobustBench"
+          ],
+          "res": [
+            "**Explaining and Harnessing Adversarial Examples**（Goodfellow et al., 2015）",
+            "**Towards Deep Learning Models Resistant to Adversarial Attacks**（Madry et al., 2018）",
+            "**On Evaluating Adversarial Robustness**（Carlini et al., 2019）",
+            "**RobustBench** 排行榜与模型库",
+            "工具：**torchattacks**、**Adversarial Robustness Toolbox**"
+          ],
+          "check": "复现 PGD 攻击和对抗训练，同时报告干净精度和鲁棒精度。"
+        },
+        {
+          "name": "数据投毒与后门",
+          "why": "训练数据和预训练模型都可能被动手脚，而且很难察觉。",
+          "points": [
+            "BadNets 式后门：触发器 + 目标标签",
+            "干净标签攻击",
+            "投毒比例与攻击成功率的关系",
+            "防御：Neural Cleanse、谱特征（Spectral Signatures）、微调与剪枝"
+          ],
+          "res": [
+            "**BadNets**（Gu et al., 2017）",
+            "**Neural Cleanse**（Wang et al., S&P 2019）",
+            "**BackdoorBench** 基准与代码"
+          ],
+          "check": "在 CIFAR-10 上植入一个后门，再用一种防御检测或去除它，报告两边的数字。"
+        },
+        {
+          "name": "隐私攻击与防御",
+          "why": "模型会记住训练数据。能否推断、能否提取，是可以量化的问题。",
+          "points": [
+            "成员推断攻击：影子模型、LiRA",
+            "模型反演与属性推断",
+            "训练数据提取（针对语言模型）",
+            "差分隐私与 DP-SGD，隐私预算 ε 的含义"
+          ],
+          "res": [
+            "**Membership Inference Attacks Against Machine Learning Models**（Shokri et al., S&P 2017）",
+            "**Membership Inference Attacks From First Principles**（Carlini et al., S&P 2022）",
+            "**Extracting Training Data from Large Language Models**（Carlini et al., USENIX Security 2021）",
+            "**Opacus**（PyTorch 差分隐私库）"
+          ],
+          "check": "对一个自己训练的模型做成员推断，并用 DP-SGD 训练一个对照模型比较效果。"
+        },
+        {
+          "name": "评测的严谨性",
+          "why": "模型安全领域有大量“防御被很快攻破”的例子，原因多半是评测不充分。",
+          "points": [
+            "梯度遮蔽：防御看起来有效，其实只是让梯度失效",
+            "自适应攻击：攻击者知道防御细节",
+            "多次运行、报告方差和置信区间",
+            "公平比较：相同的模型、数据和扰动预算"
+          ],
+          "res": [
+            "**Obfuscated Gradients Give a False Sense of Security**（Athalye et al., ICML 2018）",
+            "**On Adaptive Attacks to Adversarial Example Defenses**（Tramèr et al., NeurIPS 2020）"
+          ],
+          "check": "对自己实现的防御设计一次自适应攻击，说明防御在什么条件下会失效。"
+        }
+      ],
+      "explore": [
+        "挑一个 RobustBench 上的模型，看它在你自己拍的照片上还鲁棒吗。",
+        "换不同的触发器形状和位置，观察后门成功率怎么变。",
+        "比较同一个模型在不同训练轮数下的成员推断风险。"
+      ],
       "materials": {
         "basics": [
           "**A Graduate Course in Applied Cryptography**（Boneh & Shoup, v0.6, 免费 draft）：读第 1–9 章（对称加密、消息完整性、认证加密）。隐私研究必须建立在严格的密码学定义上，否则会把「加密了」当成「安全了」。",
           "**Dan Boneh 在线密码学课**（免费）：如果时间紧，看这个比读 900 页书快。",
           "**PyTorch 官方教程**：能跑通训练循环即可，不需要精通。",
-          "**Building Secure and Reliable Systems**（Google，全本免费）：重点读第 5 章（Design for Least Privilege）、第 6 章（Design for Understandability）、第 14 章（Deploying Code）、第 15 章（Investigating Systems）、第 16 章（Disaster Planning）、第 17 章（Crisis Management）。"
+          "**Building Secure and Reliable Systems**（Google，全本免费）：重点读第 5 章（Design for Least Privilege）、第 6 章（Design for Understandability）、第 14 章（Deploying Code）、第 15 章（Investigating Systems）、第 16 章（Disaster Planning）、第 17 章（Crisis Management）。",
+          "**CS229**（Stanford）：机器学习理论，对抗样本需要理解模型内部。",
+          "**CS231n**（Stanford）：视觉模型的攻防大多在这类模型上做。",
+          "**MIT 6.1600**：密码学与安全理论基础，隐私部分需要。"
         ],
         "intro": [
           [
@@ -1377,12 +2017,118 @@
           "大规模抓取 HuggingFace 元数据是允许的（公开信息），但发布「某某模型缺许可证」这类结论要谨慎——可能对具体维护者造成负面影响。聚合统计 + 不点名是安全边界。"
         ]
       ],
+      "learn": [
+        {
+          "name": "软件供应链基础",
+          "why": "模型供应链的很多问题，在软件供应链里早就出现过，也有现成的应对框架。",
+          "points": [
+            "依赖管理与依赖树",
+            "常见攻击：typosquatting、依赖混淆、维护者账号被盗",
+            "SBOM：组件清单",
+            "签名与来源证明：Sigstore、SLSA",
+            "安全评分：OpenSSF Scorecard"
+          ],
+          "res": [
+            "**SLSA 规范**（slsa.dev）",
+            "**Sigstore 文档**",
+            "**OpenSSF Scorecard**",
+            "**Backstabber's Knife Collection**（Ohm et al., DIMVA 2020）：开源包供应链攻击的综述"
+          ],
+          "check": "给一个 Python 项目生成 SBOM，跑一次 Scorecard，并解读评分低的几项。"
+        },
+        {
+          "name": "模型序列化格式",
+          "why": "加载模型就可能执行代码，问题出在序列化格式上。",
+          "points": [
+            "pickle 的原理：opcode、__reduce__ 为什么能执行任意代码",
+            "PyTorch 的 .pt / .bin 格式，torch.load 的 weights_only 参数",
+            "safetensors 的设计：只存张量，不存代码",
+            "GGUF、ONNX、Keras（Lambda 层）各自的风险",
+            "trust_remote_code 意味着什么"
+          ],
+          "res": [
+            "**Python pickle 官方文档**：开头的安全警告和 pickletools 模块",
+            "**safetensors 文档**",
+            "**Hugging Face Hub 文档**：Pickle Scanning 一节",
+            "**fickling**（Trail of Bits）"
+          ],
+          "check": "在本机写一个只会打印一行字的 pickle 演示，用 pickletools 反汇编，逐条读懂 opcode。"
+        },
+        {
+          "name": "模型仓库生态",
+          "why": "研究对象是真实的模型仓库，要能规模化地获取和整理数据。",
+          "points": [
+            "Hugging Face Hub 的组织方式：模型、数据集、Space",
+            "model card、许可证、下载量、点赞数",
+            "用 huggingface_hub API 批量获取元数据",
+            "只下载元数据和文件列表，避免下载大文件"
+          ],
+          "res": [
+            "**huggingface_hub 文档**：HfApi 部分",
+            "**Model Cards for Model Reporting**（Mitchell et al., 2019）"
+          ],
+          "check": "用 API 抓取 1000 个模型的元数据，统计各种文件格式的占比。"
+        },
+        {
+          "name": "扫描工具与检测",
+          "why": "现有扫描器能挡住多少、会漏掉什么，本身就是一个可测量的问题。",
+          "points": [
+            "基于黑名单的扫描：picklescan",
+            "ModelScan（Protect AI）",
+            "静态分析 pickle：fickling",
+            "已知的绕过方式与扫描器的局限"
+          ],
+          "res": [
+            "**picklescan**、**ModelScan**、**fickling** 的文档与源码",
+            "Hugging Face 与各安全厂商公开的恶意模型分析文章"
+          ],
+          "check": "用 3 个扫描器检查同一批样本，列出它们结论不一致的地方并解释原因。"
+        },
+        {
+          "name": "测量研究方法",
+          "why": "这个专题的主要产出是一份可信的测量，方法上的严谨比新算法更重要。",
+          "points": [
+            "抽样：怎样选样本才有代表性",
+            "时间快照：记录采集时间，便于复查",
+            "去重与归一化",
+            "统计口径要写清楚",
+            "伦理：不上传恶意模型，发现问题走负责任披露"
+          ],
+          "res": [
+            "**Dos and Don'ts of Machine Learning in Computer Security**（Arp et al., USENIX Security 2022）",
+            "安全顶会上的大规模测量论文：读它们的“数据采集”与“伦理”章节"
+          ],
+          "check": "写一份采集方案：样本来源、抽样方法、采集时间、统计口径，以及发现问题时的处理流程。"
+        },
+        {
+          "name": "模型层面的风险",
+          "why": "即使文件格式安全，模型本身也可能被植入后门或被篡改。",
+          "points": [
+            "预训练模型中的后门，以及它在微调后能否存活",
+            "权重篡改与完整性校验",
+            "量化、转换格式后行为是否一致",
+            "模型签名：Sigstore model-transparency、OpenSSF 模型签名规范"
+          ],
+          "res": [
+            "**sigstore/model-transparency**",
+            "**BadNets**（Gu et al., 2017）：后门的基本概念"
+          ],
+          "check": "对同一个模型的原版和量化版，设计一组测试检查它们的行为是否一致。"
+        }
+      ],
+      "explore": [
+        "挑 50 个下载量很高的模型，看看有多少还在用 pickle 格式，作者有没有提供 safetensors 版本。",
+        "追踪一个热门模型的衍生版本（微调、量化、合并），画出它的“家谱”。",
+        "比较 Hugging Face 与其他模型平台在安全机制上的差异。"
+      ],
       "materials": {
         "basics": [
           "**SLSA 规范** 与 **in-toto 证明框架**：必读。这是工业界正在执行的标准。理解「provenance 到底证明什么、不证明什么」，是本方向的认知地基。",
           "**CycloneDX ML-BOM 权威指南**：必读。它定义了「一个模型的 BOM 应该包含哪些字段」——这就是你测量的字段表。",
           "**OWASP AIBOM Generator**：现成的工具，能对 HuggingFace 模型生成 AIBOM 并给出完整性评分。你的实验可以基于它。",
-          "**Building Secure and Reliable Systems**（Google，全本免费）：重点读第 5 章（Design for Least Privilege）、第 6 章（Design for Understandability）、第 14 章（Deploying Code）、第 15 章（Investigating Systems）、第 16 章（Disaster Planning）、第 17 章（Crisis Management）。"
+          "**Building Secure and Reliable Systems**（Google，全本免费）：重点读第 5 章（Design for Least Privilege）、第 6 章（Design for Understandability）、第 14 章（Deploying Code）、第 15 章（Investigating Systems）、第 16 章（Disaster Planning）、第 17 章（Crisis Management）。",
+          "**CS336**（Stanford）数据部分：理解训练数据从哪来。",
+          "**MIT 6.858**（MIT）：供应链与隔离，选相关讲次。"
         ],
         "intro": [
           [

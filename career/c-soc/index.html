@@ -100,8 +100,8 @@
 <h1>C 安全运营 / 应急响应</h1>
 <p class="lead">从「看告警」升级到「写检测规则」，这是天花板的分界线。</p>
 <div class="table-wrap"><table class="info">
-<thead><tr><th>英文名</th><th>本科可入门</th><th>最小可投递作品</th></tr></thead><tbody>
-<tr><td>SOC / Incident Response</td><td>★★★★★ 最容易入门</td><td>1 套检测规则加 1 份事件报告</td></tr>
+<thead><tr><th>英文名</th><th>上手难度</th><th>最小可投递作品</th></tr></thead><tbody>
+<tr><td>SOC / Incident Response</td><td>★☆☆☆☆ 最容易上手</td><td>1 套检测规则加 1 份事件报告</td></tr>
 </tbody></table></div>
 <h2 id="daily">日常工作</h2><ul>
 <li>告警研判与事件处置</li>
@@ -128,6 +128,96 @@
 <tr><td>P2</td><td>SOAR / 自动化剧本</td><td>—</td></tr>
 <tr><td>P2</td><td>威胁情报（IOC 提取、TTP 归因）</td><td>—</td></tr>
 </tbody></table></div>
+<h2 id="learn">要学什么</h2>
+<p>这个方向要掌握的内容，按学习顺序排列。每个模块写了为什么要学、学哪些知识点、看什么资料，以及学完应该能做到什么。路径是清楚的，一步步走就能学会；资料只是起点，鼓励你在这之外自己找、自己试。</p>
+<h3 id="01-网络与协议">01 · 网络与协议</h3>
+<p>告警和日志里的每一条记录，背后都是一次网络行为。</p>
+<p><strong>知识点</strong></p><ul>
+<li>TCP/IP、DNS、HTTP、TLS 的正常与异常表现</li>
+<li>常见攻击在流量里的样子：扫描、爆破、C2 心跳、数据外传</li>
+<li>抓包与流量分析：Wireshark、Zeek</li>
+<li>NetFlow 与流量统计</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>计算机网络：自顶向下方法</strong></li>
+<li><strong>Malware-Traffic-Analysis.net</strong>：带答案的流量分析练习</li>
+<li><strong>Zeek 文档</strong></li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>分析一份公开的恶意流量包，找出受害主机、C2 地址和外传的数据。</p></div>
+<h3 id="02-操作系统与日志">02 · 操作系统与日志</h3>
+<p>运营的大部分时间在看日志，得知道每类日志记录了什么。</p>
+<p><strong>知识点</strong></p><ul>
+<li>Windows 事件日志：登录（4624/4625）、进程创建（4688）、服务安装</li>
+<li>Sysmon 的配置与常用事件</li>
+<li>Linux 日志：auth.log、syslog、auditd</li>
+<li>Web 服务器与应用日志</li>
+<li>日志采集与时间同步</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Microsoft 安全事件 ID 文档</strong></li>
+<li><strong>SwiftOnSecurity sysmon-config</strong></li>
+<li><strong>Blue Team Labs Online</strong>、<strong>CyberDefenders</strong>：日志分析题</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>在自己的虚拟机里装好 Sysmon，模拟一次攻击，从日志里还原完整过程。</p></div>
+<h3 id="03-siem-与检测工程">03 · SIEM 与检测工程</h3>
+<p>把“看日志”变成规则和流程，是运营岗的核心能力。</p>
+<p><strong>知识点</strong></p><ul>
+<li>SIEM 的作用：采集、解析、关联、告警</li>
+<li>查询语言：Splunk SPL、Elastic KQL / ES|QL</li>
+<li>检测规则：Sigma 的写法与转换</li>
+<li>误报调优与告警分级</li>
+<li>ATT&amp;CK 映射与覆盖度评估</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Splunk Boss of the SOC（BOTS）</strong>数据集</li>
+<li><strong>Elastic Security 文档</strong></li>
+<li><strong>Sigma 规则仓库</strong>（SigmaHQ）</li>
+<li><strong>MITRE ATT&amp;CK</strong></li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>写 5 条 Sigma 规则，在模拟数据上验证命中，并记录每条的误报情况。</p></div>
+<h3 id="04-威胁情报">04 · 威胁情报</h3>
+<p>知道攻击者常用什么手法，才能提前布防。</p>
+<p><strong>知识点</strong></p><ul>
+<li>IOC 与 TTP 的区别，痛苦金字塔</li>
+<li>情报来源：厂商报告、开源情报、共享平台</li>
+<li>ATT&amp;CK 在情报分析中的用法</li>
+<li>MISP 等情报平台</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>MITRE ATT&amp;CK</strong> 与 <strong>ATT&amp;CK Navigator</strong></li>
+<li><strong>The DFIR Report</strong>：基于真实事件的完整分析</li>
+<li><strong>abuse.ch</strong> 系列平台</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>读一份 The DFIR Report，把其中的攻击步骤映射到 ATT&amp;CK，并为其中两步写检测规则。</p></div>
+<h3 id="05-应急响应">05 · 应急响应</h3>
+<p>事件发生时，要按流程快速、有序地处置。</p>
+<p><strong>知识点</strong></p><ul>
+<li>应急响应流程：准备、检测、遏制、根除、恢复、复盘</li>
+<li>主机排查：进程、网络连接、启动项、计划任务、账户</li>
+<li>Webshell 与挖矿木马的排查</li>
+<li>证据保全与时间线</li>
+<li>复盘报告的写法</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>NIST SP 800-61</strong>（计算机安全事件处理指南）</li>
+<li><strong>SANS 应急响应相关的免费海报与资料</strong></li>
+<li><strong>应急响应靶场</strong>（如玄机靶场等）</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>完成一次模拟的主机应急：从发现异常到写出包含时间线和处置建议的报告。</p></div>
+<h3 id="06-自动化与脚本">06 · 自动化与脚本</h3>
+<p>告警量很大，重复工作要交给脚本。</p>
+<p><strong>知识点</strong></p><ul>
+<li>Python 处理日志与调用 API</li>
+<li>SOAR 的思路：剧本化处置</li>
+<li>正则与数据清洗</li>
+<li>用 LLM 辅助告警摘要与分诊，以及它的局限</li>
+</ul>
+<p><strong>学习资料</strong></p><ul>
+<li><strong>Python 官方教程</strong></li>
+<li><strong>Shuffle</strong>（开源 SOAR）</li>
+<li><strong>Jupyter</strong> 做分析记录</li>
+</ul>
+<div class="admonition tip"><p class="admonition-title">学完能做到</p><p>写一个脚本，自动从告警中提取 IOC，查询威胁情报，并输出结构化的分诊结果。</p></div>
 <h2 id="reading">建议阅读</h2><div class="table-wrap"><table>
 <thead><tr><th>资料</th><th>说明</th><th>优先级</th><th>费用</th><th>读哪些</th></tr></thead><tbody>
 <tr><td>MITRE ATT&amp;CK</td><td>威胁检测的通用语言</td><td>必做</td><td>免费</td><td>挑 10 个常见技术（T1059/T1055/T1547 等）读透</td></tr>
@@ -144,6 +234,7 @@
 <tr><td>The DFIR Report</td><td>真实入侵案例复盘</td><td>推荐</td><td>免费</td><td>读 10 篇，学时间线怎么写</td></tr>
 <tr><td>Windows Security Log Encyclopedia</td><td>事件 ID 速查</td><td>查阅</td><td>免费</td><td>当字典</td></tr>
 <tr><td>LetsDefend 免费路径</td><td>引导式 SOC 练习</td><td>选看</td><td>免费额度</td><td>模拟值班</td></tr>
+<tr><td>MIT 6.858</td><td>MIT · 计算机系统安全</td><td>推荐</td><td>免费</td><td>威胁模型与应急相关讲次</td></tr>
 </tbody></table></div>
 <h2 id="books">书籍</h2><div class="table-wrap"><table>
 <thead><tr><th>书名</th><th>费用</th><th>读哪些</th></tr></thead><tbody>
@@ -198,9 +289,8 @@
 <p><a href="../../contribute/">贡献指南</a><a href="../../changelog/">更新日志</a><a href="https://fafu-origin-program.github.io/Origin-Program/" target="_blank" rel="noopener noreferrer">原点计划官网</a><a href="https://github.com/FAFU-Origin-Program/Origin-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></p>
 </footer>
 </main>
-<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#daily">日常工作</a></li><li class="lvl2"><a href="#jd">真实岗位要求</a></li><li class="lvl2"><a href="#observation">岗位共同点</a></li><li class="lvl2"><a href="#stack">能力清单</a></li><li class="lvl2"><a href="#reading">建议阅读</a></li><li class="lvl2"><a href="#books">书籍</a></li><li class="lvl2"><a href="#courses">课程与练习</a></li><li class="lvl2"><a href="#stages">阶段路线</a></li><li class="lvl2"><a href="#explore">自己探索</a></li><li class="lvl2"><a href="#portfolio">最小可投递作品</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#ai">AI 怎么用在运营里</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
+<aside class="toc"><p class="toc-title">本页目录</p><ul><li class="lvl2"><a href="#daily">日常工作</a></li><li class="lvl2"><a href="#jd">真实岗位要求</a></li><li class="lvl2"><a href="#observation">岗位共同点</a></li><li class="lvl2"><a href="#stack">能力清单</a></li><li class="lvl2"><a href="#learn">要学什么</a></li><li class="lvl3"><a href="#01-网络与协议">01 · 网络与协议</a></li><li class="lvl3"><a href="#02-操作系统与日志">02 · 操作系统与日志</a></li><li class="lvl3"><a href="#03-siem-与检测工程">03 · SIEM 与检测工程</a></li><li class="lvl3"><a href="#04-威胁情报">04 · 威胁情报</a></li><li class="lvl3"><a href="#05-应急响应">05 · 应急响应</a></li><li class="lvl3"><a href="#06-自动化与脚本">06 · 自动化与脚本</a></li><li class="lvl2"><a href="#reading">建议阅读</a></li><li class="lvl2"><a href="#books">书籍</a></li><li class="lvl2"><a href="#courses">课程与练习</a></li><li class="lvl2"><a href="#stages">阶段路线</a></li><li class="lvl2"><a href="#explore">自己探索</a></li><li class="lvl2"><a href="#portfolio">最小可投递作品</a></li><li class="lvl2"><a href="#pitfalls">常见坑</a></li><li class="lvl2"><a href="#ai">AI 怎么用在运营里</a></li><li class="lvl2"><a href="#related">相关资源</a></li></ul></aside>
 </div>
-<script src="../../assets/search-index.js"></script>
-<script src="../../assets/wiki.js"></script>
+<script src="../../assets/wiki.js" data-index="../../assets/search-index.js"></script>
 </body>
 </html>

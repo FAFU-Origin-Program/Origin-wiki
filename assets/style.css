@@ -2,15 +2,20 @@
 
 :root {
   --bg: #ffffff;
-  --bg-soft: #f6f8fa;
-  --border: #d5dbe1;
-  --border-soft: #e7ebef;
-  --text: #1f2328;
-  --text-2: #525960;
-  --text-3: #8a9199;
-  --link: #3451d6;
-  --link-soft: #c9d3fb;
-  --accent: #2aa996;
+  --bg-soft: #f4f6f6;
+  --border: #d6dcdf;
+  --border-soft: #e7eaeb;
+  --text: #15202a;
+  --text-2: #535b63;
+  --text-3: #7a8189;
+  /* 与官网一致：品牌青绿的深色版本，白底对比度 5.6:1 */
+  --link: #197466;
+  --link-hover: #0f5a4f;
+  --link-soft: #b5dcd4;
+  --accent: #32b8a4;
+  --accent-soft: #e7f4f1;
+  --shadow-lg: 0 2px 6px rgba(18, 43, 59, 0.05), 0 16px 40px -12px rgba(18, 43, 59, 0.2);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ink: #122b3b;
   --warn: #c98a06;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
@@ -77,7 +82,9 @@ select {
   top: 0;
   z-index: 20;
   height: var(--header-h);
-  background: var(--bg);
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid var(--border-soft);
 }
 
@@ -137,11 +144,17 @@ select {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%238a9199' stroke-width='1.5'%3E%3Ccircle cx='7' cy='7' r='4.5'/%3E%3Cpath d='M10.5 10.5L14 14'/%3E%3C/svg%3E")
     10px center no-repeat;
   font-size: 14px;
+  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease), background-color 0.15s var(--ease);
+}
+
+.search input:hover {
+  border-color: #c3cbcf;
 }
 
 .search input:focus {
   border-color: var(--link);
   background-color: var(--bg);
+  box-shadow: 0 0 0 3px var(--accent-soft);
   outline: none;
 }
 
@@ -155,8 +168,22 @@ select {
   overflow-y: auto;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(18, 43, 59, 0.1);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+  animation: pop 0.16s var(--ease);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-results {
+    animation: none;
+  }
 }
 
 .search-item {
@@ -173,7 +200,7 @@ select {
 
 .search-item.active,
 .search-item:hover {
-  background: var(--bg-soft);
+  background: var(--accent-soft);
   color: var(--text);
 }
 
@@ -259,6 +286,7 @@ mark {
   border-radius: 6px;
   color: var(--text-2);
   line-height: 1.45;
+  transition: background-color 0.12s var(--ease), color 0.12s var(--ease);
 }
 
 .nav-link:hover {
@@ -267,8 +295,8 @@ mark {
 }
 
 .nav-link.active {
-  background: #e9edf1;
-  color: var(--ink);
+  background: var(--accent-soft);
+  color: var(--link-hover);
   font-weight: 600;
 }
 
@@ -401,6 +429,7 @@ mark {
 }
 
 .content a:hover {
+  color: var(--link-hover);
   text-decoration-color: currentColor;
 }
 
@@ -554,6 +583,19 @@ th {
   background: var(--bg-soft);
   font-weight: 600;
   white-space: nowrap;
+}
+
+/* Markdown 生成的普通表格：中文只在标点、空格处换行，避免「基础知/识」「读什/么」这类断字；超长内容兜底折行 */
+table:not([class]) td {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 窄屏上最长约 26 字的无标点短语会撑宽表格，恢复正常断行 */
+@media (max-width: 560px) {
+  table:not([class]) td {
+    word-break: normal;
+  }
 }
 
 tbody tr:last-child td {

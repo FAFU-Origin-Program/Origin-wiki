@@ -41,7 +41,29 @@
 
   var input = document.getElementById('search-input');
   var panel = document.getElementById('search-results');
-  var index = window.SEARCH_INDEX || [];
+  // 索引按需加载：首次悬停、聚焦或按快捷键时才下载，不拖慢首屏
+  var index = window.SEARCH_INDEX || null;
+  var indexSrc = (document.currentScript && document.currentScript.dataset.index) || '';
+  var indexState = index ? 'ready' : 'idle';
+
+  function loadIndex() {
+    if (indexState !== 'idle') return;
+    if (!indexSrc) { index = []; indexState = 'ready'; return; }
+    indexState = 'loading';
+    var s = document.createElement('script');
+    s.src = indexSrc;
+    s.async = true;
+    s.onload = function () {
+      index = window.SEARCH_INDEX || [];
+      indexState = 'ready';
+      if (document.activeElement === input) render();
+    };
+    s.onerror = function () {
+      indexState = 'error';
+      if (document.activeElement === input) render();
+    };
+    document.head.appendChild(s);
+  }
   var results = [];
   var active = -1;
 
@@ -72,7 +94,7 @@
       return terms.every(function (t) { return text.indexOf(t) > -1; });
     };
     var found = [];
-    index.forEach(function (item) {
+    (index || []).forEach(function (item) {
       var hit = null;
       var score = every(item.t.toLowerCase()) ? 20 : 0;
       item.s.forEach(function (sec) {
@@ -95,6 +117,13 @@
       panel.innerHTML = '';
       return;
     }
+    if (indexState !== 'ready') {
+      loadIndex();
+      panel.innerHTML = '<p class="search-empty">' +
+        (indexState === 'error' ? '搜索索引加载失败，请刷新页面重试。' : '正在加载搜索索引…') + '</p>';
+      panel.hidden = false;
+      return;
+    }
     results = search(query);
     panel.innerHTML = results.length ? results.map(function (r) {
       var hash = r.item.q ? '#q=' + encodeURIComponent(r.item.q) : r.sec[0] ? '#' + r.sec[0] : '';
@@ -112,7 +141,10 @@
   }
 
   input.addEventListener('input', render);
-  input.addEventListener('focus', render);
+  input.addEventListener('focus', function () { loadIndex(); render(); });
+  ['pointerenter', 'touchstart'].forEach(function (type) {
+    document.getElementById('search').addEventListener(type, loadIndex, { once: true, passive: true });
+  });
   input.addEventListener('keydown', function (event) {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
